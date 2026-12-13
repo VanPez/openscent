@@ -235,6 +235,7 @@ not: the chain is a mirror of the release, Zenodo is the repository. **Ivan, 12-
 **12-13, evening: Ivan decided NOT to freeze before the names are checked against the patent page images. The 15 priority names are done
 (13 today, 2 on 11-06): 14 agree, 1 structure was wrong and is corrected (J38, see the last entry). Headline unchanged: 24 of 67, 1,682
 molecules. Later the same day the other 65 names were read too: all 65 agree, nothing changed (last entry). The list of 80 is done.**
+**12-13, last: 20 readings that rest on an argument were then checked against the patents' drawings; 2 were wrong and are corrected (M75, M91), release (candidate) and page rebuilt (last entry).**
 Next, in order: (1) Ivan's go for the freeze; (2) release rebuilt as v1.0 final from a clean
 tree, tagged, pushed (Ivan's OK); (3) Ivan deposits it on Zenodo; (4) DOI and frozen figures into both papers, every figure re-derived;
 (5) methods paper to ChemRxiv and JCIM, data paper after it.
@@ -6761,3 +6762,42 @@ With the 15 priority rows, the whole list of 80 is read: 79 agree, 1 corrected (
 
 - Ivan: freeze now, or first survey the hand-derived readings whose reason is an argument and check them against the patents' drawings.
 - Unchanged: the message to Mike (drafted, not sent); freeze steps as in the 12-13 (later) entry. Git: local commits, not pushed.
+
+## 2026-12-13 (last) — argument-based readings checked against the patents' drawings: M75 and M91 corrected
+
+J38 was not a damaged name: its error was in an argument about which isomer a name meant. So the 188 rewrite records were
+surveyed by their written reason. Most are typographic (damage, spacing, dropped stereo descriptors, trade names a patent
+defines). 20 rest on an argument: a numbering conversion, an old-style name, or a derivation from the chemistry. 17 more PDFs
+were fetched on Hetzner (staging folder removed) and each of the 20 was compared with the patent's own drawing or definition.
+
+- **Two were wrong, both an old-style name read with the modern convention. Corrected, approved by Ivan:**
+  - **M75** `1-phenylpenten-4-one-1` (US4507225A): was 5-phenylpent-4-en-2-one. The abstract draws aryl-CO-CH2-CH2-C(R2)=CH2,
+    so 1-phenylpent-4-en-1-one (the locants follow their suffixes). PubChem CID 101362.
+  - **M91** `4-methyl-delta-hexylactone` (US20070254826A1): was 4,6-dimethyloxan-2-one. The patent defines it as
+    "4-methyl-5-hydroxy-hexanoic acid lactone or 5,6-dimethyltetrahydro-2H-pyran-2-one" and draws it: the 4 is a locant of the
+    acid, not of the ring. 5,6-dimethyloxan-2-one, CID 544628.
+- **15 agree with the drawing or definition:** M68, M69, M76, M84, M85, M86, M98, H1a, J1, J4, J37, X1, H2a/H2b, and J34 and J36
+  as far as a drawing of a cage shows it (the position of the functional group fits; the skeleton cannot be read off the
+  drawing alone).
+- **H2a/H2b** (US4209543A): the abstract and background drawings support the stored structure, but the reaction drawing of
+  Example III shows the other isomer under the same name. The patent contradicts itself; reading kept.
+- **Not checkable:** lanceol and geranylnitrile are not drawn in their patents and stay as graded; iso-pulegone has no evidence
+  row in the release.
+
+Effect: `status.py` unchanged (COMBINED 24 of 67, 1,682 molecules, 1,643 by connectivity, 1,798 names; verbatim invariant clean):
+neither old nor new structure was shared with another name. `structures.py`: 0 names without a structure, repair check DISAGREE 0.
+Release v1.0 (candidate) rebuilt from a clean tree: 2 rows changed in molecules.tsv, 3 in evidence.tsv; checksums verify.
+3D conformers and properties fetched for the two CIDs; corpus page rebuilt.
+
+### Limits
+
+- The other 168 rewrite records were classified from their written reasons, not re-read against drawings.
+- Names OPSIN parsed without a rewrite were not part of this survey. An old-style name that OPSIN parses, but with the modern
+  meaning of its locants, would not show up in rewrites.json at all. Not searched for.
+- Read by Claude from page images; images and table are in the local notes.
+
+### Open
+
+- Ivan: go for the freeze, or first search the OPSIN-parsed names for old-style locants (names ending in a bare locant such as
+  "-one-1" or "-ol-2", and Greek-letter lactone names).
+- Git: all of today's commits are local, not pushed. The public page still shows the three old structures (J38, M75, M91).
