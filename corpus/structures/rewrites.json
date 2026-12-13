@@ -850,7 +850,7 @@
    "strength": "M",
    "raw": "8-methylthio-pmenthan-3-one",
    "reading": "5-methyl-2-[2-(methylsulfanyl)propan-2-yl]cyclohexan-1-one",
-   "why": "p-menthane numbering: C8 is the isopropyl carbon; the patent prints '1-methylthio' elsewhere — taken as the 8-position (8-mercapto-p-menthan-3-one is the known grapefruit mercaptan). Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "why": "p-menthane numbering: C8 is the isopropyl carbon; the page image prints '8-methylthio-p-menthan-3-one' (Example 4, from pulegone; checked 2026-12-13). The '1-methylthio-p-menthan-3-one' printed in Example 5 is a different compound, made from piperitone, and is not this one (8-mercapto-p-menthan-3-one is the known grapefruit mercaptan). Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
   },
   {
    "id": "M96",
@@ -1274,10 +1274,10 @@
   },
   {
    "id": "J38",
-   "strength": "M",
+   "strength": "S",
    "raw": "hexahydro-1,5,5-trimethyl-2H-2,4-a-methanonaphthalene-1(5H)-one",
-   "reading": "3,5,5-trimethyl-3,4,6,7,8,8a-hexahydro-2H-2,4a-methanonaphthalen-1(5H)-one",
-   "why": "the printed name is impossible (a methyl and the ketone on C1; OPSIN: 'unphysical valency'). The same patents name 5,5-dimethyl and 2,5,5-trimethyl homologues; CAS registered 5,5-dimethyl (77923-74-1), 2,5,5-trimethyl (77923-82-1) and 3,5,5-trimethyl (77923-83-2) in one block of numbers, which fits the 3,5,5 isomer being this patent's third compound (not proof). PubChem CID 44154114. Proposed by Joe (his 2,5,5 alternative is the patents' Example VIII compound, so not this one). Probable, not certain. Flat. Approved by Ivan 2026-10-29"
+   "reading": "2,5,5-trimethyl-3,4,6,7,8,8a-hexahydro-2H-2,4a-methanonaphthalen-1(5H)-one",
+   "why": "the printed name is impossible (a methyl and the ketone on C1; OPSIN: 'unphysical valency'). Corrected 2026-12-13 from the patent's own reaction drawings (US4250338A, page image of columns 25-26): Example IX, the example the sentence names, starts from 1-methyl-4-(4-methyl-3-penten-1-yl)-3-cyclohexene-1-carboxaldehyde and draws the product with the methyl on the bridgehead carbon next to the C=O; Example VIII, which the patent names 'hexahydro-2,5,5-trimethyl', starts from the 6-methyl aldehyde and draws the methyl one carbon further away. The patent's methyl locants therefore run one lower than the systematic ones: its '1,5,5' is the systematic 2,5,5 isomer (CAS 77923-82-1, PubChem CID 4520840). The earlier reading (3,5,5, CID 44154114, approved 2026-10-29) took the patent's '2,5,5' name at face value and so set this isomer aside; it was the one Joe had proposed. Drawings read by Claude. Flat. Approved by Ivan 2026-12-13"
   },
   {
    "id": "J39",
