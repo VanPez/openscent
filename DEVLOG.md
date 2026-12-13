@@ -234,8 +234,8 @@ not: the chain is a mirror of the release, Zenodo is the repository. **Ivan, 12-
 `release/v1.0`, nothing tagged, nothing pushed. A message to Mike is drafted (local), not sent.**
 **12-13, evening: Ivan decided NOT to freeze before the names are checked against the patent page images. The 15 priority names are done
 (13 today, 2 on 11-06): 14 agree, 1 structure was wrong and is corrected (J38, see the last entry). Headline unchanged: 24 of 67, 1,682
-molecules. The other 65 names of the list are NOT checked yet; the freeze waits for them.**
-Next, in order: (1) the remaining 65 names read from the page images, Ivan decides every disagreement; (2) release rebuilt as v1.0 final from a clean
+molecules. Later the same day the other 65 names were read too: all 65 agree, nothing changed (last entry). The list of 80 is done.**
+Next, in order: (1) Ivan's go for the freeze; (2) release rebuilt as v1.0 final from a clean
 tree, tagged, pushed (Ivan's OK); (3) Ivan deposits it on Zenodo; (4) DOI and frozen figures into both papers, every figure re-derived;
 (5) methods paper to ChemRxiv and JCIM, data paper after it.
 
@@ -6729,3 +6729,35 @@ lower than the systematic ones.
 - Papers: figures unchanged by this correction; the methods paper's account of rewrites could cite this case. Not edited.
 - Freeze steps and the message to Mike: as in the two entries above; the message is still not sent.
 - Git: today's commits are local; not pushed.
+
+## 2026-12-13 (night) — the other 65 names read from the page images: all agree
+
+The 65 "confirm" rows of the 30 October list, from 54 patents (53 more PDFs fetched on Hetzner; the staging folder there is removed).
+Each name was located on its page by script, cropped and read by Claude; three were located by hand after the script picked a
+neighbouring name.
+
+- **All 65 agree with the corpus reading. No rewrite, row or figure changed;** `status.py` was not re-run because nothing was edited.
+- In 47 rows the page prints the name cleanly and the damage was in our text only (l for 1, Z for 2, S for 8 or 5, a letter for a
+  Greek one, lost brackets and hyphens).
+- In 18 rows the oddity is in the print itself (a typo, a period for a comma, a slip in a locant). For five of them the same patent
+  prints the name correctly elsewhere and that printing is our reading: US20060258559A1 (the "beta-ethyl" form, Example 4),
+  US3560571A ("4-caranone" throughout), US4142997A ("[6.2.1.0" everywhere else), US6255276B1 ("oxacyclopentadec" in full),
+  US20010044407A1 ("dioxepin").
+- US3875241A: the page draws the compound next to its name; the drawing matches the stored structure.
+
+With the 15 priority rows, the whole list of 80 is read: 79 agree, 1 corrected (J38).
+
+### Limits
+
+- The check compares the printed name with our reading of that name. Where a reading interprets a trivial or obsolete name (thujone,
+  cis-beta-bergamotene, 3(10)-caren-4-ol acetate, as-hydrindacene, epi-camphene hydrate, delta-damascone) the image confirms the
+  name, not the interpretation.
+- The list of 80 was built on 10-30 as the names whose structure rests on repairing damage in the text. Hand-derived structures that
+  rest on an argument rather than a repair were not on it, except those that happened to carry a repair too. J38 was of that kind.
+  173 molecules in the release are hand-derived; how many of them rest on elimination or on a numbering argument is not counted.
+- Read by Claude from the images; crops and tables are in the local notes for Ivan to check.
+
+### Open
+
+- Ivan: freeze now, or first survey the hand-derived readings whose reason is an argument and check them against the patents' drawings.
+- Unchanged: the message to Mike (drafted, not sent); freeze steps as in the 12-13 (later) entry. Git: local commits, not pushed.
