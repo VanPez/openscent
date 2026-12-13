@@ -6737,10 +6737,10 @@ Each name was located on its page by script, cropped and read by Claude; three w
 neighbouring name.
 
 - **All 65 agree with the corpus reading. No rewrite, row or figure changed;** `status.py` was not re-run because nothing was edited.
-- In 47 rows the page prints the name cleanly and the damage was in our text only (l for 1, Z for 2, S for 8 or 5, a letter for a
+- In 46 rows the page prints the name cleanly and the damage was in our text only (l for 1, Z for 2, S for 8 or 5, a letter for a
   Greek one, lost brackets and hyphens).
-- In 18 rows the oddity is in the print itself (a typo, a period for a comma, a slip in a locant). For five of them the same patent
-  prints the name correctly elsewhere and that printing is our reading: US20060258559A1 (the "beta-ethyl" form, Example 4),
+- In 19 rows the oddity is in the print itself (a typo, a period for a comma, a slip in a locant). For several of them the same patent
+  prints the name correctly elsewhere and that printing is our reading, for example: US20060258559A1 (the "beta-ethyl" form, Example 4),
   US3560571A ("4-caranone" throughout), US4142997A ("[6.2.1.0" everywhere else), US6255276B1 ("oxacyclopentadec" in full),
   US20010044407A1 ("dioxepin").
 - US3875241A: the page draws the compound next to its name; the drawing matches the stored structure.
