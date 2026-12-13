@@ -230,6 +230,8 @@ folder gave the same three TSVs byte for byte. **Papers: `reports/openscent-meth
 `reports/openscent-paper.tex` (data, v0.6); both now committed, both still carry TODOs for authorship and the Zenodo DOI.**
 **Only the mint waits for Mike** (his MolNFT v2 contract and mint script; card questions 2-8). The freeze, the Zenodo deposit and both papers do
 not: the chain is a mirror of the release, Zenodo is the repository. **Ivan, 12-13: prepare the freeze and draft a message to Mike.**
+**Later 12-13: the freeze is one command (`release_build.py --final --force`, then `corpus_page_build.py`); tested in a scratch folder, not run on
+`release/v1.0`, nothing tagged, nothing pushed. A message to Mike is drafted (local), not sent.**
 Next, in order: (1) Ivan confirms the freeze goes ahead without a wider OCR check of names; (2) release rebuilt as v1.0 final from a clean
 tree, tagged, pushed (Ivan's OK); (3) Ivan deposits it on Zenodo; (4) DOI and frozen figures into both papers, every figure re-derived;
 (5) methods paper to ChemRxiv and JCIM, data paper after it.
@@ -6643,3 +6645,29 @@ the 10-29 figures; nothing moved.
 - Earlier entries, unchanged: Bauer/Garbe/Surburg (3 rows); root README refresh; linking `corpus.html` from the public pages; the 53
   "approve-no-tag" rows; card questions 2-8.
 - Git: this entry and the paper sources are committed locally; not pushed.
+
+## 2026-12-13 (later) — the freeze prepared as one command; not run
+
+- `pipeline/release_build.py --final` (`9557479`, `eb12000`): writes version "1.0" in the manifest and drops "(candidate)" from the
+  README title. It checks for a clean tree before writing anything and refuses otherwise.
+- `pipeline/corpus_page_build.py`: when the manifest says "1.0", the page drops its "candidate" wording and says "OpenScent v1.0,
+  frozen."
+- Tested in a scratch folder at `eb12000`: the three TSVs are identical to the committed `release/v1.0`, the checksums verify, the
+  manifest says "1.0" with 0 modified tracked files, the page has no "candidate" left outside its data and its JavaScript passes
+  `node --check`. `release/v1.0` and `docs/corpus.html` were not touched.
+- A two-part message to Mike is drafted in the local notes (the papers' author line with acknowledgements as the default; proposed
+  answers to card questions 2-8). Not sent. `card_json.py --all` today: 1,681 cards, median 1,240 bytes, largest 3,249, 2.04 MB in all;
+  missing XLogP3 or 3D values are written as null (400 in all).
+
+### To freeze (after Ivan's go)
+
+    python3 pipeline/release_build.py --final --force
+    python3 pipeline/corpus_page_build.py
+    git add release/v1.0 docs/corpus.html && git commit
+    git tag -a v1.0 -m "OpenScent v1.0"
+
+Then push with Ivan's OK (the tag too), Zenodo deposit by Ivan, DOI into both papers and the README.
+
+### Open
+
+- Unchanged from the entry above. Git: four local commits today (`2337605`, `9557479`, `eb12000` and this entry); not pushed.
