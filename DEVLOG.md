@@ -25,7 +25,7 @@ licensed   136 approved descriptor-word rows (licensed/olfatorium-rows.jsonl; Ol
   w/ licensed 25 of 67  1713 molecules   25 of 67  1673 molecules   27 of 67  1832 names     <- add-on, not v1.0
   next: tobacco 28 (needs 2) · sandalwood 28 (needs 2) · apple 26, anisic 26 (need 4) · grapefruit 22 (needs 8) · chlorine 21 (needs 9) · leather 20 (needs 10)
 verbatim invariant: clean · review queue: 0 PRODUCTIVE
-release/v1.0: 1,682 molecules, 1,681 with a structure, 1 name-only (Terpineol), 4,345 quotes (built at c7f021a, clean tree; still "candidate", not tagged)
+release/v1.0: 1,682 molecules, 1,681 with a structure, 1 name-only (Terpineol), 4,345 quotes (built at 1f0836a, clean tree; still "candidate", not tagged)
 ```
 
 **NOTHING IS STAGED.** All 6 proposals of 09-26 decided; all 5 targeted rows decided.
@@ -6793,11 +6793,11 @@ Release v1.0 (candidate) rebuilt from a clean tree: 2 rows changed in molecules.
 
 - The other 168 rewrite records were classified from their written reasons, not re-read against drawings.
 - Names OPSIN parsed without a rewrite were not part of this survey. An old-style name that OPSIN parses, but with the modern
-  meaning of its locants, would not show up in rewrites.json at all. Not searched for.
+  meaning of its locants, would not show up in rewrites.json at all. A pattern search of names.jsonl for names ending in a
+  bare locant ("-one-1", "-ol-2", "-en-(4)") found none outside the rewrites; other old-style forms were not searched for.
 - Read by Claude from page images; images and table are in the local notes.
 
 ### Open
 
-- Ivan: go for the freeze, or first search the OPSIN-parsed names for old-style locants (names ending in a bare locant such as
-  "-one-1" or "-ol-2", and Greek-letter lactone names).
+- Ivan: go for the freeze.
 - Git: all of today's commits are local, not pushed. The public page still shows the three old structures (J38, M75, M91).
