@@ -68,6 +68,15 @@ def main() -> int:
                     help="the freeze: version '1.0' and no '(candidate)' in the README; refuses unless the tree is clean")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
+    if a.final:      # checked before anything is written; the output folder itself is left out, as below
+        try:
+            spec = [f":(exclude){out.resolve().relative_to(ROOT)}"]
+        except ValueError:
+            spec = []
+        r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", ".", *spec],
+                           cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0 or r.stdout.strip():
+            sys.exit("--final needs a clean tree (tracked files are modified, or git could not be read) — nothing was written")
     if out.exists() and any(out.iterdir()) and not a.force:
         sys.exit(f"{out} exists and is not empty — pass --force to overwrite (nothing was changed)")
 
@@ -337,8 +346,6 @@ def main() -> int:
     except ValueError:
         outspec = []
     dirty = git("status", "--porcelain", "--untracked-files=no", "--", ".", *outspec)
-    if a.final and (dirty is None or dirty.strip()):
-        sys.exit("--final needs a clean tree (tracked files are modified, or git could not be read) — nothing was written")
     manifest = {"version": "1.0" if a.final else "1.0-candidate", "built_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 "git_head": head, "tracked_files_modified_at_build": (len(dirty.splitlines()) if dirty is not None else None),
                 "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
