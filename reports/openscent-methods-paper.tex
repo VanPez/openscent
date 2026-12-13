@@ -1,0 +1,499 @@
+% =============================================================================
+% OpenScent, paper A (methods), draft 0.4, 2026-11-06 (0.1-0.3 on 2026-10-31; 0.2 added the affiliation, 0.3 the OPSIN version, the competing-interest note and the TOC graphic; 0.4 resolves 9-nordrimanol from Ohloff & Giersch 1985). v0.3 kept as openscent-methods-paper-v0.3.tex. Target: J. Chem. Inf. Model.
+% (Article, subscription route, no open-access fee). Companion to the data paper (B)
+% and the software paper (C).
+% Built from the combined draft v0.4 (now reports/openscent-paper-v0.4.tex).
+%
+% FIGURES COMPUTED 2026-10-31 (names and rewrites re-derived 2026-11-06) from the repository (status.py, review.jsonl, names.jsonl,
+% rewrites.json, attribution_check.py, release/v1.0):
+%   4,676 rows / 4,634 sentences / 1,123 accept / 1,181 reject / 2 defer / 2,370 undecided;
+%   1,323 proposals and their outcomes (815, 481, 15, 10, 1, 1); 220 screen rows accepted;
+%   50 audit rows; 978 names and their tiers (673, 205, 69, 15, 15, 1, 0); 188 rewrite
+%   records (108 strong, 49 medium, 31 ungraded); 42 retired rows; 1,081 / 97 / 24 and the
+%   per-check counts; molecule and term counts by structure and by name text (patents:
+%   866 / 837 / 966, 20 / 20 / 21; all sources: 1,682 / 1,643 / 1,798, 24 / 24 / 27);
+%   apple 26 / 34; 578 patent documents (753 counting repeat publications).
+% CARRIED from DEVLOG (one-time measurements, not re-derived):
+%   5,346 documents; yield sample (200 documents; 1.02 / 0.17 / 0.36); blind test
+%   (20/30, 149/150, nine of ten); 14 of 98; screen counts (2,646 / 2,342 / 220 / 54);
+%   0 of 50; ten batches (38 % -> 10-13 %); precision 0.2 / 0.82; attribution check
+%   before fixes (1,099 / 109 / 35 / 12; 25 NEARER-only); first Arctander pass (30 rows);
+%   four of 25 external proposals; 835 groups / 1,035 documents / 19.4 %.
+% OPEN FOR IVAN (marked TODO below): authorship, Zenodo DOI.
+% =============================================================================
+\documentclass[journal=jcisd8,manuscript=article]{achemso}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{url}
+
+\newcommand{\ie}{i.e.}
+
+\author{Ivan Pezzini}
+\email{openscent.data@gmail.com}
+\affiliation{Independent researcher, Formentera, Spain}
+% TODO authorship: whether M. Fedorov (GenesisL1, proposed the project) is a co-author is
+% his to state; until then he is named in the Acknowledgments.
+
+\title[Verbatim-constrained odor extraction from patents]
+  {Verbatim-Constrained Extraction of Structure--Odor Statements from United States
+   Patents, with Human Adjudication and Measured Error Rates}
+
+\keywords{text mining, patents, olfaction, chemical name resolution, data provenance,
+  large language models, human-in-the-loop}
+
+\begin{document}
+
+\begin{tocentry}
+% 8.25 cm x 4.45 cm, built from openscent-methods-toc.tex (PNG at 600 dpi beside it).
+\includegraphics{openscent-methods-toc.pdf}
+\end{tocentry}
+
+\begin{abstract}
+Statements that a molecule has a given odor are scattered through patent full text, where
+many aroma chemicals are first described. We describe a pipeline that turns such
+statements into structure-linked records under one constraint: every molecule name and
+odor word in a record is a literal substring of its source sentence, re-checked on every
+run. A language model proposes and a human decides; nothing is rejected automatically.
+Written rules settle mixtures, attribution, negation and anaphora. Patent names are
+resolved to structures through tiers that keep each route visible (parsed as written,
+PubChem, OCR repair with a witness, hand-authorized rewrite with a stated reason), and two
+names merge only on a trusted structure. Applied to 5,346 United States patent documents,
+the pipeline produced 4,676 candidate rows, of which 1,123 were accepted. Of 978 distinct
+molecule names, 673 parsed as written and 205 needed a hand-authorized rewrite. With the
+model's proposal hidden, model and human agreed on 20 of 30 rows (67\%), against 149 of
+150 when it was shown. A model screen of the remaining queue missed none of 50 audited
+rows, which bounds its miss rate near 6\%. Rule-based checks for misattribution flagged 35
+accepted rows, of which 12 were wrong. Counting molecules by name text rather than by
+structure overstated the patent-derived set by 100 (966 names against 866 structures).
+The guarantees and their limits are stated so that the method can be applied to other
+property statements in patent text.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction}
+
+Machine learning on olfaction needs molecular structures paired with odor descriptors.
+The descriptor-labeled sets in common use derive from commercial flavor-and-fragrance
+databases \cite{sanchez2019machine,lee2023pom}; the permissively licensed alternative
+holds panel ratings on fixed scales rather than descriptors \cite{keller2016}. Patent full
+text is a third source. New aroma chemicals are disclosed and characterized there, often
+in a sentence such as ``the compound has a strong woody, amber odor'', and the text of
+United States patents is generally not subject to copyright restrictions
+\cite{uspto_terms}. The companion data paper describes the corpus built this way
+(OpenScent v1.0); this paper describes the method and what it got wrong.
+
+Extracting chemical entities from patents at scale is established
+\cite{papadatos2016surechembl,he2021chemu}. An odor statement is a relation between an
+entity and a quality, and patent prose makes the relation easy to misread: the odor may
+belong to a composition rather than the compound, to a mixture of isomers, or to a
+compound named in an earlier sentence; a descriptor may be negated, counterfactual, or
+quoted from a copyrighted reference work. Language models read such prose well, and they
+also produce fluent text that the source does not support \cite{ji2023hallucination}. A
+corpus in which a model's paraphrase is indistinguishable from an extracted claim cannot be
+audited.
+
+The method therefore rests on one constraint, \emph{extract, never generate}: every
+molecule name and every descriptor in a record is a literal substring of the sentence it
+came from, and a software check refuses to report figures when any span fails. Around that
+constraint we built written adjudication rules, a propose-only role for the model, a
+name-to-structure resolution that never alters the extracted span, and audits that look
+for the errors the constraint cannot see. We report each component with the failure it
+prevents, the error rates we could measure without the model's proposal on screen, and the
+failures that were found late.
+
+% =============================================================================
+\section{Methods}
+
+\subsection{Sources and retrieval}
+
+Full text of United States patent documents was retrieved for the Cooperative Patent
+Classification groups C11B~9/00 (essential oils, perfumes) and A61Q~13/00 (perfumes),
+5,346 documents in all. Non-US documents were excluded throughout, because the copyright
+position on which the corpus licence rests is specific to United States patents. Before
+any classification was harvested, a 200-document sample was retrieved and its yield of
+candidate sentences measured. The sample changed three decisions: C11B~9/00 (1.02
+candidates per document) was retrieved; A23L~27/00 (0.17) and C11D~3/50 (0.36) were not.
+Yield alone proved insufficient, because most of the C11D~3/50 candidates fell on terms
+that already had enough molecules; target coverage is now measured beside yield.
+
+\subsection{Candidate extraction and the verbatim invariant}
+
+Documents were split into sentences. A sentence became a candidate when it contained an
+odor surface form and passed a naming gate: a locant pattern, a trade-name pattern, or a
+token with a chemical suffix (-ol, -al, -one, -ate, -ene, and others) not on a stop list of
+ordinary English words. Exclusion patterns removed odor-value metrics, test protocols,
+malodor contexts, claim language, proportion claims and synthesis prose; each pattern was
+added in response to a scored false positive.
+
+Each candidate row stores the document identifier, the sentence, the character offset, the
+proposed molecule span(s) and descriptor span(s), and the versions of the extractor and of
+the text normalization. One sentence recurring across documents is one row, carrying the
+number of occurrences and the list of documents. The 4,676 rows cover 4,634 distinct
+sentences; the 42 extra rows are per-compound copies of sentences that describe several
+compounds differently.
+
+A single status utility computes every figure reported for the corpus. On each run it
+re-asserts that every molecule span and every descriptor span of every accepted row is a
+substring of its normalized sentence, and it refuses to print figures when one is not. The
+release export refuses to write unless its counts agree with the status utility. Text
+normalization is versioned and applied identically to sentence and span.
+
+Descriptor words are mapped to a 67-term vocabulary by a hand-written table of surface
+forms (for example \emph{muguet} $\to$ \emph{lily}, \emph{grassy} $\to$ \emph{green}). The
+table is the only point at which extracted text becomes a category, and it is published
+with the corpus.
+
+\subsection{Written adjudication rules}
+
+The rules were written down after a blind comparison of the model's labels with 300 of the
+author's decisions disagreed on 14 of 98 rows; the disagreements were two unwritten
+conventions applied in opposite directions. Table~\ref{tab:rules} lists the rules in force.
+When in doubt, a row is rejected: a missing row costs one row, while a wrong row is
+indistinguishable from a right one once it is in the corpus.
+
+\begin{table}
+\caption{Adjudication rules and the failure each prevents}
+\label{tab:rules}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}XX@{}}
+\toprule
+Rule & A row requires & Failure prevented \\
+\midrule
+Definite molecule & a name that resolves to one structure; stereodescriptors are kept &
+  a family (``7-alkoxy-\ldots'', ``the acetal of X'') recorded as a molecule \\
+Mixture & the odor attributed to one substance, not to a mixture, including a mixture
+  of stereoisomers or a stated E/Z ratio & a blend's odor assigned to one component;
+  enantiomers may smell different \\
+Attribution & the odor originating in the molecule & composition-level, counterfactual,
+  reagent or precursor statements \\
+Descriptor & a smell quality & substances named as comparisons, intensity, position
+  (``top note'') and judgement words \\
+Negation & no negated or comparative descriptor & ``devoid of'', ``less floral''
+  recorded as the opposite claim \\
+Derivative & ``the X of Y'' only when it picks out exactly one substance (``the acetate
+  ester of Y'') & ``the ester of Y'' recorded although the acid is unknown \\
+Split & different descriptions of two compounds in one sentence split into two rows &
+  one compound's odor on the other \\
+Passage scope & (narrow exception) the molecule named in the immediately preceding
+  sentence, which names exactly one compound & an anaphor resolved to the wrong compound \\
+Quoted work & no sentence relaying the wording of a copyrighted reference work &
+  republishing copyrighted descriptors under a public-domain dedication \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A passage row records both sentences, which one supplied which span, and a flag marking the
+reference as human-resolved; passage rows are kept in a separate file and counted on a
+separate line, so that the sentence-only corpus can be recovered unchanged. A patent that
+restates a research finding in its own words (``Ohloff et al. have reported that
+9-nordrimanol \ldots\ produces an excellent amber odor'') is kept; a sentence relaying a
+reference work's descriptor wording, such as Arctander's monograph \cite{arctander1969},
+is not.
+
+\subsection{Adjudication with model proposals}
+
+Rows were decided by one adjudicator (the author) in a browser review page. For part of the
+queue a language model (see AI use, below) filled in a proposal: a decision (approve,
+reject or split), the molecule and descriptor spans, and a reason. The proposal was shown
+beside the row as advice; the adjudicator's decision was recorded separately, and
+automatic rejection was disabled throughout. Of the 4,676 rows, 1,323 carry a model
+proposal.
+
+Agreement with a visible proposal measures confirmation as much as accuracy
+\cite{parasuraman2010complacency}. To measure it without anchoring, the model labeled 100
+rows and its proposals for the first 30 were withheld, so that the adjudicator decided them
+without seeing the model's answer.
+
+After batch adjudication, the model read the entire undecided queue and proposed approvals
+only (``screen''): rows it did not approve stayed undecided, not rejected, so the cost of a
+screening error is recall, not correctness. A seeded random sample of 50 screened-out rows
+was staged as proposed rejections and put to the adjudicator as an audit.
+
+\subsection{Name-to-structure resolution}
+
+A record needs a molecule, not a name. Patent-side names were resolved to structures in
+tiers, and every structure carries the route that produced it: parsed as written with OPSIN \cite{lowe2011opsin} (version 2.9.0, run offline); parsed
+after Unicode and spacing repairs only; parsed after listed OCR repairs (l$\to$1,
+O$\to$0, rn$\to$m and similar); resolved by PubChem name lookup \cite{kim2023pubchem};
+parsed without the stereodescriptors OPSIN could not read (a less specific structure than
+the name, never a different one); or given by a hand-authorized rewrite.
+
+An OCR repair can turn a damaged name into a different valid one, and the parser cannot
+tell. Each repaired name was therefore compared with a \emph{witness}: another spelling of
+the same molecule in the corpus that parsed as written, or the repaired name printed in
+the patent's own text. A rewrite states how the span is to be read (an ``X of Y'' phrase
+written out, an OCR slip repaired against the patent's synthesis section, a trade name
+pinned to a structure) and is stored with its reason and, for the later rewrites, a
+strength (strong or medium). A rewrite outranks the mechanical tiers, including a parse as
+written, and a mechanical tier never accepts a disconnected parse, since a name stands for
+one molecule. The extracted span itself is never altered: the reading lives beside it.
+
+Molecule identity is the full InChIKey \cite{heller2015inchi}, stereochemistry retained,
+because enantiomers can differ in odor; the first InChIKey block (connectivity only) is
+reported as a lower bound. Two names merge into one molecule only when both structures
+are trusted, so an unconfirmed structure never makes two molecules one.
+
+Structures proposed by an external chemist for names the pipeline could not resolve were
+treated as proposals: each was checked against the patent text, the parser and PubChem
+before a rewrite was written, and where the patent's text implied a different structure,
+the patent's was used.
+
+\subsection{Audits after adjudication}
+
+Three audits look for errors that pass the verbatim check.
+
+\emph{Quoted reference works.} Accepted rows whose sentence relays the descriptor wording
+of a named reference work (Arctander, Fenaroli's handbook, The Good Scents Company) are
+retired through an exclusion list keyed on document and sentence; the adjudicator's
+decisions are not edited. A second pass searched up to 1,500 characters before every
+accepted row, because the sentence splitter could cut the work's name into the preceding
+sentence (``Arctander compound No.'' $|$ ``942 is \ldots'').
+
+\emph{Attribution check.} A read-only script flags accepted sentence rows for re-reading:
+a descriptor in a segment of a sentence that the splitter glued together and that does not
+contain the row's molecule (GLUED); a descriptor after a negation cue (NEGATED); a
+counterfactual cue (COUNTERFACT); a descriptor naming a blend (``floral composition'',
+COMPOSITION); a physical state (``oily liquid'', PHYSICAL); a descriptor followed by a
+chemical class (``aromatic hydrocarbons'', CLASS); and, at low priority, a descriptor
+nearer to another named molecule than to the row's own (NEARER). A flag is a reason to
+read the row, not a verdict.
+
+\emph{Duplicate disclosures.} A text-containment comparison grouped documents publishing
+the same disclosure, because the vocabulary-admission criterion counts distinct documents.
+
+\subsection{Counting}
+
+An attestation is a distinct sentence. A molecule is a distinct full InChIKey; names with
+no definite structure are counted as their own units and reported separately. A term is
+``at the bar'' when at least 30 distinct molecules carry it. The status utility prints the
+count by structure, by connectivity only, and by name text side by side.
+
+\subsection{AI use}
+
+The proposal and screening model was Claude (Anthropic), used interactively through a
+chat and agent interface over the project (August to October 2026). The model version
+changed during that period and was not recorded per row; each proposal's reason is
+stored in the row, and the screen's verdicts are kept with their reasons. The same
+assistant wrote most of the pipeline code under the author's direction and helped draft
+this manuscript. Every accepted row was decided by the author.
+
+% =============================================================================
+\section{Results}
+
+\subsection{Rows and decisions}
+
+The 4,676 candidate rows were decided as follows: 1,123 accepted, 1,181 rejected, 2
+deferred, and 2,370 left undecided. The undecided rows are those the model screen did not
+approve; no human has read them, and they are reported as screened out, not rejected.
+Accepted patent sentence rows in the release come from 578 documents (753 counting repeat publications of the same
+text).
+
+Adjudication ran in batches drawn from a ranked queue. Yield fell from 38\% accepted in
+the first four batches to 10--13\% in the last three. The candidate filter's precision over
+the whole queue was about 0.2; a figure of 0.82 measured earlier was precision within the
+subset the ranking favored, and is not the filter's precision.
+
+\subsection{Model and human}
+
+Table~\ref{tab:agree} sets the anchored agreement beside the blind one. Across all 1,323
+rows with a proposal, the final decision followed the proposed approve or reject in 1,296 of
+1,298 cases; of 25 proposed splits, 15 were accepted and 10 rejected. With the proposal
+hidden, agreement fell to 20 of 30. Nine of the ten blind disagreements were rows the
+adjudicator accepted and the model rejected, in two categories the adjudicator had
+predicted before seeing the result: odor attributed in food, tobacco or composition contexts
+(five) and OCR-damaged names (four). The tenth went the other way: the adjudicator rejected
+as damaged a name the model accepted as a missing hyphen.
+
+\begin{table}
+\caption{Agreement between model proposals and the adjudicator's decisions}
+\label{tab:agree}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition & Agreed & Rate \\
+\midrule
+Proposal shown, one session & 149 of 150 & 99.3\% \\
+Proposal shown, all rows with a proposal (approve/reject) & 1,296 of 1,298 & 99.8\% \\
+Proposal withheld (blind) & 20 of 30 & 67\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The screen read 2,646 undecided rows: it proposed 274 approvals, marked 30 as repeats from
+the same document and screened out 2,342. Of the approvals, 220 were staged (54 had no
+descriptor in the vocabulary table); all 220 were accepted, one in part. None of the 50
+audited screened-out rows was overturned. By the rule of three \cite{hanley1983zero} this
+bounds the screen's miss rate near 6\% (95\% confidence), up to about 140 rows of the 2,342.
+
+\subsection{Name resolution}
+
+Table~\ref{tab:tiers} gives the routes for the 978 distinct molecule names submitted to
+resolution. Over two thirds parsed as written. The rewrites are the largest group after that:
+205 names, each with a stated reason. Of the 188 rewrites kept as curated data, 108 are
+graded strong and 49 medium; the 31 earliest carry no grade. Every name now has a
+structure, and one PubChem resolution is held for checking. The last to be resolved shows
+the rule at work: the sentence describes 9-nordrimanol only as ``having four methyl
+groups''. A proposed structure with five methyl groups was refused for that reason, and
+the structure was taken from the drawing in the 1985 paper the sentence reports
+\cite{ohloff1985drimane} (its compound 34, in which C(9) carries no substituent).
+
+\begin{table}
+\caption{Routes by which the 978 patent molecule names received a structure}
+\label{tab:tiers}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Route & Names \\
+\midrule
+Parsed as written (OPSIN) & 673 \\
+Hand-authorized rewrite, reason stored & 205 \\
+PubChem name lookup & 69 \\
+OCR repair, confirmed by a witness & 15 \\
+Spacing and Unicode repair only, confirmed by a witness & 1 \\
+Parsed without unreadable stereodescriptors & 15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Where an external chemist's proposals were checked against the patent text, the text
+disagreed in four of the 25 applied (for example, a patent making a C16 acetate from khusimone,
+where the proposal was the C17 khusimyl acetate), and the patent's reading was used.
+
+\subsection{Identity by structure}
+
+Counting by name text overstates both molecules and terms. The patent rows name 966
+distinct strings but 866 distinct structures (837 by connectivity); across all sources of
+the corpus the figures are 1,798 names against 1,682 structures (1,643 by connectivity),
+and 27 terms at the bar by name text against 24 by structure. The term \emph{apple} shows
+the mechanism: 34 names but 26 structures, mostly OCR spellings of one compound.
+
+\subsection{Audits}
+
+The first pass for quoted reference works retired 30 accepted rows. The second pass, which
+read the text before each accepted row, found 12 more, all relaying Arctander, where the
+splitter had cut ``No.'' or ``Monograph No.'' from the work's name; 42 accepted rows are
+retired in all.
+
+Before its findings were applied, the attribution check read 1,099 accepted sentence rows
+and flagged 109, of which 35 by a check other than NEARER. Read by hand, 12 of those 35
+were wrong: counterfactual sentences with negated descriptors, a descriptor naming a
+chemical class, a mixture, and one sentence the splitter had glued to the next, so that a
+descriptor of one compound sat on another compound's row (the OCR reading ``l'' for ``1''
+after a full stop hid the boundary). A sample of 25 rows flagged only as NEARER contained
+no error. After the fixes, the check reads 1,081 rows and flags 97: 74 NEARER only, 13
+GLUED, 4 NEGATED, 4 COMPOSITION, 3 CLASS, all of the 24 non-NEARER flags read and correct.
+
+The duplicate-disclosure audit grouped 1,035 documents (19.4\%) into 835 groups publishing
+the same disclosure more than once, an upper bound. Molecule counts are computed over sets
+and are unaffected.
+
+% =============================================================================
+\section{Discussion}
+
+\textbf{What the verbatim invariant guarantees, and what it does not.} Because every span
+is a substring of its sentence, no record can contain a molecule or a descriptor the
+source does not, whoever or whatever proposed it, and a challenge to any source removes
+the affected rows without touching the rest. The invariant says nothing about whether the
+descriptor belongs to the molecule. The glued sentence passed it, as did the counterfactual
+rows and the quoted reference works: each was a verbatim span correctly copied and wrongly
+attributed. The invariant is necessary for auditability and insufficient for correctness;
+the written rules and the audits carry the rest.
+
+\textbf{A visible proposal measures confirmation.} Agreement of 99\% with a visible
+proposal fell to 67\% when the proposal was hidden. The anchored figure is the one a
+pipeline reports by default, because it is free; it should not be reported as accuracy.
+The design consequence was to keep the model propose-only, to keep automatic rejection
+off, and to quote the blind figure. The blind disagreements were also informative about
+the human: they fell where the adjudicator had predicted, which is what makes a
+propose-only arrangement work.
+
+\textbf{A ranking is not a census.} Before the model screen, adjudication was declared
+complete when a ranking heuristic returned no further productive rows. The heuristic
+required a digit inside a chemical name, and perfumery materials are often named without
+one (santalol, ambroxide, Hedione). The error surfaced when a perfumer's palette listed a
+compound present in the patents and absent from the corpus. At the time, 1,281 undecided
+rows carried a vocabulary term with such a trivially named compound, and a sample of the
+713 without obvious disqualifiers was 47\% admissible. A heuristic that orders work well
+will be read as measuring the work remaining; a count of reviewable rows should follow
+from the adjudication rules, and a check on an exclusion should be drawn from everything it
+excludes, as the screen audit was.
+
+\textbf{Names are not molecules.} Counting name strings inflated the corpus through OCR
+spellings and spacing variants of one compound, and it moved three terms across the
+threshold. The inflation was found by resolving names to structures, not by any count of
+names. Keeping the route of every structure visible matters as much as resolving it: 205
+names rest on rewrites, 49 of the graded rewrites are medium, and those are the first place
+to look if a structure is ever questioned.
+
+\textbf{Sentence splitting on OCR text fails silently.} Two of the late errors had the same
+cause: OCR damage at a sentence boundary. A lowercase ``l'' for ``1'' after a full stop
+glued two sentences; ``No.'' in a citation split a reference work's name from its wording.
+Neither error was visible in the row; both needed a check that read beyond it.
+
+\textbf{Transfer.} Little in the pipeline is specific to odor apart from the vocabulary
+table, the candidate gate and some of the rules. The same arrangement (verbatim spans,
+written rules, a propose-only model, tiered structure resolution, audits for attribution)
+could be applied to other property statements in patent text, such as taste, color or
+physical state; we have not tested it there.
+
+\subsection{Limitations}
+
+One person adjudicated every row; apart from the blind comparison with the model there is
+no inter-annotator agreement, and the blind sample is 30 rows. The screen's miss rate is
+bounded, not measured, and 2,370 rows have been read only by the model. The attribution
+check finds only the patterns it encodes. Rewrites are interpretations of damaged or
+indirect names; they are stated and graded, not verified by an independent reading of the
+patent images. The text is OCR output, not the patent image. The model version and
+prompts were not recorded per row. The document-count criterion for vocabulary admission
+has not been recounted after the duplicate-disclosure audit. Only United States patents
+were used.
+
+% =============================================================================
+\section{Conclusions}
+
+Odor statements can be extracted from patent text so that every record is a verbatim span
+of a cited sentence, decided by a person against written rules, and linked to a structure
+by a route that stays visible. The constraint makes the corpus auditable; it does not make
+it correct, and the errors we found late (misattribution across a glued sentence, quoted
+reference works, inflated counts by name text, a ranking read as a census) were all beyond
+its reach.
+Measured without the model's proposal on screen, model and human agreed two times in three.
+Reporting that number, and the routes behind every structure, is the part of the method we
+would keep first.
+
+% =============================================================================
+\section*{Data and Software Availability}
+
+The corpus (OpenScent v1.0, CC0~1.0), the vocabulary table, the adjudication rules and the
+pipeline code (Apache-2.0) are at \url{https://github.com/VanPez/openscent}; the release
+will be archived on Zenodo with a DOI (TODO). Every row carries its document identifier,
+the verbatim sentence, the extracted spans and its decision; every rewrite carries its
+reason. OPSIN \cite{lowe2011opsin} is open source; PubChem \cite{kim2023pubchem} is
+publicly accessible.
+
+\begin{acknowledgement}
+The author thanks Joachim Snellings for help with resolving molecule structures, and
+Mikhail Fedorov (GenesisL1), who proposed the project and set the 30-molecule threshold.
+A large language model assistant (Claude, Anthropic) proposed row decisions and structure
+readings as described in Methods, wrote most of the pipeline code under the author's
+direction, and helped draft and edit this manuscript; the author reviewed all of it and
+takes responsibility for the content.
+\end{acknowledgement}
+
+\section*{Notes}
+% Wording agreed with Ivan 2026-10-31. An L1 airdrop received in 2021 (a general distribution,
+% not tied to this work, outside the usual 36-month disclosure window) is covered by "holds L1".
+% If M. Fedorov becomes a co-author, add his own line: founder of GenesisL1.
+The author declares the following competing financial interests. The author operates a
+validator on the GenesisL1 blockchain, earns commission from it and holds the chain's native
+token (L1). The project was proposed by the founder of GenesisL1, and the corpus is to be
+published as tokens on that chain, minted by the author. The author may offer paid models or
+services built on the corpus; the corpus itself is dedicated to the public domain (CC0~1.0)
+and stays so. No funding was received for this work.
+
+\bibliography{openscent-methods}
+
+\end{document}

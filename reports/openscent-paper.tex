@@ -1,43 +1,53 @@
 % =============================================================================
-% OpenScent — draft v0.4, 2026-10-19 (compressed from v0.3; v0.3 kept as
-% openscent-paper-v0.3.tex, v0.2 as openscent-paper-v0.2.tex).
-% Set THIS file as the main document in Overleaf (not template.tex).
+% OpenScent — draft v0.6, 2026-11-06: the DATA paper (paper B). The method, its error
+% rates and its failures moved to the methods paper (paper A,
+% reports/openscent-methods-paper.tex); this draft keeps what the corpus contains and how
+% far it can be trusted. Target: J. Cheminformatics, Data Note (Objective; Data
+% description with Curation and FAIR-ification; Limitations).
+% v0.4 and v0.5 are earlier drafts (v0.4 is this file at commit 0742c11);
+% v0.6 = v0.5 with release v1.0 rebuilt after 9-nordrimanol was resolved (2026-11-06).
+% Set THIS file as the main document in Overleaf; upload reports/references.bib with it
+% (it adds the entries this draft cites to the template's three).
 %
-% FIGURES. Re-derived on 2026-10-19 (after the three spelling rewrites S1-S3) from pipeline/status.py and the row files:
-%   rows, decisions, retired rows, source counts, molecule counts by structure,
-%   terms at the bar, near-bar terms, name-resolution classes, 130 surface forms.
-% CARRIED UNCHANGED from v0.3 (one-time measurements, NOT re-derived on 2026-10-19):
-%   5,346 documents; yield sample; blind accuracy 67 %; 14 of 98; 60 patents; 56 %;
-%   29 candidates / 8 molecules; 27 of 30; the Physical Description measurement
-%   (124,132 / 2,923 / 1,461 / 72 % / 212); 345 sentences; passage-scope pairs
-%   (3,303 / 4,849 / 861 / 1,124; samples of 20 and 12); the 1,281 / 713 / 47 % sample;
-%   ten batches (38 % -> 10-13 %); 0.2 / 0.82 precision; 835 groups / 1,035 / 19.4 %;
-%   the 0-of-50 screen audit; the AUC analysis (648 compounds, RDKit not on this Mac).
+% FIGURES COMPUTED 2026-10-31 (structure counts and conformers re-derived 2026-11-06) from pipeline/status.py and release/v1.0 (candidate, not frozen):
+%   1,682 molecules; 1,681 with a structure; 1,642 by connectivity; 1 name-only; 24 of 67
+%   terms (list); 27 / 1,798 by name text; near-bar terms; 4,345 evidence rows by source
+%   type and molecules per source (2,537 / 16 / 9; HSDB 1,015 / 648; CAMEO 399 / 373;
+%   OSHA 190 / 176; NIOSH 179 / 167); 875 patent-side and 833 database molecules, 26 in
+%   both; 585 patent documents; 2,270 distinct quotes; 1,508 direct / 173 hand-derived
+%   structures; 22 terms on direct structures; 42 + 9 retired rows; 2,370 undecided rows;
+%   3D conformers for 1,558 of 1,681.
+% CARRIED (one-time measurements, not re-derived): 5,346 documents; the Physical
+% Description measurement (2,923 / 72 %); the structural-signal analysis (648 compounds,
+% 15 labels, AUC 0.62-0.94, fatty 0.93 n=16, mint 0.87 n=24; RDKit is not on this Mac);
+% 3,523 and 480 molecules in the cited datasets.
+% RE-DERIVE EVERY FIGURE AT THE v1.0 FREEZE.
 % v1.0 = the CC0 corpus only. The attribution-licensed retailer layer is NOT in it
 % and is deliberately not mentioned here.
 % =============================================================================
-% `chemistry` is deliberately NOT enabled (loads mhchem, chemfig, chemnum, chemmacros;
-% roughly triples compile time). Add it back only when a structure diagram appears.
 \documentclass[
   computerscience
 ]{genesisl1-paper}
+
+\usepackage{tabularx}
+\newcommand{\AbstractPart}[2]{\par\noindent{\sffamily\bfseries #1.}\ #2}
 
 % -----------------------------------------------------------------------------
 % Document identity
 % -----------------------------------------------------------------------------
 \GenesisTitle{OpenScent: a permissively licensed structure--odour corpus}
-\GenesisSubtitle{Built by construction rather than by permission}
+\GenesisSubtitle{A public-domain dataset from US patents and US government databases}
 \GenesisRunningTitle{OpenScent: a CC0 structure--odour corpus}
-\GenesisVersion{Draft 0.4}
+\GenesisVersion{Draft 0.6}
 \GenesisStatus{DRAFT}
 \GenesisDate{\today}
-\GenesisAuthors{Ivan Pezzini}                       % TODO authorship — see notes
-\GenesisAffiliations{Independent researcher. Project proposed by Mikhail Fedorov, GenesisL1.}
+\GenesisAuthors{Ivan Pezzini}                       % TODO authorship
+\GenesisAffiliations{Independent researcher, Formentera, Spain}
 \GenesisCorrespondence{openscent.data@gmail.com}
 \GenesisIdentifier{}
 \GenesisRepository{https://github.com/VanPez/openscent}
 \GenesisFields{Cheminformatics; scientific data; olfaction}
-\GenesisKeywords{structure--odour relationship; open data; CC0; text mining; provenance}
+\GenesisKeywords{structure--odour relationship; open data; CC0; patents; provenance; InChIKey}
 \GenesisLicense{Data CC0 1.0; code Apache-2.0}
 
 % Optional exact-artifact metadata. Fill at submission, not before.
@@ -53,362 +63,223 @@
 
 \begin{GenesisFrontMatter}
   \begin{GenesisStructuredAbstract}
-    \AbstractBackground{
+    \AbstractPart{Objective}{
       Machine learning on olfaction needs molecular structures paired with odour
-      descriptors. The descriptor-labelled sets in common use derive from commercial
-      flavour-and-fragrance databases under non-commercial terms, which foreclose
-      commercial application, tokenised derivatives and independent redistribution.
-      The obstacle is licensing rather than science.
+      descriptors, and the descriptor-labelled sets in common use carry non-commercial
+      terms. OpenScent was built to be usable without restriction: every assertion comes
+      from a source that carries no copyright restriction, and the corpus is dedicated to
+      the public domain (CC0).
     }
-    \AbstractMethods{
-      Odour assertions were extracted from public-domain sources: 5{,}346 United States
-      patent documents and 1{,}790 records for 837 compounds from United States
-      government databases (HSDB, CAMEO Chemicals, OSHA, NIOSH) read through PubChem.
-      Every molecule name and descriptor was a literal substring of its source
-      sentence, re-asserted on every run. A human decided every accepted patent row;
-      database rows were extracted by rule from the odour clause, and rows the rules
-      flagged were reviewed before counting. Molecules were identified by structure, not by name text. A term was admitted to
-      the vocabulary only if attested in at least twenty distinct documents.
+    \AbstractPart{Data description}{
+      Release v1.0 holds 1{,}682 molecules, 1{,}681 of them with a structure (SMILES and
+      full InChIKey), and 4{,}345 evidence rows, each pairing a molecule with a term of a
+      67-term odour vocabulary and quoting the verbatim sentence it comes from. Sources are
+      United States patent text (2{,}562 rows, each decided by a person against written
+      rules) and four United States government databases read through PubChem (HSDB, CAMEO
+      Chemicals, OSHA, NIOSH; 1{,}783 rows extracted by rule). Twenty-four of the 67 terms
+      are carried by at least 30 molecules. Every row names its source document and licence
+      basis, and every structure names the route by which it was obtained.
     }
-    \AbstractResults{
-      The corpus contained 1{,}705 distinct molecules across a 67-term vocabulary; 24
-      terms reached the threshold of 30 molecules, and all 24 still do when the 47
-      molecules without a resolved structure are removed. Counting name spellings
-      instead would have given 27 terms and 1{,}819 names. A 648-compound subset
-      supported prediction of odour labels (cross-validated AUC 0.93 for \emph{fatty},
-      $n=16$; 0.87 for \emph{mint}, $n=24$). Negative results constrained the method:
-      note tiers were absent from patent text; further vocabulary was not the binding
-      constraint; the largest reservoir of public odour attributions was
-      licence-encumbered; sentence scope limited recall; names were not molecules; and a
-      heuristic built to order the review queue was read as a count of what remained in it.
-    }
-    \AbstractConclusion{
-      A permissively licensed structure--odour corpus can be assembled by construction
-      from public-domain sources. It is smaller than the encumbered alternatives and is
-      reported as such, and its labels carry structure-dependent signal.
+    \AbstractPart{Scientific contribution}{
+      OpenScent is a descriptor-labelled structure--odour corpus that anyone may use
+      commercially, extend and redistribute. Each label can be traced to a verbatim source
+      sentence, and each structure to a stated route.
     }
   \end{GenesisStructuredAbstract}
 \end{GenesisFrontMatter}
 
 % =============================================================================
-\section{Introduction}
+\section{Objective}
 
-Quantitative structure--odour work requires training data mapping molecular structures
-to odour descriptors. The dataset most widely used comprises 3{,}523 molecules with
-expert-assigned descriptors, curated from the commercial \emph{Leffingwell PMP 2001}
-database and released with the reference deep-learning treatment of the problem
-\cite{sanchez2019machine}. It is distributed under CC~BY-NC, and its files are
-access-restricted, released only on request for non-commercial use \cite{leffingwell2020}.
-The consequence is legal, not scientific: a non-commercial clause forecloses commercial
-application and tradeable derivatives, and prevents a third party from redistributing a
-corrected or extended version. The permissively licensed alternative of Keller and
-Vosshall \cite{keller2016}, 480 molecules under CC0, holds panel ratings on fixed
-semantic scales rather than curated descriptors, and does not substitute.
+The dataset most widely used for structure--odour learning comprises 3{,}523 molecules with
+expert-assigned descriptors, curated from the commercial \emph{Leffingwell PMP 2001} database
+and released with the reference deep-learning treatment of the problem
+\cite{sanchez2019machine}. It is distributed under CC~BY-NC, with files released only on
+request for non-commercial use \cite{leffingwell2020}. A non-commercial clause forecloses
+commercial application and prevents a third party from redistributing a corrected or
+extended version. The permissively licensed alternative, 480 molecules under CC0
+\cite{keller2016}, holds panel ratings on fixed scales rather than curated descriptors.
 
-We report an attempt to build the missing artefact by construction, from sources
-carrying no restriction, so that the licence question is settled before any row exists
-rather than negotiated afterwards. Two source classes qualify. United States patent full
-text is a government work, and is where modern aroma chemicals, including captive
-molecules documented nowhere else, are described. Records of United States government
-databases read through PubChem supply a compound identifier, which makes the link from
-an odour claim to a structure exact rather than inferred from a name. We ask whether a
-descriptor-labelled corpus of usable size can be assembled from these alone, whether
-every claim can stay traceable to a verbatim source span, and whether the resulting
-labels carry structure-dependent signal.
+OpenScent was built so that the licence question is settled before any row exists. Two
+source classes qualify. The text of United States patents is generally not subject to
+copyright restrictions \cite{uspto_terms}, and patents are where many aroma chemicals are
+first described. Records of United States government databases, read through PubChem
+\cite{kim2023pubchem}, add compounds with an exact compound identifier. How the
+assertions were extracted and checked, with measured error rates, is reported separately
+\cite{pezzini_methods}; this note describes what the corpus contains and how far it can be
+trusted.
 
 % =============================================================================
-\section{Methods}
-
-Each procedural rule below is stated with the failure it prevents, because in every
-case the failure occurred first.
+\section{Data description}
 
 \subsection{Sources}
 
-Patent text was harvested from 5{,}346 United States documents identified through
-classification searches of C11B~9/00 and A61Q~13/00. Non-US patents were excluded
-throughout, as they do not carry the absence of copyright on which the licence claim
-depends; the European Patent Office interface was used only to \emph{identify} US
-documents. Database records comprised 1{,}018 usable Hazardous Substances Data Bank
-(HSDB) records over 651 compounds, after six were retired on provenance or attribution
-grounds, and 772 odour-clause records from CAMEO Chemicals, OSHA and NIOSH (401, 191 and
-180), which add 186 compounds for 837 in all. Sources derived from GoodScents or
-Leffingwell were excluded from every stage, as were 30 approved patent rows that only
-relayed copyrighted reference works: a patent is public domain, a text it quotes is not.
+Patent text came from 5{,}346 United States documents in the classification groups
+C11B~9/00 and A61Q~13/00; accepted rows cite 585 of them. Non-US documents were excluded
+throughout. Database records came from the Hazardous Substances Data Bank (HSDB), CAMEO
+Chemicals, OSHA and NIOSH, all United States government works. Excluded on licence
+grounds: sources derived from Good Scents or Leffingwell; patent sentences that relay the
+wording of a copyrighted reference work (Arctander, Fenaroli, Good Scents; 42 accepted rows
+retired); and descriptions from the Joint FAO/WHO Expert Committee on Food Additives (CC
+BY-NC-SA 3.0 IGO), which make up about 72\,\% of the 2{,}923 odour attributions under
+PubChem's \emph{Physical Description} heading.
 
-\subsection{Extraction and adjudication}
+\subsection{Contents}
 
-\textbf{Verbatim extraction.} Every molecule name and descriptor in a row had to be a
-literal substring of its source sentence. A status utility re-asserted this on each run
-and refused to report figures when it failed, because a paraphrased row is
-indistinguishable from an extracted one once written. Text normalisation was versioned and
-applied identically to source and span.
+The release is four tab-separated or JSON files with checksums (Table~\ref{tab:files}).
+Table~\ref{tab:sources} gives the rows and molecules per source. The two sides overlap
+little: 875 molecules come from patents and 833 from the databases, 26 from both.
 
-\textbf{Yield before retrieval.} A 200-document sample was retrieved and its yield
-measured before any classification was harvested, at about twenty minutes' cost. It
-changed the decision three times: C11B~9/00 (1.02 candidates per document) was
-retrieved; A23L~27/00 (0.17) and C11D~3/50 (0.36) were declined. Yield alone proved
-insufficient: C11D~3/50 yielded twice the declined food class, but about 70\,\% of its
-descriptors fell on terms already past threshold and the two terms the sample was meant
-to serve, \emph{sandalwood} and \emph{animalic}, did not occur. Target coverage is now
-measured beside yield.
+\begin{table}[h]
+\centering\small
+\caption{Files of release v1.0.}
+\label{tab:files}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+File & One line per & Lines \\
+\midrule
+\texttt{molecules.tsv} & distinct molecule & 1{,}682 \\
+\texttt{evidence.tsv} & molecule--descriptor pair, with quote and source & 4{,}345 \\
+\texttt{tags.tsv} & vocabulary term, with its surface forms & 67 \\
+\texttt{manifest.json} & counts, input checksums, git commit & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\textbf{Adjudicated review.} A human decided every accepted patent row against written
-rules; automated proposals were advisory and automatic rejection was disabled. Database
-rows were not decided one by one: they were extracted by rule from the odour clause, each
-span checked against the stored quote, and rows the rules flagged (a negation cue, a held
-record) were reviewed before counting. Blind proposal
-accuracy, measured by withholding proposals on 30 rows, was 67\,\%, with errors skewed
-towards rejecting valid rows. The rules were written after a blind evaluation disagreed
-on 14 of 98 rows, which proved to be two unwritten conventions applied in opposite
-directions. The three needing most deliberation: mixtures yield no row, even for
-stereoisomers of one compound, since enantiomers may smell differently; compounds named
-as comparisons are not descriptors; and negation inverts the claim.
+\begin{table*}[t]
+\centering\small
+\caption{Evidence rows and molecules by source. A molecule can have rows from several sources.}
+\label{tab:sources}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Source & How a row was decided & Rows & Molecules \\
+\midrule
+US patents, one sentence & by a person, against written rules & 2{,}537 & 866 \\
+US patents, two sentences & by a person; the reference resolved by a person & 16 & 6 \\
+US patents, targeted search & by a person & 9 & 5 \\
+HSDB & extracted by rule; span checked against the quote & 1{,}015 & 648 \\
+CAMEO Chemicals & as HSDB & 399 & 373 \\
+OSHA & as HSDB & 190 & 176 \\
+NIOSH & as HSDB & 179 & 167 \\
+\midrule
+All & & 4{,}345 & 1{,}682 \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
-\textbf{Scope.} A row is a single sentence. A narrow passage scope was adopted late: a
-descriptor sentence may be paired with the one before it only when that sentence names
-exactly one compound and the anaphor can only mean it. Such rows record both sentences,
-carry a human-resolved flag, and are counted on a separate line, so that the
-sentence-only corpus can be recovered unchanged.
+Each evidence row gives the molecule identifier, the verbatim molecule span and descriptor
+span, the term the descriptor maps to, the quote (and, for two-sentence rows, the preceding
+sentence), the source type and identifier, every patent document carrying the same
+sentence, the licence basis and how the row was decided. The rows quote 2{,}270 distinct
+sentences. Each molecule row gives the InChIKey and its connectivity block, a label,
+SMILES, the structure basis and strength, the terms, the counts of evidence rows and
+documents, the name spellings and PubChem compound identifiers.
 
-\textbf{Screening.} After batch adjudication, a language model read the remaining
-undecided queue and proposed approvals only; nothing was rejected automatically. A human
-decided each proposal (220 were accepted), and 50 screened-out rows drawn at random
-were put to the human as an audit.
+Twenty-four terms are carried by at least 30 distinct molecules: \emph{acid, aldehydic,
+amber, animalic, aromatic, camphoraceous, citrus, earthy, fatty, floral, fresh, fruity, green,
+herbal, lily, mint, musk, musty, powdery, pungent, rose, spicy, sweet} and \emph{woody}.
+Nearest below are \emph{tobacco} and \emph{sandalwood} (28 each) and \emph{apple} and
+\emph{anisic} (26 each).
 
-\textbf{Independent attestation.} A vocabulary term was admitted only on appearing in
-at least 20 distinct documents with at least 30 attestations, an attestation being a
-distinct sentence. Four successive counters were needed, each correcting its
-predecessor's blind spot: raw occurrences, documents, a per-term boilerplate ratio, and
-passage-level counting. The vocabulary has 67 terms and 130 surface forms; the
-surface-form table is human-written and is the only point at which extracted text
-becomes a category.
+\subsection{Curation}
 
-\subsection{Molecule identity}
+Every molecule name and descriptor in a row is a literal substring of its quote, and a
+single status utility re-asserts this on every run; the release export refuses to write
+unless its counts agree with that utility. Patent rows were decided one by one against
+written rules on mixtures, attribution, negation and anaphora; a language model proposed and
+a person decided, and nothing was rejected automatically. Rows that a model screen did not
+propose (2{,}370) were left undecided, not rejected, and are not in the release. Database
+rows were extracted by rule from the odour clause; rows with a negation cue were triaged
+before release, and 9 were retired as mixtures, misattributions or for provenance. The
+descriptor words were mapped to the 67 terms by a human-written table of surface forms,
+published with the corpus.
 
-A molecule is a distinct structure, not a spelling. Patent-side names were resolved to
-structures offline with OPSIN and by PubChem name lookup. Of 995 distinct names, 683
-parsed as extracted, 69 resolved through PubChem, 15 were read without stereochemistry,
-16 were OCR repairs confirmed by a second spelling or by the patent text, and 165 were hand-authorised
-rewrites, each stored with its reason (OCR slips, obsolete ring nomenclature,
-``X of Y'' phrases); 41 have no definite structure and 6 are held for checking. Two
-names merge only when the structure is trusted, so an unconfirmed structure never makes
-two molecules one. The identity is the full InChIKey with stereochemistry retained;
-database rows are identified through their compound identifier. The corpus span itself
-is never altered by a rewrite.
+A molecule is a distinct full InChIKey \cite{heller2015inchi} with stereochemistry kept,
+because enantiomers can differ in odour; by connectivity alone the 1{,}681 structures are
+1{,}642. Patent names were resolved to structures with OPSIN \cite{lowe2011opsin} and PubChem,
+with witnessed OCR repairs and hand-authorised rewrites that each carry a stored reason; the
+span in the row is never altered. The \texttt{structure\_strength} column records the
+result: 1{,}508 structures are \emph{direct} (the name parsed as written or matched in
+PubChem, or the row's own compound identifier) and 173 \emph{hand-derived} (a rewrite, an OCR
+repair or a stereochemistry-free reading). Two names merge into one molecule only when the
+structure is trusted. Counted by name text instead, the corpus would hold 1{,}798 names and
+27 terms at the bar; identity by structure removes OCR spellings and spacing variants of one
+compound.
 
-\subsection{Statistical analysis}
+\subsection{FAIR-ification}
 
-Twenty-two interpretable descriptors (molecular weight, log~$P$, polar surface area,
-hydrogen-bond donors and acceptors, rotatable bonds, ring counts, element counts and
-similar) were computed offline with RDKit from structures resolved through PubChem
-identifiers; computing rather than retrieving them keeps the feature table independent of
-a remote service's descriptor version. One binary task was defined per label, and
-gradient-boosted decision trees were evaluated under five-fold stratified
-cross-validation by area under the ROC curve. Labels with fewer than ten positives were
-excluded.
+Findable and accessible: the release, the vocabulary table, the rules and the code are at
+\url{https://github.com/VanPez/openscent} and will be archived on Zenodo with a DOI
+(TODO at the freeze). Interoperable: molecules carry InChIKey, SMILES and PubChem compound
+identifiers; the files are plain TSV and JSON with documented columns. Reusable: the data are
+CC0~1.0 and the code Apache-2.0; every row carries its source identifier, licence basis and
+decision route, so a challenge to one source removes the affected rows rather than
+invalidating the corpus \cite{wilkinson2016fair}. A browsable page lists every molecule with
+its quotes, a scent map and, for 1{,}558 of the 1{,}681 structures, PubChem's 3D conformer.
+The release is also to be published as tokens on the GenesisL1 blockchain, one per molecule
+with a structure; that is a mirror, and the Zenodo archive is the reference copy.
 
-% =============================================================================
-\section{Results}
+\subsection{Technical validation}
 
-\subsection{Corpus}
-
-Extraction over 5{,}346 documents gave 4{,}676 review rows from 4{,}634 distinct
-sentences: a sentence recurring across documents is one assertion, and 42 rows are
-per-compound copies of a sentence describing several compounds. Of the rows, 2{,}306
-were decided by hand (1{,}136 accepted, 1{,}168 rejected, 2 deferred). The other 2{,}370
-were left undecided, not rejected: the model screen read all of them and screened out
-2{,}287, set aside 53 whose descriptor word has no entry in the vocabulary table, and 30
-are repeats from the same document; no human has read them. With the database records, 8 accepted passage rows and 5 accepted rows found
-by targeted search, the corpus holds 1{,}705 distinct molecules, 1{,}658 of them with a
-resolved structure.
-
-Twenty-four of the 67 terms reach the threshold of 30 molecules: \emph{acid, aldehydic,
-amber, animalic, aromatic, camphoraceous, citrus, earthy, fatty, floral, fresh, fruity,
-green, herbal, lily, mint, musk, musty, powdery, pungent, rose, spicy, sweet} and
-\emph{woody}. All 24 remain at the bar when the 47 molecules without a resolved structure
-are removed; the thinnest, \emph{aldehydic}, has 32 on resolved structures. Nearest below
-are \emph{sandalwood} and \emph{tobacco} (28 each; 27 for sandalwood on resolved
-structures), \emph{apple} and \emph{anisic} (26 each). The design target was 60--100
-terms at 30 molecules each.
-
-Draft~0.2 of this report stated that the corpus had reached 22 terms and that
-adjudication had stopped for want of admissible material. That was wrong. At the time
-3{,}592 rows were undecided; 1{,}281 of them carried a vocabulary term together with a
-trivially named compound that the queue's ranking could not see, and a sample of the 713
-with no anaphora, composition or family marker was 47\,\% admissible. Adjudication
-resumed in ten batches whose yield fell from 38\,\% in the first four to 10--13\,\% in
-the last three; screening the remaining queue added 220 accepted rows and molecules but
-crossed no term. The audit found no miss in 50 screened-out rows, which bounds the miss
-rate of the screen near 6\,\% (rule of three, 95\,\%): the screened-out rows are not
-exhausted, only unproductive.
-
-Counting by name text instead of structure gave 27 terms and 1{,}819 names, against 24
-and 1{,}705. \emph{Apple} shows the difference: 34 names but 26 structures, mostly OCR
-spellings of one compound. A count is only as good as its definition of one molecule.
-
-\subsection{Structural signal}
-
-Of 651 HSDB compounds, 648 resolved to parseable structures; the three failures were
-hypervalent halogen oxidisers rejected by the valence model. Across the 15 labels with at
-least ten positives, cross-validated AUC ranged from 0.62 (\emph{sweet}) to 0.94
-(\emph{chlorine}). \emph{Chlorine} (0.94, $n=18$) is determined by halogen count and is a
-pipeline check, not a finding; labels with 10--12 positives are unstable at this sample
-size; and \emph{aromatic} (0.85) carries a semantic confound, the odour term and the
-structural property being distinct concepts that correlate. The substantive results are
-\emph{fatty} (0.93, $n=16$) and \emph{mint} (0.87, $n=24$). The purpose was negative
-control: a corpus of incorrect labels would score near 0.5 and be indistinguishable from a
-correct one by inspection.
+A corpus of wrong labels would look like a correct one on inspection, so the labels were
+tested for structure-dependent signal. On 648 HSDB compounds with parseable structures,
+gradient-boosted trees on 22 interpretable RDKit descriptors were evaluated by five-fold
+stratified cross-validation, one binary task per label with at least ten positives (15
+labels). Areas under the ROC curve ranged from 0.62 (\emph{sweet}) to 0.94
+(\emph{chlorine}); \emph{chlorine} follows from halogen count and is a pipeline check, not a
+finding. The substantive results are \emph{fatty} (0.93, $n=16$) and \emph{mint} (0.87,
+$n=24$).
 
 % =============================================================================
-\section{Discussion}
-
-A descriptor-labelled odour corpus can be assembled entirely from public-domain sources,
-and its labels carry structure-dependent signal. It is smaller than encumbered
-alternatives; its distinguishing property is that anyone may use it commercially, extend
-it and redistribute it. The transferable content is procedural, with six results that
-constrain what the sources can be asked to supply.
-
-\textbf{Note tiers are absent from patent text.} Across 60 patents examined there were no
-per-compound top, heart or base note assertions: the terms describe accord architecture.
-A rule fitted to curated tiers reproduced them at 56\,\% under leave-one-out validation,
-marginally above chance for three classes, so tiers are neither sourceable nor inferable.
-
-\textbf{Vocabulary was not the binding constraint.} Twenty-nine further candidates passed
-an independence test and were still refused: the best supported reached 8 molecules
-against a threshold of 30. Admitting them would have left the numerator unchanged and
-worsened the denominator. Separately, the pre-1930 literature was redundant rather than
-inconvenient: 27 of 30 classic synthetics already carried a database odour record.
-
-\textbf{The encumbrance is structural, and measurable.} The reference descriptor set is
-CC~BY-NC; a second, independent instance appeared when PubChem's \emph{Physical
-Description} heading was measured in full: of 124{,}132 annotations, 2{,}923 attribute an
-odour to a named compound, covering 1{,}461 compounds absent from this corpus and falling
-on terms it is short of (\emph{balsamic}, \emph{nutty}, \emph{apple}, \emph{pineapple},
-\emph{honey}, \emph{vanilla}). Seventy-two per cent of that yield comes from the Joint
-FAO/WHO Expert Committee on Food Additives under CC~BY-NC-SA~3.0~IGO and was excluded: the
-share-alike condition would relicense any corpus incorporating it, and the
-non-commercial condition would reintroduce the restriction this work set out to remove.
-The part attributable to United States government works, 212 compounds, was ingested.
-Where odour descriptions are collected at scale and made freely readable they are often
-not freely usable, here by roughly five to one.
-
-\textbf{Sentence scope limits recall, and relaxing it has a price.} 345 sentences carry
-descriptors whose compound is named in the preceding sentence. Pairing each descriptor
-sentence with the one or two before it gives 3{,}303 and 4{,}849 candidate pairs, of which
-861 and 1{,}124 are explicitly anaphoric; seeded samples of 20 and 12 put admissibility
-near a quarter, most rejections being composition-level or family references that fail at
-any scope. Passage scope changes what a row asserts: a sentence row records that a named
-compound is described in a sentence, a passage row that a person decided what ``it''
-denotes, and an accurate description bound to the wrong molecule is the characteristic
-failure of patent extraction. Only the narrow form was therefore adopted (9 rows, 8
-accepted), flagged and separable.
-
-\textbf{A heuristic built to order the review queue was read as a count of what remained
-in it.}\label{sec:heuristic} Rows were ranked by a rule requiring a vocabulary term and
-a compound-like token, recognised by a digit within a chemical suffix. That is a
-reasonable ranking and an unreasonable census, since perfumery materials are often named
-trivially (\emph{santalol}, \emph{ambroxide}, Hedione) and carry no digit. When the rule
-returned nothing further, adjudication was declared complete. The error surfaced when a
-perfumer's palette listed Hedione, absent from the corpus though present in the patents.
-It was invisible from inside because the one check made was biased the same way: 25 rows
-carrying \emph{sandalwood}, the term then in deficit, gave 1 admissible, but
-\emph{sandalwood} attracts composition and marketing prose and those rows were the least
-productive corner of the unseen population. A heuristic that orders work correctly will
-be read as measuring the work remaining; a count of reviewable rows should be derived from
-the adjudication rules, and a check on an exclusion drawn from the whole of what it
-excludes. The lesson had to be applied again during drafting: a working note counted only
-rows passing a noise filter and recorded \emph{tobacco} as unreachable, when 57 further
-rows containing the word had been filtered, not adjudicated.
-
-\textbf{Names are not molecules.} A count by name text overstated both the molecules and
-the terms at threshold (27 against 24), through OCR spellings and spacing variants of
-one compound. It was found by resolving names to structures, not
-by any count of names. Even then, 136 of the 1{,}658 structures rest only on hand
-rewrites, OCR repairs or stereochemistry-free readings, which is the first place to look
-if a structure is ever questioned.
-
 \begin{GenesisLimitations}
-Although encouraging, this study has limitations. Twenty-four of 67 terms reached the
-threshold against a design target of 60--100; this is not called a ceiling, since 2{,}370
-rows were screened out by the model and left undecided (not rejected) and no human has
-read them, but the terms nearest threshold are bounded by the rules as
-described and the screen's miss rate is bounded near 6\,\%. One of the 24,
-\emph{aldehydic}, depends on a surface-form mapping admitted after its count was known.
-Counting only structures read directly from the name or from PubChem, and not those
-rewritten or repaired by hand, would give 22 terms. Forty-seven molecules (41 names with no
-definite structure and 6 held for checking) are identified by name text alone. The
-structural analysis covers 648 compounds and predates the structures resolved for patent
-names and the 186 compounds added from CAMEO, OSHA and NIOSH; it has not been re-run.
-Whole-queue precision of the candidate filter is about 0.2; a figure of 0.82 recorded
-elsewhere is precision within the subset the ranking favoured. Agreement between
-proposals and adjudication is nearly complete in every batch, but the proposal is visible
-to the adjudicator, so it measures confirmation rather than accuracy; the blind estimate
-is 67\,\%. A text-containment audit found 835 groups covering 1{,}035 documents (19.4\,\%)
-to be the same disclosure published more than once, an upper bound; molecule counts are
-computed over sets and unaffected, but the document-count criterion for vocabulary
-admission has not been recounted. Despite these limitations, the consistency of the
-structural signal across independently adjudicated labels supports the corpus being fit
-for its stated purpose.
+Twenty-four of 67 terms reach 30 molecules; the design target was 60--100. The 2{,}370
+undecided patent rows were read only by a model screen, whose miss rate is bounded near
+6\,\% \cite{pezzini_methods}. Counting only \emph{direct} structures gives 22 terms at the
+bar (\emph{aldehydic} and \emph{animalic} fall below). One molecule has no definite
+structure and is identified by name text. Patent text is OCR output: spans are verbatim, so
+a molecule span can be misspelt while the molecule is right. Database rows were not decided
+one by one by a person. The structural-signal analysis covers 648 HSDB compounds and
+predates the structures resolved for patent names; it has not been re-run on v1.0. CC0
+waives copyright, not patents: a molecule's presence in the corpus says nothing about live
+patent claims covering it.
 \end{GenesisLimitations}
 
 % =============================================================================
-\section{Conclusion}
+\section*{Availability of data and materials}
 
-A structure--odour corpus of 1{,}705 molecules, 24 of 67 vocabulary terms at the bar, was
-assembled entirely from public-domain sources and released without restriction, and its
-labels carry structure-dependent signal. For the terms nearest threshold the shortfall is
-a result about the sources rather than about effort: the rows that could carry them have
-been counted from the adjudication rules, and further terms will mostly need sources not
-yet admitted. Earlier drafts concluded that adjudication was exhausted and counted
-molecules by name text; each overstated what the data supported, for the same reason: a
-convenient measure was read as the quantity itself. The corpus is smaller than licence-encumbered
-alternatives, and unlike them anyone may use, extend and redistribute it.
-
-% =============================================================================
-\section*{Data and code availability}
-
-Corpus and ontology are released under CC0~1.0 and code under Apache-2.0, at
-\url{https://github.com/VanPez/openscent}. Every row carries its source identifier, the
-verbatim sentence, the extracted spans and a licence basis, so that a challenge to any one
-source removes the affected rows rather than invalidating the corpus. All headline
-figures are computed by a single utility. CC0 waives copyright, not patents: the presence
-of a molecule in the corpus says nothing about live patent claims covering it.
+OpenScent v1.0 (CC0~1.0) and the pipeline code (Apache-2.0):
+\url{https://github.com/VanPez/openscent}; Zenodo DOI to be added at release (TODO).
 
 % \PrintGenesisArtifactRecord
 
 \section*{Author contributions}
 
-% OPEN QUESTION FOR M — deliberately unfilled; it travels with the manuscript.
-% Mikhail Fedorov proposed the project, specified the 30-molecule threshold and the
-% 60--100 term target, and is the recipient of the feature table. Whether that is
-% authorship under CRediT, and in which roles, is his to state. Candidate reading:
+% TODO authorship and CRediT roles. Mikhail Fedorov proposed the
+% project, specified the 30-molecule threshold and the 60--100 term target. Candidate reading:
 % M. Fedorov, Conceptualization and Supervision; I. Pezzini, Data curation, Methodology,
-% Software, Formal analysis, Investigation and Writing. Related: whether the
-% structure--odour model belongs here or in GL1F; this manuscript reports the signal only
-% as a negative control on label quality and makes no modelling claim.
-\emph{[To be completed; the CRediT allocation is an open question for M.\ Fedorov.]}
+% Software, Formal analysis, Investigation and Writing.
+\emph{[To be completed.]}
 
-\section*{Ethics, privacy, rights, and safety}
+\section*{Use of AI}
 
-Only published patent text and public-domain database records are used. No personal data,
-credentials or confidential material are present in the corpus or any published artefact.
+A large language model assistant (Claude, Anthropic) proposed patent-row decisions and
+structure readings, which a person accepted or rejected, wrote most of the pipeline code under
+the author's direction, and helped draft this manuscript. The author reviewed all of it and
+takes responsibility for the content.
 
 \section*{Competing interests and funding}
 
-The project was proposed by Mikhail Fedorov of GenesisL1, and a derived feature table of
-648 compounds has been supplied to GenesisL1 for a separate modelling effort. GenesisL1
-has an interest in the availability of permissively licensed structure--odour data, the
-subject of this paper; the authors declare this as a potential competing interest. No
-funding was received.
+% Same wording as the methods paper (agreed 2026-10-31).
+The author operates a validator on the GenesisL1 blockchain, earns commission from it and
+holds the chain's native token (L1). The project was proposed by the founder of GenesisL1,
+and the corpus is to be published as tokens on that chain, minted by the author; a derived
+feature table of 648 compounds has been supplied to GenesisL1 for a separate modelling
+effort. The author may offer paid models or services built on the corpus; the corpus itself
+is dedicated to the public domain (CC0~1.0) and stays so. No funding was received.
 
 \section*{Acknowledgements}
 
-% NAME TO CONFIRM — the repository records only "Joe". Do not publish an invented surname.
-We thank Joe~[surname to confirm] for chemistry review, and specifically for identifying
-that the corpus conflates three naming layers: the verbatim source string, the common
-name and the systematic name.
-
-% \GenesisEndMatterNotice   % template's own instructional note — not ours to ship
+We thank Joachim Snellings for help with resolving molecule structures.
 
 % Bibliography set tight (natbib's \bibsep defaults to a full \itemsep).
 \begingroup

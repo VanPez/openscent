@@ -4,9 +4,9 @@
 
 ---
 
-## RESUME HERE — state as of 2026-09-26 (end of day), amended through 2026-10-29
+## RESUME HERE — state as of 2026-09-26 (end of day), amended through 2026-12-13
 
-**READ THIS FIRST. The 09-24 blocks below it are superseded.** Live figures (status.py, re-run 2026-10-29 after rewrites J27-J38, the row fixes and the
+**READ THIS FIRST. The 09-24 blocks below it are superseded. The newest paragraph of this block is the one dated 2026-12-13.** Live figures (status.py, re-run 2026-12-13 and identical to 2026-10-29, after rewrites J27-J38, the row fixes and the
 missed Arctander retirements: COMBINED = v1.0, the CC0 corpus only; the licensed layer is an add-on row; the 09-26 figures this block used to show — 27 of 67,
 1,829 molecules — are now the by-name-text count):
 
@@ -25,7 +25,7 @@ licensed   136 approved descriptor-word rows (licensed/olfatorium-rows.jsonl; Ol
   w/ licensed 25 of 67  1713 molecules   25 of 67  1673 molecules   27 of 67  1832 names     <- add-on, not v1.0
   next: tobacco 28 (needs 2) · sandalwood 28 (needs 2) · apple 26, anisic 26 (need 4) · grapefruit 22 (needs 8) · chlorine 21 (needs 9) · leather 20 (needs 10)
 verbatim invariant: clean · review queue: 0 PRODUCTIVE
-release/v1.0: 1,682 molecules, 1,680 with a structure, 2 name-only, 4,345 quotes (built at 690075d, clean tree)
+release/v1.0: 1,682 molecules, 1,681 with a structure, 1 name-only (Terpineol), 4,345 quotes (built at c7f021a, clean tree; still "candidate", not tagged)
 ```
 
 **NOTHING IS STAGED.** All 6 proposals of 09-26 decided; all 5 targeted rows decided.
@@ -221,6 +221,18 @@ retired** that the 09-26 exclusion missed (the splitter cut at "No." and left "A
 computable). Then, at Mike's request, one token's card as flat JSON, one key and one value: `reports/molecule-card-v1-example.json` (Ethylvanillin);
 any token with `pipeline/card_json.py` (`--all` for every one). **No corpus data changed (status.py: 1,682 molecules, 24 of 67).** Minting waits
 for Mike's contract and mint script; Ivan runs them. Open: card questions 2-8, for Mike. The card commits are pushed (up to `0256e5a`).
+
+**2026-12-13 (log — catch-up for 10-31 to 11-07, and the way forward without waiting; see the last entry):** no work between 11-07 and
+12-13. Logged late: on 10-31 the release's patent rows were re-labelled (USPTO terms of use, not "government work") and the paper was split
+in two; on 11-06 9-nordrimanol got its structure (rewrite J39), so **`release/v1.0` has 1,681 structures and 1 name-only molecule (Terpineol)**.
+`status.py` 12-13: 24 of 67, 1,682 molecules, verbatim invariant clean, 0 productive rows in the queue; a rebuild of the release into a scratch
+folder gave the same three TSVs byte for byte. **Papers: `reports/openscent-methods-paper.tex` (methods, v0.4, for JCIM) and
+`reports/openscent-paper.tex` (data, v0.6); both now committed, both still carry TODOs for authorship and the Zenodo DOI.**
+**Only the mint waits for Mike** (his MolNFT v2 contract and mint script; card questions 2-8). The freeze, the Zenodo deposit and both papers do
+not: the chain is a mirror of the release, Zenodo is the repository. **Ivan, 12-13: prepare the freeze and draft a message to Mike.**
+Next, in order: (1) Ivan confirms the freeze goes ahead without a wider OCR check of names; (2) release rebuilt as v1.0 final from a clean
+tree, tagged, pushed (Ivan's OK); (3) Ivan deposits it on Zenodo; (4) DOI and frozen figures into both papers, every figure re-derived;
+(5) methods paper to ChemRxiv and JCIM, data paper after it.
 
 **Emails were READY (09-27):** preview live at https://vanpez.github.io/openscent/ (GitHub Pages,
 master /docs), linked in all three drafts, signed Ivan Pezzini. outreach/ and the shop lists
@@ -6571,3 +6583,63 @@ Mike provides the MolNFT v2 contract and the mint script; Ivan runs them. Nothin
   values, and what stays off the flat card.
 - From the earlier 10-29 entry, unchanged: the paper quotes 1,705; freeze and tag v1.0; Bauer/Garbe/Surburg (3 rows); 9-nordrimanol. Its commits,
   listed there as not pushed, were pushed the same day.
+
+## 2026-12-13 — catch-up log for 10-31 to 11-07; what waits for Mike and what does not
+
+No corpus or pipeline work was done between 2026-11-07 and today. This entry records the work of 10-31 to 11-07, which was committed
+but never logged, and today's check. `status.py` re-run today: COMBINED 24 of 67, 1,682 molecules by structure (1,643 by connectivity,
+1,798 by name text), 1,123 approve, 1,181 reject, 2,370 undecided, 0 productive rows in the queue, verbatim invariant clean. These are
+the 10-29 figures; nothing moved.
+
+### 1. 2026-10-31: licence basis of the patent rows; the paper split in two
+
+- `cc5e544`, `2ba34d7`: the release builder no longer calls patent text a "government work". US patents are not government works; their
+  text is typically not under copyright, and the rows now cite USPTO's terms of use in `licence_basis`. The README counts the retired
+  rows (42) instead of printing a fixed 30. `molecules.tsv` and `tags.tsv` did not change.
+- The single paper became two drafts. **Methods paper** (new): `reports/openscent-methods-paper.tex`, achemso class, for J. Chem. Inf.
+  Model.; bibliography `reports/openscent-methods.bib`; table-of-contents graphic `reports/openscent-methods-toc.tex`. Drafts 0.1 to 0.3
+  on 10-31 (0.2 added the affiliation; 0.3 the OPSIN version, the competing-interest note and the graphic). **Data paper:**
+  `reports/openscent-paper.tex` went from v0.4 (the combined paper) to v0.5, keeping what the corpus contains and how far it can be
+  trusted; it cites `reports/references.bib`. The headers of both files list which figures were computed that day and which were carried.
+
+### 2. 2026-11-06: 9-nordrimanol resolved; release and page rebuilt; papers refreshed
+
+- `9707f97`: rewrite J39. 9-nordrimanol is compound 34 of Ohloff & Giersch 1985, 2,5,5,8a-tetramethyldecahydronaphthalen-2-ol, stored
+  flat like 8-drimanol. Joachim Snellings found it in the paper; the drawing was checked against his SMILES. No name is left unresolved
+  in `names.jsonl`.
+- `c7f021a`, `d3dac1d`: release rebuilt from a clean tree. `release/v1.0/manifest.json` today: 1,682 molecules, 1,681 with a structure
+  (1,508 direct, 173 hand-derived), 1 name-only (Terpineol, no definite structure), 4,345 evidence rows, 24 of 67 terms.
+- `0742c11`: `docs/corpus.html` rebuilt; 9-nordrimanol with PubChem CID 14414001 (exact InChIKey match), properties and a 3D conformer.
+- Methods paper to v0.4 and data paper to v0.6, both for the 9-nordrimanol change.
+- 11-06 and 11-07: five patent crops were read by an external OCR pipeline as a test, and scored. Nothing in the corpus changed. Notes
+  are local only.
+
+### 3. Today: what is blocked and what is not
+
+- **Blocked on Mike:** the mint only. It needs his MolNFT v2 contract and mint script, and his answers to card questions 2-8
+  (`reports/molecule-card-v1.md`).
+- **Not blocked:** freezing and tagging v1.0, the Zenodo deposit and DOI, the methods paper (ChemRxiv, then JCIM), the data paper. The
+  plan of 10-29 already makes the chain a mirror and Zenodo the repository.
+- **Authorship** of both papers is still marked TODO in the sources. Claude's proposal, not yet Ivan's decision: submit with the
+  acknowledgements as drafted unless a different answer arrives before submission; nobody is listed as an author without their own yes.
+- **Check before the freeze:** a rebuild of the release into a scratch folder today gave `molecules.tsv`, `evidence.tsv` and `tags.tsv`
+  identical to the committed ones.
+
+### 4. Committed with this entry
+
+- The paper sources: `reports/openscent-paper.tex` (v0.6), `reports/openscent-methods-paper.tex` (v0.4), `reports/references.bib`,
+  `reports/openscent-methods.bib`, `reports/openscent-methods-toc.tex`. Before committing, comments about venue tactics and private
+  correspondence were moved out of the two .tex files into a local note; one placeholder line in the data paper now reads
+  "[To be completed.]". No other printed text changed.
+- Left untracked on purpose: the PDF previews, the intermediate drafts (`openscent-paper-v0.4.tex`, `-v0.5.tex`,
+  `openscent-methods-paper-v0.3.tex`; v0.4 of the data paper is `openscent-paper.tex` at `0742c11`), `reports/scent-map-options/`.
+
+### Open
+
+- Ivan: does v1.0 freeze as it stands, without a wider OCR check of molecule names? Any later correction would be a new release.
+- Freeze steps: builder writes "1.0" instead of "1.0-candidate" (README title, manifest, corpus page), rebuild from a clean tree, tag,
+  push with Ivan's OK, Zenodo deposit by Ivan, DOI into both papers and the README.
+- Both papers: re-derive every figure at the freeze; the carried one-time measurements are listed in each header.
+- Earlier entries, unchanged: Bauer/Garbe/Surburg (3 rows); root README refresh; linking `corpus.html` from the public pages; the 53
+  "approve-no-tag" rows; card questions 2-8.
+- Git: this entry and the paper sources are committed locally; not pushed.
