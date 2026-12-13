@@ -1,7 +1,7 @@
 {
  "version": "1.0-candidate",
- "built_at_utc": "2026-12-13T11:06:01+00:00",
- "git_head": "c7ec869ab3606d331c5052bf575593e8b7998b8c",
+ "built_at_utc": "2026-12-13T11:33:36+00:00",
+ "git_head": "1f0836a3a5336531a392be15ef962a4061cd0cc4",
  "tracked_files_modified_at_build": 0,
  "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
  "counts": {
@@ -62,10 +62,10 @@
   "corpus/rows/passage-rows.jsonl": "3159c027fa8b3a895ceed2d87aa8de622ac17c318335a58a0148bced1c1fa6d8",
   "corpus/rows/targeted-rows.jsonl": "a218707306212eb2a588666ad35d83e308c8401bee775ad45adf825a9e6c731f",
   "corpus/rows/exclusions.jsonl": "dc8d2374dee336d42ac52f9f5b86f1203d240f62bdb9fc0708564c17fd64c6fc",
-  "corpus/structures/names.jsonl": "81a6a6ba60b61f748733ca8b62e5400e5c254953ec7f5090b021bd9d18b83ac9",
+  "corpus/structures/names.jsonl": "1b453cf56b3491f4c5086dd87d11d7ac9866014211cacaa2b9782e33b757218d",
   "corpus/structures/pubchem-names.json": "0d237141f728bc30baa4b595686abc447b4980830715489e05c2cccb1ea28156",
   "corpus/raw-pubchem/smiles.json": "a12ef512cf1e82d9d4e6edeeb6fed1486eefe07459d7490f9c18a50d8697afbf",
-  "corpus/structures/rewrites.json": "87b5bb2344f4d07e134c75b4e08713fef9431fed3de7db6d77a03b128b601efb",
+  "corpus/structures/rewrites.json": "18354970358b656444d3793ea55e055d3baee8c838d58f1a6fa01c64def1fdc7",
   "ontology/odor_terms.tsv": "584956deaf19b12f4fd0a1a2b2dee2e9a7d0a0d14d29b1a9c062607cf7d1403b"
  }
 }

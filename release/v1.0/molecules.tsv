@@ -400,6 +400,7 @@ GYUGXFDKYNWRDY-UHFFFAOYSA-N	GYUGXFDKYNWRDY-UHFFFAOYSA-N	GYUGXFDKYNWRDY	2-methylp
 GYVGXEWAOAAJEU-UHFFFAOYSA-N	GYVGXEWAOAAJEU-UHFFFAOYSA-N	GYVGXEWAOAAJEU	Dimethyl-p-toluidine	CC1=CC=C(C=C1)N(C)C	pubchem-cid	direct	yes	aromatic	1	2	2	cameo;hsdb	Dimethyl-4-toluidine	7471	
 GZRPVYSKBVDCBV-UHFFFAOYSA-N	GZRPVYSKBVDCBV-UHFFFAOYSA-N	GZRPVYSKBVDCBV	Octan-Z-one oxime	CC(CCCCCC)=NO	rewritten	hand-derived	yes	clean;earthy;fresh;green;lavender	5	5	1	patent-sentence	Octan-Z-one oxime		
 HAMGRBXTJNITHG-UHFFFAOYSA-N	HAMGRBXTJNITHG-UHFFFAOYSA-N	HAMGRBXTJNITHG	Methyl Isocyanate	CN=C=O	pubchem-cid	direct	yes	pungent	1	2	2	niosh;osha	METHYL ISOCYANATE	12228	
+HAXARIVGMMVELD-UHFFFAOYSA-N	HAXARIVGMMVELD-UHFFFAOYSA-N	HAXARIVGMMVELD	4-methyl-delta-hexylactone	CC1CCC(OC1C)=O	rewritten	hand-derived	yes	fruity;hay	2	2	2	patent-sentence	4-methyl-delta-hexylactone		
 HBCWUELMHBWORT-UHFFFAOYSA-N	HBCWUELMHBWORT-UHFFFAOYSA-N	HBCWUELMHBWORT	2,3-dimethyl- 5,6,7,8-tetrahydroquinoxaline	CC1=NC=2CCCCC2N=C1C	opsin-verbatim;rewritten	direct	yes	honey;tobacco	2	4	2	patent-passage	2,3-dimethyl- 5,6,7,8-tetrahydroquinoxaline | 2,3-dimethyl-5,6,7, S-tetrahydroquinoxaline		
 HBPDKDSFLXWOAE-UHFFFAOYSA-N	HBPDKDSFLXWOAE-UHFFFAOYSA-N	HBPDKDSFLXWOAE	Tebuthiuron	CC(C)(C)C1=NN=C(S1)N(C)C(=O)NC	pubchem-cid	direct	yes	musty	1	1	1	hsdb	TEBUTHIURON	5383	
 HBVOEGGRCJCMLG-UHFFFAOYSA-N	HBVOEGGRCJCMLG-UHFFFAOYSA-N	HBVOEGGRCJCMLG	lanceol	CC(CO)=CCCC(=C)C1CC=C(CC1)C	rewritten	hand-derived	yes	woody	1	1	1	patent-sentence	lanceol		
@@ -663,7 +664,6 @@ KQGFVHRZEKHKIG-UHFFFAOYSA-N	KQGFVHRZEKHKIG-UHFFFAOYSA-N	KQGFVHRZEKHKIG	2,3a,4,5,
 KQNPFQTWMSNSAP-UHFFFAOYSA-N	KQNPFQTWMSNSAP-UHFFFAOYSA-N	KQNPFQTWMSNSAP	Isobutyric Acid	CC(C)C(=O)O	pubchem-cid	direct	yes	pungent	1	1	1	hsdb	ISOBUTYRIC ACID	6590	
 KQPXJFAYGYIGRU-UHFFFAOYSA-N	KQPXJFAYGYIGRU-UHFFFAOYSA-N	KQPXJFAYGYIGRU	3,3′-dimethoxy-4,4′-dihydroxystilbene	COC=1C=C(C=CC1O)C=CC1=CC(=C(C=C1)O)OC	opsin-verbatim	direct	yes	vanilla	1	1	1	patent-sentence	3,3′-dimethoxy-4,4′-dihydroxystilbene		
 KRIOVPPHQSLHCZ-UHFFFAOYSA-N	KRIOVPPHQSLHCZ-UHFFFAOYSA-N	KRIOVPPHQSLHCZ	1-Phenyl-1-propanone	CCC(=O)C1=CC=CC=C1	pubchem-cid	direct	yes	floral	1	1	1	hsdb	PHENYL ETHYL KETONE	7148	
-KSFJZYURRNSMGO-UHFFFAOYSA-N	KSFJZYURRNSMGO-UHFFFAOYSA-N	KSFJZYURRNSMGO	4-methyl-delta-hexylactone	CC1CC(OC(C1)C)=O	rewritten	hand-derived	yes	fruity;hay	2	2	2	patent-sentence	4-methyl-delta-hexylactone		
 KSMVZQYAVGTKIV-UHFFFAOYSA-N	KSMVZQYAVGTKIV-UHFFFAOYSA-N	KSMVZQYAVGTKIV	Decanal	CCCCCCCCCC=O	pubchem-cid	direct	yes	citrus;fatty;floral;orange;sweet;waxy	6	9	1	hsdb	DECALDEHYDE	8175	
 KTFOGXCEURDBFJ-UHFFFAOYSA-N	KTFOGXCEURDBFJ-UHFFFAOYSA-N	KTFOGXCEURDBFJ	13-methyl-9-cyclopentadecen-15-olide	CC1CCC=CCCCCCCCC(OCC1)=O	rewritten	hand-derived	yes	musk;woody	2	2	1	patent-sentence	13-methyl-9-cyclopentadecen-15-olide		
 KUHRRHFHVFIYSN-UHFFFAOYSA-N	KUHRRHFHVFIYSN-UHFFFAOYSA-N	KUHRRHFHVFIYSN	3-methoxy-4-homoisotwistane	COC12CC3CCC2C(CCC1)C3	rewritten	hand-derived	yes	lavender	1	1	1	patent-sentence	3-methoxy-4-homoisotwistane		
@@ -684,6 +684,7 @@ KXKVLQRXCPHEJC-UHFFFAOYSA-N	KXKVLQRXCPHEJC-UHFFFAOYSA-N	KXKVLQRXCPHEJC	Methyl Ac
 KXRPCFINVWWFHQ-UHFFFAOYSA-N	KXRPCFINVWWFHQ-UHFFFAOYSA-N	KXRPCFINVWWFHQ	Cadusafos	CCC(C)SP(=O)(OCC)SC(C)CC	pubchem-cid	direct	yes	musty	1	1	1	hsdb	Cadusafos	91752	
 KXSDPILWMGFJMM-AEJSXWLSSA-N	KXSDPILWMGFJMM-AEJSXWLSSA-N	KXSDPILWMGFJMM	Trans-sabinene hydrate	CC(C)[C@@]12CC[C@@]([C@@H]1C2)(C)O	pubchem-name	direct	yes	green;mint;spicy	3	3	1	patent-sentence	Trans-sabinene hydrate		
 KYGHUAXYYXBEQV-UHFFFAOYSA-N	KYGHUAXYYXBEQV-UHFFFAOYSA-N	KYGHUAXYYXBEQV	4-[6-(1,1-Dimethylethyl)-2,3-dihydro-1,1-dimethyl-1H-inden-4-yl]-pyrimidine	CC(C)(C)C1=CC(=C2CCC(C2=C1)(C)C)C1=NC=NC=C1	opsin-verbatim	direct	yes	fatty	1	1	1	patent-sentence	4-[6-(1,1-Dimethylethyl)-2,3-dihydro-1,1-dimethyl-1H-inden-4-yl]-pyrimidine		
+KYGSYTRHCDNSGS-UHFFFAOYSA-N	KYGSYTRHCDNSGS-UHFFFAOYSA-N	KYGSYTRHCDNSGS	1-phenylpenten-4-one-1	C1(=CC=CC=C1)C(CCC=C)=O	rewritten	hand-derived	yes	floral	1	1	2	patent-sentence	1-phenylpenten-4-one-1		
 KZBUYRJDOAKODT-UHFFFAOYSA-N	KZBUYRJDOAKODT-UHFFFAOYSA-N	KZBUYRJDOAKODT	Chlorine	ClCl	pubchem-cid	direct	yes	pungent	1	4	4	cameo;hsdb;niosh;osha	CHLORINE	24526	
 LARODFPLUQXFCQ-UHFFFAOYSA-N	LARODFPLUQXFCQ-UHFFFAOYSA-N	LARODFPLUQXFCQ	5-tert-butyl-2-indancarbaldehyde	C(C)(C)(C)C=1C=C2CC(CC2=CC1)C=O	opsin-verbatim	direct	yes	floral;green;watery	3	3	1	patent-sentence	5-tert-butyl-2-indancarbaldehyde		
 LBKHGAIELUNYML-ZRDIBKRKSA-N	LBKHGAIELUNYML-ZRDIBKRKSA-N	LBKHGAIELUNYML	(4E)-4-methyl-5-(4-methylphenyl)-4-pentenal	C/C(/CCC=O)=C\C1=CC=C(C=C1)C	opsin-verbatim	direct	yes	anisic;lily;powdery;watery	4	4	2	patent-sentence	(4E)-4-methyl-5-(4-methylphenyl)-4-pentenal		
@@ -1113,7 +1114,6 @@ RJSFGNULLFXNLF-UHFFFAOYSA-N	RJSFGNULLFXNLF-UHFFFAOYSA-N	RJSFGNULLFXNLF	4,5-dihyd
 RJUFJBKOKNCXHH-UHFFFAOYSA-N	RJUFJBKOKNCXHH-UHFFFAOYSA-N	RJUFJBKOKNCXHH	Methyl propionate	CCC(=O)OC	pubchem-cid	direct	yes	fruity;sweet	2	2	1	hsdb	METHYL PROPIONATE	11124	
 RKHXNBJRDQOIOQ-UHFFFAOYSA-N	RKHXNBJRDQOIOQ-UHFFFAOYSA-N	RKHXNBJRDQOIOQ	Dichloroethylsilane	CC[SiH](Cl)Cl	pubchem-cid	direct	yes	pungent	1	1	1	cameo	ETHYLDICHLOROSILANE	15706	
 RLBIQVVOMOPOHC-UHFFFAOYSA-N	RLBIQVVOMOPOHC-UHFFFAOYSA-N	RLBIQVVOMOPOHC	Methyl Parathion	COP(=S)(OC)OC1=CC=C(C=C1)[N+](=O)[O-]	pubchem-cid	direct	yes	pungent	1	4	4	cameo;hsdb;niosh;osha	METHYL PARATHION	4130	
-RLHCQBFIHZBZMU-UHFFFAOYSA-N	RLHCQBFIHZBZMU-UHFFFAOYSA-N	RLHCQBFIHZBZMU	1-phenylpenten-4-one-1	C1(=CC=CC=C1)C=CCC(C)=O	rewritten	hand-derived	yes	floral	1	1	2	patent-sentence	1-phenylpenten-4-one-1		
 RLSSMJSEOOYNOY-UHFFFAOYSA-N	RLSSMJSEOOYNOY-UHFFFAOYSA-N	RLSSMJSEOOYNOY	M-Cresol	CC1=CC(=CC=C1)O	pubchem-cid	direct	yes	sweet	1	3	3	cameo;hsdb;niosh	m-CRESOL	342	
 RLXROWVGHRKLQF-HUUCEWRRSA-N	RLXROWVGHRKLQF-HUUCEWRRSA-N	RLXROWVGHRKLQF	Cis-4a,5,6,7,8,8a-hexahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone	CC=1C(C[C@]2(CCCC([C@]2(C1)C)(C)C)C)=O	opsin-verbatim	direct	yes	green;spicy;woody	3	3	2	patent-sentence	Cis-4a,5,6,7,8,8a-hexahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone		
 RLXROWVGHRKLQF-UHFFFAOYSA-N	RLXROWVGHRKLQF-UHFFFAOYSA-N	RLXROWVGHRKLQF	Cis-4a,5,6,7,8,8a-hexahydro-3,4a5,5,8apentamethyl-2( lH)-naphthalenone	CC=1C(CC2(CCCC(C2(C1)C)(C)C)C)=O	rewritten	hand-derived	yes	green;woody	2	2	1	patent-sentence	Cis-4a,5,6,7,8,8a-hexahydro-3,4a5,5,8apentamethyl-2( lH)-naphthalenone		
