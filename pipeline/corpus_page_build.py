@@ -283,11 +283,24 @@ def main() -> int:
     def js(o):
         return json.dumps(o, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
 
-    page = TEMPLATE.replace("/*DATA*/", js(data)).replace("/*EVID*/", js(evid)).replace("/*C3D*/", js(c3))
+    template = TEMPLATE
+    if man.get("version") == "1.0":          # the frozen release (release_build.py --final): drop the "candidate" wording
+        for old, new, n in FINAL_WORDING:
+            assert template.count(old) == n, (old, template.count(old))
+            template = template.replace(old, new)
+    page = template.replace("/*DATA*/", js(data)).replace("/*EVID*/", js(evid)).replace("/*C3D*/", js(c3))
     OUT.write_text(page, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}  ({OUT.stat().st_size/1e6:.2f} MB)")
     return 0
 
+
+# (text in the template, its replacement on the frozen release, how many times it must occur)
+FINAL_WORDING = [
+    ("every molecule of v1.0 (candidate)", "every molecule of v1.0", 2),
+    ("the OpenScent v1.0 candidate:", "OpenScent v1.0:", 1),
+    ("<small>candidate</small>", "", 1),
+    ("The v1.0 <i>candidate</i>: not frozen yet. ", "OpenScent v1.0, frozen. ", 1),
+]
 
 TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

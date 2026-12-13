@@ -4,6 +4,7 @@ release_build.py — the v1.0 release export: the CC0 corpus as flat, self-descr
 
     python3 pipeline/release_build.py                 # writes release/v1.0/ (refuses if it exists)
     python3 pipeline/release_build.py --out DIR [--force]
+    python3 pipeline/release_build.py --final --force # the freeze: version 1.0, no '(candidate)'; clean tree only
 
 Offline. Reads the same files status.py reads and counts the same way (it imports
 status.py's own loaders and re-applies its row rules); it then RUNS status.py and refuses to
@@ -63,6 +64,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "release" / "v1.0"))
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--final", action="store_true",
+                    help="the freeze: version '1.0' and no '(candidate)' in the README; refuses unless the tree is clean")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     if out.exists() and any(out.iterdir()) and not a.force:
@@ -308,7 +311,7 @@ def main() -> int:
               "terms_at_bar": len(at_bar), "terms_total": N_TAGS, "unmapped_descriptor_pairs_skipped": sum(unmapped.values())}
     print(json.dumps(counts, indent=1))
 
-    (out / "README.md").write_text(README.format(
+    (out / "README.md").write_text((README if not a.final else README.replace("v1.0 (candidate)", "v1.0", 1)).format(
         molecules=len(mrows), with_structure=n_ik, name_only=n_none, direct=n_direct, hand=n_hand, conn=n_conn,
         evidence=len(erows), at_bar=len(at_bar), n_tags=N_TAGS, bar=BAR, at_bar_list=", ".join(at_bar),
         types="; ".join(f"{k} {v}" for k, v in sorted(by_type.items())), retired=retired,
@@ -334,7 +337,9 @@ def main() -> int:
     except ValueError:
         outspec = []
     dirty = git("status", "--porcelain", "--untracked-files=no", "--", ".", *outspec)
-    manifest = {"version": "1.0-candidate", "built_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+    if a.final and (dirty is None or dirty.strip()):
+        sys.exit("--final needs a clean tree (tracked files are modified, or git could not be read) — nothing was written")
+    manifest = {"version": "1.0" if a.final else "1.0-candidate", "built_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 "git_head": head, "tracked_files_modified_at_build": (len(dirty.splitlines()) if dirty is not None else None),
                 "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
                 "counts": counts, "terms_at_bar": at_bar,
