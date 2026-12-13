@@ -707,10 +707,10 @@
   },
   {
    "id": "M75",
-   "strength": "M",
+   "strength": "S",
    "raw": "1-phenylpenten-4-one-1",
-   "reading": "5-phenylpent-4-en-2-one",
-   "why": "old style: 1-phenyl-pent-1-en-4-one. Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "reading": "1-phenylpent-4-en-1-one",
+   "why": "old-style name with the locants after the suffixes: the double bond at 4, the ketone at 1. US4507225A draws the genus in its abstract as aryl-CO-CH2-CH2-C(R2)=CH2 and calls it '1-phenylpenten-4-one-1 and methyl homologues thereof' (page image read 2026-12-13). PubChem CID 101362. The earlier reading, 5-phenylpent-4-en-2-one, took the locants the other way round and was wrong. Corrected and approved by Ivan 2026-12-13"
   },
   {
    "id": "M76",
@@ -819,10 +819,10 @@
   },
   {
    "id": "M91",
-   "strength": "M",
+   "strength": "S",
    "raw": "4-methyl-delta-hexylactone",
-   "reading": "4,6-dimethyloxan-2-one",
-   "why": "delta-hexalactone = 6-methyloxan-2-one; 4-methyl added. Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "reading": "5,6-dimethyloxan-2-one",
+   "why": "the 4 is a locant of the hydroxy acid, not of the ring: US20070254826A1 defines the compound as '4-methyl-5-hydroxy-hexanoic acid lactone or 5,6-dimethyltetrahydro-2H-pyran-2-one' and draws it as formula A (page image read 2026-12-13). PubChem CID 544628. The earlier reading, 4,6-dimethyloxan-2-one, put the methyl on ring carbon 4 and was wrong. Flat: the patent allows every stereoisomer. Corrected and approved by Ivan 2026-12-13"
   },
   {
    "id": "M92",
