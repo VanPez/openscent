@@ -232,7 +232,10 @@ folder gave the same three TSVs byte for byte. **Papers: `reports/openscent-meth
 not: the chain is a mirror of the release, Zenodo is the repository. **Ivan, 12-13: prepare the freeze and draft a message to Mike.**
 **Later 12-13: the freeze is one command (`release_build.py --final --force`, then `corpus_page_build.py`); tested in a scratch folder, not run on
 `release/v1.0`, nothing tagged, nothing pushed. A message to Mike is drafted (local), not sent.**
-Next, in order: (1) Ivan confirms the freeze goes ahead without a wider OCR check of names; (2) release rebuilt as v1.0 final from a clean
+**12-13, evening: Ivan decided NOT to freeze before the names are checked against the patent page images. The 15 priority names are done
+(13 today, 2 on 11-06): 14 agree, 1 structure was wrong and is corrected (J38, see the last entry). Headline unchanged: 24 of 67, 1,682
+molecules. The other 65 names of the list are NOT checked yet; the freeze waits for them.**
+Next, in order: (1) the remaining 65 names read from the page images, Ivan decides every disagreement; (2) release rebuilt as v1.0 final from a clean
 tree, tagged, pushed (Ivan's OK); (3) Ivan deposits it on Zenodo; (4) DOI and frozen figures into both papers, every figure re-derived;
 (5) methods paper to ChemRxiv and JCIM, data paper after it.
 
@@ -6671,3 +6674,58 @@ Then push with Ivan's OK (the tag too), Zenodo deposit by Ivan, DOI into both pa
 ### Open
 
 - Unchanged from the entry above. Git: four local commits today (`2337605`, `9557479`, `eb12000` and this entry); not pushed.
+
+## 2026-12-13 (evening) — priority names read from the patent page images; J38 corrected
+
+Ivan's decision: no freeze until the names whose structure rests on a repair have been checked against the page images. The check
+does not wait for any outside pipeline: the page images are Google Patents PDFs, fetched on Hetzner, rendered at 300 dpi on the Mac,
+and read by Claude; Ivan decides every disagreement.
+
+### 1. What was read
+
+The 30 October list has 80 names: 15 marked "check" (no clean printing found, and the repair decides what the name means) and 65
+"confirm". Two of the 15 were read from crops on 11-06. The other 13, from 11 patents, were read today.
+
+- **12 agree with the corpus reading.** US10045551B2 ("ceeyclohex" is a typo in the print; the patent lists the clean name as its
+  compound 32); US10889558B2 ("5,7,9,9,9,13" is a slip in the print, the line above has 5,7,9,9,13); US20080214419A1 (printed as
+  extracted, with its alpha and beta); US2815382A, three names (alpha, alpha, beta); US3673266A (Dihydro-beta-santalol); US3764601A
+  ("2-methyl", "[d]"); US3812059A ("n-propyl"); US3819712A (8-methylthio-p-menthan-3-one); US3892809A (the page prints the repaired
+  reading outright, 1-hydroxy-1-butyryl); US6177400B1 ("4,4,6" is printed four times, but the patent's numbered formula (I) and its
+  column 2 say 4,6,6).
+- **1 disagrees: J38**, below.
+
+### 2. J38 corrected (`c7ec869`)
+
+`hexahydro-1,5,5-trimethyl-2H-2,4-a-methanonaphthalene-1(5H)-one` (US4250338A and five family documents; tags green, woody). The
+name is printed as extracted and is impossible as printed, so the text could not settle it. The reaction drawings on the page of
+columns 25-26 do. Example IX, the example the sentence names, starts from 1-methyl-4-(4-methyl-3-penten-1-yl)-3-cyclohexene-1-
+carboxaldehyde and draws the product with the methyl on the bridgehead carbon next to the C=O. Example VIII, which the patent names
+"2,5,5-trimethyl", starts from the 6-methyl aldehyde and draws the methyl one carbon further away. The patent's methyl locants run one
+lower than the systematic ones.
+
+- Was: 3,5,5-trimethyl isomer, `CC1C2C(C3CCCC(C3(C1)C2)(C)C)=O`, KECSZPXAXJKCSD-UHFFFAOYSA-N, CID 44154114.
+- Now: 2,5,5-trimethyl isomer, `CC12C(C3CCCC(C3(CC1)C2)(C)C)=O`, UBSJUMZOLIKMIE-UHFFFAOYSA-N, CID 4520840 (exact InChIKey match).
+- The 10-29 reading had set the 2,5,5 isomer aside because the patent uses that name for Example VIII. It was the isomer Joachim
+  Snellings had proposed. The rewrite is now graded strong; its reason in `rewrites.json` says what was read and by whom (Claude read
+  the drawings; Ivan approved).
+- M95 (8-methylthio-p-menthan-3-one): structure unchanged, reason reworded. The "1-methylthio" the old reason mentioned is another
+  compound (Example 5, from piperitone) and is not in the corpus.
+
+### 3. Rebuilt
+
+- `status.py`: unchanged. COMBINED 24 of 67, 1,682 molecules (1,643 by connectivity, 1,798 by name text), verbatim invariant clean.
+- `release/v1.0` (still "candidate") rebuilt from a clean tree (`eaad1fa`): one row changed in `molecules.tsv`, four in
+  `evidence.tsv`; `tags.tsv` unchanged.
+- PubChem 3D conformer and properties for the new structure fetched on Hetzner (staging folder removed): one entry added to
+  `conformers.json` and to `pubchem-props.json` (C14H22O, 206.32, XLogP3 3.7), nothing else changed. `docs/corpus.html` rebuilt;
+  JavaScript passes `node --check`.
+
+### Open
+
+- **The 65 "confirm" names are not checked.** The J38 error came from a hand-derived reading of an impossible printed name, not from
+  a character repair, so fewer surprises are expected there (Claude's expectation, not a measurement).
+- Wider question the J38 case raises: other hand-derived structures whose reason rests on elimination rather than on the patent's
+  own text or drawings. Not surveyed.
+- Papers: figures unchanged by this correction; the methods paper's account of rewrites could cite this case. Not edited.
+- Freeze steps and the message to Mike: as in the two entries above; the message is still not sent.
+- Git: today's commits are local; not pushed.
