@@ -1,33 +1,31 @@
 {
  "version": "1.0-candidate",
- "built_at_utc": "2026-12-27T13:43:16+00:00",
- "git_head": "b8b7cd1040e478c441604c538952959e24369a16",
+ "built_at_utc": "2026-12-27T17:26:48+00:00",
+ "git_head": "3aa2a96b79701a22b2666d3f48543825185c4b90",
  "tracked_files_modified_at_build": 0,
  "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
  "counts": {
-  "molecules": 1682,
-  "molecules_with_structure": 1681,
-  "molecules_connectivity_only": 1642,
-  "structure_direct": 1508,
-  "structure_hand_derived": 173,
+  "molecules": 1611,
+  "molecules_with_structure": 1610,
+  "molecules_connectivity_only": 1573,
+  "structure_direct": 1430,
+  "structure_hand_derived": 180,
   "molecules_name_only": 1,
-  "evidence_rows": 4345,
+  "evidence_rows": 4083,
   "evidence_by_source_type": {
-   "cameo": 399,
-   "hsdb": 1015,
-   "niosh": 179,
-   "osha": 190,
+   "cameo": 383,
+   "hsdb": 926,
+   "niosh": 173,
+   "osha": 186,
    "patent-passage": 16,
-   "patent-sentence": 2537,
+   "patent-sentence": 2390,
    "patent-targeted": 9
   },
-  "terms_at_bar": 24,
+  "terms_at_bar": 22,
   "terms_total": 67,
-  "unmapped_descriptor_pairs_skipped": 450
+  "unmapped_descriptor_pairs_skipped": 438
  },
  "terms_at_bar": [
-  "acid",
-  "aldehydic",
   "amber",
   "animalic",
   "aromatic",
@@ -52,20 +50,20 @@
   "woody"
  ],
  "status_py_headline": {
-  "COMBINED": "COMBINED   24 of 67   1682 molecules",
-  "at_the_bar": "AT THE BAR (24):\n  acid, aldehydic, amber, animalic, aromatic, camphoraceous, citrus, earthy, fatty, floral, fresh, fruity, green, herbal, lily, mint, musk, musty, powdery, pungent, rose, spicy, sweet, woody"
+  "COMBINED": "COMBINED   22 of 67   1611 molecules",
+  "at_the_bar": "AT THE BAR (22):\n  amber, animalic, aromatic, camphoraceous, citrus, earthy, fatty, floral, fresh, fruity, green, herbal, lily, mint, musk, musty, powdery, pungent, rose, spicy, sweet, woody"
  },
  "inputs_sha256": {
   "corpus/rows/review.jsonl": "421a216f5049f944588168d33ad7455f9a00f5bfca5e4c45c42ea71e4ff2cba6",
-  "corpus/rows/pubchem-rows.jsonl": "dda2396e161c6628c8730a57e59d716be7cec625ad451a2f4e1cbf0d4ce92648",
-  "corpus/rows/pubchem-physdesc-rows.jsonl": "18a44a34897ef0035e61c33c02e2d10eb02925033aefad70d7cdb30600c94ed8",
+  "corpus/rows/pubchem-rows.jsonl": "6b123681d97e62d8186161914513cec81be2bd7e4aa18c8896ee5dad8eeacad4",
+  "corpus/rows/pubchem-physdesc-rows.jsonl": "000330ceddb4201ddf178fc7623fac344cf99482dd6528525cdf2bce55df0e1d",
   "corpus/rows/passage-rows.jsonl": "3159c027fa8b3a895ceed2d87aa8de622ac17c318335a58a0148bced1c1fa6d8",
   "corpus/rows/targeted-rows.jsonl": "a218707306212eb2a588666ad35d83e308c8401bee775ad45adf825a9e6c731f",
-  "corpus/rows/exclusions.jsonl": "dc8d2374dee336d42ac52f9f5b86f1203d240f62bdb9fc0708564c17fd64c6fc",
-  "corpus/structures/names.jsonl": "1b453cf56b3491f4c5086dd87d11d7ac9866014211cacaa2b9782e33b757218d",
+  "corpus/rows/exclusions.jsonl": "8f5519bc0d47047db5006300d3d3204516e9cd5a03cec8561832ac983516319e",
+  "corpus/structures/names.jsonl": "2302357ca1fa01d8d96d7c97a6b3ca5c9a009364b2fb099261db6ddf2af35112",
   "corpus/structures/pubchem-names.json": "0d237141f728bc30baa4b595686abc447b4980830715489e05c2cccb1ea28156",
-  "corpus/raw-pubchem/smiles.json": "a12ef512cf1e82d9d4e6edeeb6fed1486eefe07459d7490f9c18a50d8697afbf",
-  "corpus/structures/rewrites.json": "18354970358b656444d3793ea55e055d3baee8c838d58f1a6fa01c64def1fdc7",
+  "corpus/raw-pubchem/smiles.json": "c4c9c5b468e97161fbc3fb999fc9cb90aca83d6e2ad6623c8b66fa6a1e3b6c3e",
+  "corpus/structures/rewrites.json": "d3c0e739587e3d5f7d5a470f57b312ad8ade29b4a8204ad5f3aa230bbe9aeebc",
   "ontology/odor_terms.tsv": "584956deaf19b12f4fd0a1a2b2dee2e9a7d0a0d14d29b1a9c062607cf7d1403b"
  }
 }
