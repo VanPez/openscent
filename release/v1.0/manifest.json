@@ -1,29 +1,29 @@
 {
  "version": "1.0-candidate",
- "built_at_utc": "2026-12-27T17:26:48+00:00",
- "git_head": "3aa2a96b79701a22b2666d3f48543825185c4b90",
+ "built_at_utc": "2026-12-27T17:42:54+00:00",
+ "git_head": "4fedc7f408c6d81717e08719655c37e12beeda39",
  "tracked_files_modified_at_build": 0,
  "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
  "counts": {
-  "molecules": 1611,
-  "molecules_with_structure": 1610,
-  "molecules_connectivity_only": 1573,
-  "structure_direct": 1430,
+  "molecules": 1610,
+  "molecules_with_structure": 1609,
+  "molecules_connectivity_only": 1572,
+  "structure_direct": 1429,
   "structure_hand_derived": 180,
   "molecules_name_only": 1,
-  "evidence_rows": 4083,
+  "evidence_rows": 4079,
   "evidence_by_source_type": {
    "cameo": 383,
    "hsdb": 926,
    "niosh": 173,
    "osha": 186,
    "patent-passage": 16,
-   "patent-sentence": 2390,
+   "patent-sentence": 2386,
    "patent-targeted": 9
   },
   "terms_at_bar": 22,
   "terms_total": 67,
-  "unmapped_descriptor_pairs_skipped": 438
+  "unmapped_descriptor_pairs_skipped": 436
  },
  "terms_at_bar": [
   "amber",
@@ -50,7 +50,7 @@
   "woody"
  ],
  "status_py_headline": {
-  "COMBINED": "COMBINED   22 of 67   1611 molecules",
+  "COMBINED": "COMBINED   22 of 67   1610 molecules",
   "at_the_bar": "AT THE BAR (22):\n  amber, animalic, aromatic, camphoraceous, citrus, earthy, fatty, floral, fresh, fruity, green, herbal, lily, mint, musk, musty, powdery, pungent, rose, spicy, sweet, woody"
  },
  "inputs_sha256": {
@@ -59,11 +59,11 @@
   "corpus/rows/pubchem-physdesc-rows.jsonl": "000330ceddb4201ddf178fc7623fac344cf99482dd6528525cdf2bce55df0e1d",
   "corpus/rows/passage-rows.jsonl": "3159c027fa8b3a895ceed2d87aa8de622ac17c318335a58a0148bced1c1fa6d8",
   "corpus/rows/targeted-rows.jsonl": "a218707306212eb2a588666ad35d83e308c8401bee775ad45adf825a9e6c731f",
-  "corpus/rows/exclusions.jsonl": "8f5519bc0d47047db5006300d3d3204516e9cd5a03cec8561832ac983516319e",
-  "corpus/structures/names.jsonl": "2302357ca1fa01d8d96d7c97a6b3ca5c9a009364b2fb099261db6ddf2af35112",
+  "corpus/rows/exclusions.jsonl": "8a9383ca20b67d4d9ac8f69f3546e47af0e62231d08266d1c9762676b3cc44f4",
+  "corpus/structures/names.jsonl": "c9e97ebf0db78223595715c96b6e1e4b2cee83acff04ef8add9e1c9b27de338b",
   "corpus/structures/pubchem-names.json": "0d237141f728bc30baa4b595686abc447b4980830715489e05c2cccb1ea28156",
   "corpus/raw-pubchem/smiles.json": "c4c9c5b468e97161fbc3fb999fc9cb90aca83d6e2ad6623c8b66fa6a1e3b6c3e",
-  "corpus/structures/rewrites.json": "d3c0e739587e3d5f7d5a470f57b312ad8ade29b4a8204ad5f3aa230bbe9aeebc",
+  "corpus/structures/rewrites.json": "97ea6b78643a8e434b6c82e9019d16792aaab9fbab5146283f30f4c6f8c92a56",
   "ontology/odor_terms.tsv": "584956deaf19b12f4fd0a1a2b2dee2e9a7d0a0d14d29b1a9c062607cf7d1403b"
  }
 }
