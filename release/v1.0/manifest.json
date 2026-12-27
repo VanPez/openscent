@@ -1,7 +1,7 @@
 {
  "version": "1.0-candidate",
- "built_at_utc": "2026-12-13T11:33:36+00:00",
- "git_head": "1f0836a3a5336531a392be15ef962a4061cd0cc4",
+ "built_at_utc": "2026-12-27T13:43:16+00:00",
+ "git_head": "b8b7cd1040e478c441604c538952959e24369a16",
  "tracked_files_modified_at_build": 0,
  "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
  "counts": {

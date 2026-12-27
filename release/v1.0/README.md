@@ -1,8 +1,11 @@
 # OpenScent v1.0 (candidate) — the corpus as flat files
 
 **CC0 1.0.** A structure–odour corpus built only from public-domain sources: United States patent text and
-United States government databases (HSDB, CAMEO Chemicals, OSHA, NIOSH) read through PubChem. Every molecule
-name and every descriptor in `evidence.tsv` is a verbatim substring of its `quote`; nothing is generated.
+United States government databases (HSDB, CAMEO Chemicals, OSHA, NIOSH) read through PubChem. Every descriptor
+in `evidence.tsv` is a verbatim substring of its `quote`; nothing is generated. Every patent-side molecule name is
+too (for a `passage` row, of its `antecedent`). **A database row's molecule comes from the record's PubChem compound
+identifier, not from the quote:** the quote is often the odour clause alone (`SWEET`), so the name can be absent from
+it or differ in case.
 
 | file | one line per | lines |
 |---|---|---|
