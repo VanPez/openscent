@@ -83,7 +83,7 @@ def main() -> int:
         sys.exit(f"{out} exists and is not empty — pass --force to overwrite (nothing was changed)")
 
     surf = S.load_tags()
-    exkeys = S.excluded_keys()
+    exkeys, parts = S.excluded_keys(), S.retired_descriptors()
     ident = S.load_identity()
     if not ident:
         sys.exit("corpus/structures/names.jsonl missing — run pipeline/structures.py first")
@@ -109,7 +109,7 @@ def main() -> int:
         ev.append(kw)
 
     # ---- patent sentence rows (review.jsonl), approved and not retired
-    retired = 0
+    retired = retired_part = 0
     for r in S.jsonl(S.REVIEW):
         if r.get("decision") != "approve":
             continue
@@ -117,19 +117,22 @@ def main() -> int:
         if (r.get("source_id"), " ".join(sent.split())) in exkeys:
             retired += 1
             continue
-        mols = [m.strip() for m in (r.get("molecules") or []) if m.strip()]
-        for d in (r.get("tags") or r.get("descriptors") or []):
-            d = d.strip()
-            tag = surf.get(d.lower())
-            if tag is None:
-                if d:
-                    unmapped[d.lower()] += 1
-                continue
-            for m in mols:
-                add(side="patent", name=S.norm(m), mol=m, desc=d, tag=tag, quote=sent, antecedent="",
-                    scope="sentence", stype="patent-sentence", source_id=r.get("source_id"),
-                    docs=";".join(r.get("sources") or [r.get("source_id")]), url="", licence=PATENT_LICENCE,
-                    how="human-approved", offset=r.get("char_offset"))
+        live = S.without_retired(r, parts)
+        retired_part += S.pairs([r]) - S.pairs(live)
+        for r in live:
+            mols = [m.strip() for m in (r.get("molecules") or []) if m.strip()]
+            for d in (r.get("tags") or r.get("descriptors") or []):
+                d = d.strip()
+                tag = surf.get(d.lower())
+                if tag is None:
+                    if d:
+                        unmapped[d.lower()] += 1
+                    continue
+                for m in mols:
+                    add(side="patent", name=S.norm(m), mol=m, desc=d, tag=tag, quote=sent, antecedent="",
+                        scope="sentence", stype="patent-sentence", source_id=r.get("source_id"),
+                        docs=";".join(r.get("sources") or [r.get("source_id")]), url="", licence=PATENT_LICENCE,
+                        how="human-approved", offset=r.get("char_offset"))
 
     # ---- database rows (HSDB; CAMEO/OSHA/NIOSH), counted exactly as status.py counts them
     for r in S.jsonl(S.PUBCHEM):
@@ -143,7 +146,7 @@ def main() -> int:
                 antecedent="", scope="sentence", stype="hsdb", source_id="HSDB", docs="", url=r.get("source_url"),
                 licence=r.get("license_url") or "", how=how, offset=r.get("span_offset"), cid=r.get("molecule_cid"))
     if S.PHYSDESC.exists():
-        for r in S.jsonl(S.PHYSDESC):
+        for r in S.live_rows(S.PHYSDESC):
             held = bool(r.get("needs_review"))
             if held and r.get("review_decision") != "approve":
                 continue
@@ -330,6 +333,7 @@ def main() -> int:
         molecules=len(mrows), with_structure=n_ik, name_only=n_none, direct=n_direct, hand=n_hand, conn=n_conn,
         evidence=len(erows), at_bar=len(at_bar), n_tags=N_TAGS, bar=BAR, at_bar_list=", ".join(at_bar),
         types="; ".join(f"{k} {v}" for k, v in sorted(by_type.items())), retired=retired,
+        retired_part=retired_part, excluded=sum(1 for p in (S.PUBCHEM, S.PHYSDESC) if p.exists() for r in S.jsonl(p) if r.get("excluded")),
         # singular or plural for the name-only count (one left after 9-nordrimanol, 2026-11-06)
         has_are=("has", "is") if n_none == 1 else ("have", "are"),
         mol_it=("molecule", "it is", "its") if n_none == 1 else ("molecules", "they are", "their")), encoding="utf-8")
@@ -426,7 +430,9 @@ it or differ in case.
   rejected, and have not been read by a human**. Their absence is a recall limit, not a judgement.
 - CC0 waives copyright, not patents: a molecule appearing here says nothing about live patent claims.
 - Not in this release: the separately licensed Olfatorium descriptor layer (`licensed/`), {retired} retired patent rows that
-  relayed copyrighted reference works, and every rejected or undecided row.
+  relayed copyrighted reference works, {retired_part} further patent (molecule, descriptor) pairs and {excluded} database rows that
+  were retired as wrong, unsupported or without a definite structure, and every rejected or undecided row. All of them
+  stay in `corpus/rows/`, each with its reason.
 
 Source code: Apache-2.0, https://github.com/VanPez/openscent
 """

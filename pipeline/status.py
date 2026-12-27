@@ -185,7 +185,63 @@ def excluded_keys() -> set:
     (Arctander, Fenaroli, Good Scents) — see pipeline/exclude_quotes.py."""
     if not EXCLUSIONS.exists():
         return set()
-    return {(r["source_id"], " ".join(r["sentence"].split())) for r in jsonl(EXCLUSIONS)}
+    return {(r["source_id"], " ".join(r["sentence"].split())) for r in jsonl(EXCLUSIONS) if not r.get("descriptors")}
+
+
+def retired_descriptors() -> dict:
+    """(source_id, sentence, molecule) -> {descriptor spans retired}. The finer form of the same record, added
+    2026-12-27 (row review): an exclusions.jsonl line WITH `molecule` and `descriptors` retires only those
+    descriptors of that molecule; the rest of the sentence stays in the corpus."""
+    out = collections.defaultdict(set)
+    if EXCLUSIONS.exists():
+        for r in jsonl(EXCLUSIONS):
+            if r.get("descriptors"):
+                out[(r["source_id"], " ".join(r["sentence"].split()), r["molecule"].strip())].update(r["descriptors"])
+    return out
+
+
+def without_retired(r: dict, parts: dict) -> list:
+    """An approved review row minus its retired descriptors: [the row itself] when nothing of it is retired, [] when
+    nothing is left. A row naming several molecules is split into one row per molecule, because a retirement
+    belongs to one of them. Rows are copied, never changed."""
+    s = " ".join((r.get("sentence") or "").split())
+    mols = [m.strip() for m in (r.get("molecules") or []) if m.strip()]
+    if not any((r.get("source_id"), s, m) in parts for m in mols):
+        return [r]
+    out = []
+    for m in mols:
+        gone = parts.get((r.get("source_id"), s, m), set())
+        c = dict(r, molecules=[m])
+        for k in ("tags", "descriptors"):
+            if r.get(k):
+                c[k] = [d for d in r[k] if d.strip() not in gone]
+        if c.get("tags") or c.get("descriptors"):
+            out.append(c)
+    return out
+
+
+def pairs(rows: list) -> int:
+    """(molecule, descriptor) pairs a list of review rows carries."""
+    return sum(len([m for m in r.get("molecules") or [] if m.strip()]) * len(r.get("tags") or r.get("descriptors") or []) for r in rows)
+
+
+def live_rows(p: pathlib.Path):
+    """The rows of a source file with every retirement applied. EVERY reader that counts or publishes rows uses
+    this, so a retired descriptor cannot survive in one output and not in another. Undecided and rejected rows are
+    passed through: approval is still the caller's check."""
+    if p == REVIEW:
+        whole, parts = excluded_keys(), retired_descriptors()
+        for r in jsonl(p):
+            if r.get("decision") == "approve":
+                if (r.get("source_id"), " ".join((r.get("sentence") or "").split())) in whole:
+                    continue
+                yield from without_retired(r, parts)
+            else:
+                yield r
+    else:
+        for r in jsonl(p):
+            if not r.get("excluded"):
+                yield r
 
 
 def jsonl(p: pathlib.Path):
@@ -205,7 +261,8 @@ def main() -> int:
     unmapped = collections.Counter()
     violations = []
     exkeys = excluded_keys()
-    retired = 0
+    retired = retired_part = 0
+    parts = retired_descriptors()
 
     for r in jsonl(REVIEW):
         decisions[r.get("decision") or "undecided"] += 1
@@ -215,20 +272,23 @@ def main() -> int:
         if (r.get("source_id"), " ".join(sent.split())) in exkeys:
             retired += 1
             continue
-        mols = [m.strip() for m in (r.get("molecules") or []) if m.strip()]
-        for m in mols:
-            if m not in sent:
-                violations.append((r.get("source_id"), m))
-        for d in (r.get("tags") or r.get("descriptors") or []):
-            d = d.strip()
-            if d and d not in sent:
-                violations.append((r.get("source_id"), d))
-            tag = surf.get(d.lower())
-            if tag is None:
-                if d:
-                    unmapped[d.lower()] += 1
-                continue
-            patents[tag].update(norm(m) for m in mols)
+        live = without_retired(r, parts)
+        retired_part += pairs([r]) - pairs(live)
+        for r in live:
+            mols = [m.strip() for m in (r.get("molecules") or []) if m.strip()]
+            for m in mols:
+                if m not in sent:
+                    violations.append((r.get("source_id"), m))
+            for d in (r.get("tags") or r.get("descriptors") or []):
+                d = d.strip()
+                if d and d not in sent:
+                    violations.append((r.get("source_id"), d))
+                tag = surf.get(d.lower())
+                if tag is None:
+                    if d:
+                        unmapped[d.lower()] += 1
+                    continue
+                patents[tag].update(norm(m) for m in mols)
 
     excluded = collections.Counter()
     for r in jsonl(PUBCHEM):
@@ -255,6 +315,9 @@ def main() -> int:
     held = 0
     if PHYSDESC.exists():
         for r in jsonl(PHYSDESC):
+            if r.get("excluded"):               # row review 2026-12-27: marked, never deleted, as above
+                excluded[r.get("excluded_category") or "?"] += 1
+                continue
             if r.get("needs_review") and r.get("review_decision") != "approve":
                 held += r.get("review_decision") is None
                 continue
@@ -415,9 +478,11 @@ def main() -> int:
     print(f"decisions   {dict(decisions)}")
     print(f"            {decisions['approve']} approvals of {sum(decisions.values())} rows")
     if excluded:
-        print(f"excluded    {sum(excluded.values())} pubchem rows retired  {dict(excluded)}")
+        print(f"excluded    {sum(excluded.values())} database rows retired  {dict(excluded)}")
     if retired:
         print(f"retired     {retired} approved patent rows (corpus/rows/exclusions.jsonl: quoted copyrighted reference works)")
+    if retired_part:
+        print(f"            + {retired_part} single (molecule, descriptor) pairs of approved patent rows (same file: row review 2026-12-27)")
     if held:
         print(f"held        {held} Physical Description rows awaiting Ivan's decision (not counted)")
     if sentence_scope:

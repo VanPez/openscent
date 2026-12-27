@@ -115,6 +115,30 @@ plant, not an odour.
 **Negation and comparison invert.** "less pyrazinic", "devoid of character", "without the
 lactonic note" — capturing these asserts the opposite of the sentence.
 
+### Settled in the full row review (Ivan, 2026-12-27)
+
+**Exception to the substance rule: `camphor`, `chlorine` and `menthol` ARE descriptors** when a sentence uses them as
+a smell ("camphor-like odour", "smells of chlorine"). Everyone knows these smells by the substance's name; they map to
+`camphoraceous`, `chlorine` and `mint`. The exception is these three words only (and `camphery`). It does not cover a
+molecule's own name ("L-menthol has…", "Camphor-2,3-dihydropyrazine") or a statement of content ("chlorine content").
+
+| | |
+|---|---|
+| NOT a descriptor | `acid` in "acetic **acid** odour", "like hydrochloric **acid**" — part of a substance's name. `acid` alone ("an acid odour") is one |
+| NOT a descriptor | a word inside another name: "**orange** flower", "**honey**suckle", "**sweet** flag" |
+| NOT a descriptor | an adjective that describes the material: "**fresh** onion", "**dry** leaves", "**green** pepper" |
+| NOT `violet` | "violet **leaves**" — the leaf smells green, not of the flower |
+| NOT a descriptor | `neutral`; "aromatic **amine**-like" (a chemical class) |
+| REJECT | taste, flavour, or a bare "character ... for use in citrus flavours" — not a smell |
+| REJECT | a menu: "two or more of the impressions selected from …" |
+| REJECT | "less present", occasional, or only a "feeling" |
+| REJECT | the smell of a crude, impure or formulated product, or one the source gives only as possible ("may have") |
+| KEEP | the smell of the "**technical**" grade, when the source gives it as the compound's |
+| KEEP | "compositions containing as little as 0.01% of X" impart a note — the point is that X does it |
+
+A record that does not say WHICH isomer it means (nitrotoluene, trichloronaphthalene), or that describes two isomers
+together, has no definite structure: no row, even if PubChem picked one.
+
 ---
 
 ## Splits
@@ -192,7 +216,8 @@ descriptors in the odour sentence.
 
 A US patent's own words are free; a copyrighted text the patent QUOTES is not. When the
 sentence relays the descriptor wording of a named reference work — **Arctander** (*Perfume and
-Flavor Chemicals*, 1969), **Fenaroli's Handbook**, **The Good Scents Company** — the row does
+Flavor Chemicals*, 1969), **Fenaroli's Handbook**, **The Good Scents Company**, and since 2026-12-27
+**Bauer, Garbe and Surburg** (*Common Fragrance and Flavor Materials*) — the row does
 not ship, whether or not the words are in quotation marks. A reference work *is* its
 descriptor wording.
 
@@ -205,3 +230,6 @@ Applied without touching `review.jsonl`: `pipeline/exclude_quotes.py` lists the 
 `corpus/rows/exclusions.jsonl`, and `status.py` skips them ("retired"). First pass: 28
 sentences, 30 approved rows; 27 of 67 tags at the bar before and after. When reviewing,
 **reject** such a sentence outright.
+
+**Watch for a citation that is cut off.** One quote ended in "odour (S." because the sentence splitter stopped there;
+the patent goes on "(S. Arctander, …)". A quote that ends in an open bracket has to be read in the patent.

@@ -6163,5 +6163,14 @@
   "common_name": "5-Butyl-4-methyldihydro-2(3H)-furanone",
   "formula": "C9H16O2",
   "mw": "156.22"
+ },
+ "10282": {
+  "smiles": "CC1=CC(C(CC1)C(C)C)O",
+  "connectivity_smiles": "CC1=CC(C(CC1)C(C)C)O",
+  "inchikey": "HPOHAUWWDDPHRS-UHFFFAOYSA-N",
+  "iupac_name": "3-methyl-6-propan-2-ylcyclohex-2-en-1-ol",
+  "common_name": "p-Menth-1-en-3-ol",
+  "formula": "C10H18O",
+  "mw": "154.25"
  }
 }

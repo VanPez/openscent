@@ -79,10 +79,8 @@ def main(argv=None) -> int:
     ap.add_argument("--tsv", help="write every flagged row here")
     a = ap.parse_args(argv)
 
-    ex = st.excluded_keys()
     rows = list(st.jsonl(st.REVIEW))
-    appr = [r for r in rows if r.get("decision") == "approve"
-            and (r["source_id"], " ".join((r.get("sentence") or "").split())) not in ex]
+    appr = [r for r in st.live_rows(st.REVIEW) if r.get("decision") == "approve"]
 
     known = set()
     for r in rows:

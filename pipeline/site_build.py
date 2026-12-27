@@ -54,7 +54,7 @@ def evidence_pools(st, surf, variants):
     ev = []
     def tags_of(ds):
         return sorted({surf[d.lower()] for d in ds if d.lower() in surf})
-    for r in st.jsonl(st.REVIEW):
+    for r in st.live_rows(st.REVIEW):
         if r.get("decision") != "approve":
             continue
         s = r.get("sentence") or ""
@@ -91,7 +91,7 @@ def evidence_pools(st, surf, variants):
             e["descs"].append(r["span"])
         if r.get("tag") and r["tag"] not in e["tags"]:
             e["tags"].append(r["tag"])
-    for r in st.jsonl(st.PHYSDESC):
+    for r in st.live_rows(st.PHYSDESC):
         if (r.get("needs_review") and r.get("review_decision") != "approve") or not r.get("molecule_cid"):
             continue
         k = (str(r["molecule_cid"]), r["quote"])

@@ -12,6 +12,7 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 68852524	929625-08-1	Ambermax 10% in TEC (Giv) | Ambermax 10% TEC	hekserij, olfatorium	gap		
 16299	2050-08-0	Amyl salicylate | Amyl Salicylate	hekserij, olfatorium	gap		
 637563	104-46-1	Anethole natural	hekserij	gap		
+31244	123-11-5	Anisaldehyde	hekserij	gap		
 91337	25225-08-5	Aphermate (IFF)	hekserij	gap		
 20739	4621-04-9	Apo Patchone Coeur (IFF)	hekserij	gap		
 98118	89-43-0	Auralva (IFF) aurantiol | Aurantiol 50% in DPG | Aurantiol	hekserij, olfatorium	gap		
@@ -43,6 +44,7 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 57759198	478695-70-4	Edenolide (IFF)	hekserij	gap		
 21059	4940-11-8	Ethyl Maltol | Ethyl Maltol	hekserij, olfatorium	gap		
 118201	35044-59-8	Ethyl safranate (Giv)	hekserij	gap		
+61014	105-95-3	Ethylene brassylate | Ethylene Brassylate	hekserij, olfatorium	gap		
 78435	4707-47-5	Evernyl (Giv) | Evernyl – Veramoss	hekserij, olfatorium	gap		
 98403	141-13-9	Farenal (Sym)	hekserij	gap		
 105512	67634-14-4	Floralozone	olfatorium	gap		
@@ -127,10 +129,9 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 66731260	211299-54-6	Ambrocenide (Sym) 10% in DPG | Ambrocenide 10% DPG	hekserij, olfatorium	in corpus	name: AMbrocenide	woody
 10857465	6790-58-5	Ambroxide (Sym) | Ambroxan | Ambroxan KAO	hekserij, olfatorium	in corpus	name: Ambroxide	animalic, camphoraceous, earthy, warm, woody
 31209	122-40-7	Amyl cinnamal	hekserij	in corpus	pubchem CID	jasmine
-31244	123-11-5	Anisaldehyde	hekserij	in corpus	pubchem CID	anisic, berry, creamy, fruity, hay, powdery, spicy, sweet, vanilla
 91497	1222-05-5	Astrolide (Galaxolide)	olfatorium	in corpus	pubchem CID	musk
 240	100-52-7	Benzaldehyde | Aldehído Benzoico	hekserij, olfatorium	in corpus	pubchem CID	nutty
-8785	140-11-4	Benzyl acetate | Acetato de Bencilo	hekserij, olfatorium	in corpus	pubchem CID	floral, fresh, fruity, jasmine, lily, pear, sweet
+8785	140-11-4	Benzyl acetate | Acetato de Bencilo	hekserij, olfatorium	in corpus	pubchem CID	floral, jasmine, pear
 244	100-51-6	Benzyl alcohol | Benzyl Alcohol	hekserij, olfatorium	in corpus	pubchem CID	aromatic
 8363	118-58-1	Benzyl salicylate | Salicilato de Bencilo	hekserij, olfatorium	in corpus	pubchem CID	sweet
 2345	120-51-4	Benzylbenzoate	hekserij	in corpus	pubchem CID	aromatic, balsamic
@@ -158,14 +159,13 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 7762	105-54-4	Ethyl butyrate	hekserij	in corpus	pubchem CID	pineapple
 6433547	10339-55-6	Ethyl linalool	hekserij	in corpus	name: Ethyl linalool	lavender
 8467	121-32-4	Ethyl vanillin | Ethyl Vainillin	hekserij, olfatorium	in corpus	pubchem CID	vanilla
-61014	105-95-3	Ethylene brassylate | Ethylene Brassylate	hekserij, olfatorium	in corpus	name: Ethylene brassylate	amber
 3314	97-53-0	Eugenol | Eugenol	hekserij, olfatorium	in corpus	pubchem CID	floral, spicy, warm
 445070	4602-84-0	Farnesol	hekserij	in corpus	pubchem CID	citrus, floral, lime, oily
 3017432	63500-71-0	Florosa 75%	olfatorium	in corpus	name: 2-isobutyl-4-methyltetrahydro-2h-pyran-4-ol	lily, rose
 12813	706-14-9	gamma Decalacton	hekserij	in corpus	name: gamma-Decalactone	creamy, peach
 7704	104-50-7	gamma Octalactone | gamma-Octalactone	hekserij, olfatorium	in corpus	name: gamma-Octalactone	coconut
 637566	106-24-1	Geraniol	hekserij	in corpus	pubchem CID	floral, geranium, rose, sweet
-1549026	105-87-3	Geranyl acetate	hekserij	in corpus	pubchem CID	floral, fruity, green, lavender, rose, sweet
+1549026	105-87-3	Geranyl acetate	hekserij	in corpus	pubchem CID	lavender, sweet
 460	90-05-1	Guaiacol | Guaiacol	hekserij, olfatorium	in corpus	pubchem CID	aromatic, sweet
 102861	24851-98-7	Hedione (Fir) | Hedione HC (Fir) | Hedione | MDJ HC	hekserij, olfatorium	in corpus	name: Methyl dihydrojasmonate	floral, jasmine
 8908	142-92-7	Hexyl acetate	hekserij	in corpus	pubchem CID	fruity, sweet
@@ -177,7 +177,7 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 22096564	198404-98-7	Javanol	olfatorium	in corpus	loose name: [1-methyl-2-[(1,2,2-trimethyl-3-bicyclo[3.1.0]hexanyl)methyl]cyclopropyl]methanol	sandalwood
 11367306	285977-85-7	Lilyflore (Fir)	hekserij	in corpus	loose name: 2,5-dimethyl-2-indanmethanol	floral, lily
 440917	5989-27-5	Limonene D- (nat)	hekserij	in corpus	pubchem CID	citrus, lemon
-6549	78-70-6	Linalool | Linalol	hekserij, olfatorium	in corpus	pubchem CID	camphoraceous, floral, fresh, lavender, lily, spicy, woody
+6549	78-70-6	Linalool | Linalol	hekserij, olfatorium	in corpus	pubchem CID	floral, fresh, lavender, lily, spicy, woody
 8294	115-95-7	Linalyl acetate	hekserij	in corpus	pubchem CID	floral, fruity, lavender, pear, sweet
 17100	98-55-5	Lindenol (IFF) | alpha-Terpineol	hekserij, olfatorium	in corpus	pubchem CID	floral
 91604	31906-04-4	Lyral (IFF)	hekserij	in corpus	name: Lyral	floral, lily
@@ -192,14 +192,14 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 643820	106-25-2	Nerol	hekserij	in corpus	pubchem CID	fresh, rose, sweet, wet
 116699	70788-30-6	Norlimbanol (Fir) | Norlimbanol	hekserij, olfatorium	in corpus	name: Timberol	amber, woody
 62334	88-41-5	OTBCHA	hekserij	in corpus	name: 2-tert-Butylcyclohexyl acetate	fruity, green, woody
-108312	55066-48-3	Phenoxanol	olfatorium	in corpus	name: 3-Methyl-5-phenyl-1-pentanol	citrus, floral, rose
+108312	55066-48-3	Phenoxanol	olfatorium	in corpus	name: 3-Methyl-5-phenylpentanol	floral, fresh, rose
 31236	122-99-6	Phenoxyethanol	hekserij	in corpus	pubchem CID	aromatic
 6054	60-12-8	Phenyl ethyl alcohol | Alcohol Feniletílico	hekserij, olfatorium	in corpus	pubchem CID	rose
 31234	122-97-4	Phenyl propyl alcohol	hekserij	in corpus	pubchem CID	balsamic, floral, sweet
 15984303	107898-54-4	Polysantol (Fir) | Polysantol	hekserij, olfatorium	in corpus	name: Polysantol	sandalwood
 36081	32210-23-4	PTBCHA (Vertenex type) | PTBCHA	hekserij, olfatorium	in corpus	name: 4-TERT-BUTYLCYCLOHEXYL ACETATE	creamy, floral, soft, sweet, woody
 21648	5471-51-2	Raspberry ketone | Raspberry Ketone	hekserij, olfatorium	in corpus	pubchem CID	fruity, sweet, warm
-7007	90-17-5	Rosalin (Rose crystals)	hekserij	in corpus	name: Rosacetol	chlorine, geranium, rose
+7007	90-17-5	Rosalin (Rose crystals)	hekserij	in corpus	name: Rosacetol	geranium, rose
 5463791	25634-93-9	Rosaphen (Sym)	hekserij	in corpus	name: 2-Methyl-5-phenylpentanol	waxy
 27866	16409-43-1	Rose Oxide	olfatorium	in corpus	loose name: cis Rose oxide	geranium, green, mint
 103212	65113-99-7	Sandalore (Giv)	hekserij	in corpus	name: 3-methyl-5-(2,2,3-trimethylcyclopent-3-en-1-yl)pentan-2-ol	sandalwood

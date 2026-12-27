@@ -118,7 +118,7 @@ def load_names() -> dict:
     def tagset(ds):
         return {surf[d.strip().lower()] for d in ds if d and surf.get(d.strip().lower())}
 
-    for r in st.jsonl(st.REVIEW):
+    for r in st.live_rows(st.REVIEW):
         if r.get("decision") != "approve":
             continue
         if (r.get("source_id"), " ".join((r.get("sentence") or "").split())) in exk:
@@ -513,7 +513,7 @@ def pubchem_side_rows() -> list[dict]:
     """The PubChem-half rows status.py counts: not excluded; physdesc rows only if not held."""
     rows = [r for r in _rows("pubchem-rows") if not r.get("excluded")]
     rows += [r for r in _rows("pubchem-physdesc-rows")
-             if not (r.get("needs_review") and r.get("review_decision") != "approve")]
+             if not r.get("excluded") and not (r.get("needs_review") and r.get("review_decision") != "approve")]
     return rows
 
 

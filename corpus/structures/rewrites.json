@@ -478,8 +478,8 @@
    "id": "S42",
    "strength": "S",
    "raw": "cis-(2S,4R)-rose oxide",
-   "reading": "4-methyl-2-(2-methylprop-1-en-1-yl)oxane",
-   "why": "rose oxide; stereo dropped. Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "reading": "(2S,4R)-4-methyl-2-(2-methylprop-1-en-1-yl)oxane",
+   "why": "the span states the stereochemistry; kept since 2026-12-27 (it had been dropped 2026-10-03). Same InChIKey as 'cis-rose oxide' (PubChem), so the two are one molecule. Approved by Ivan 2026-12-27 (row review)"
   },
   {
    "id": "S43",
@@ -1285,6 +1285,96 @@
    "raw": "9-nordrimanol",
    "reading": "2,5,5,8a-tetramethyldecahydronaphthalen-2-ol",
    "why": "the sentence reports Ohloff's work ('Ohloff et al. have reported'): Ohloff & Giersch, Croat. Chem. Acta 58, 491 (1985), Scheme 2, compound 34 (R = R' = H), which the paper calls '9-nordrimanol' (p. 493: 'outstanding amber-like odor'). In that name 'nor' means C9 carries no substituent: OH and methyl on C8, four methyls, as the sentence says. Two earlier readings did not fit: 8-drimanol (five methyls) and the 1-ol (OH on C9). The paper draws it as (2R,4aS,8aR); Claude rebuilt the drawing in RDKit and it gives the same InChIKey as Joe's SMILES (SJRWAGBQZRSZEQ-IACUBPJLSA-N). Flat: the patent sentence gives no stereo. Found by Joe in the paper. Approved by Ivan 2026-11-06"
+  },
+  {
+   "id": "R1",
+   "raw": "Citronitrile",
+   "reading": "3-methyl-5-phenylpent-2-enenitrile",
+   "why": "trade name: another patent in the corpus defines it as 3-methyl-5-phenyl-2-pentenenitrile; the earlier PubChem/OPSIN reading was a nitrile of citric acid. E/Z not stated, so flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R2",
+   "raw": "alpha-damascone",
+   "reading": "1-(2,6,6-trimethylcyclohex-2-en-1-yl)but-2-en-1-one",
+   "why": "the earlier reading was the but-3-en-1-one isomer; alpha-damascone is the but-2-en-1-one, as another patent in the corpus spells it. Flat: no stereo in the span. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R3",
+   "raw": "Ethyl Linalool",
+   "reading": "3,7-dimethylnona-1,6-dien-3-ol",
+   "why": "the extra carbon of 'ethyl linalool' is at the far end of the chain (C7 carries methyl and ethyl): another patent in the corpus gives the name with this structure, and US12492158B2 makes 3,7-dimethylnon-6-en-1-ol ('Ethyl Citronellol') from it. Flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R4",
+   "raw": "Ethyl Citronellol",
+   "reading": "3,7-dimethylnon-6-en-1-ol",
+   "why": "US12492158B2 defines it: '3,7-dimethylnon-6-en-1-ol (Ethyl Citronellol, compound of formula (II))'; the earlier reading had one carbon too many. Flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R5",
+   "raw": "Propyl thioacetate",
+   "reading": "S-propyl ethanethioate",
+   "why": "USRE30370E claims S-esters; the earlier reading was the O-ester. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R6",
+   "raw": "5,9-dimethyl-9-hydroxy-decen-4-al",
+   "reading": "9-hydroxy-5,9-dimethyldec-4-enal",
+   "why": "the span is an aldehyde with the double bond at C4; the earlier reading was a ketone. Flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R7",
+   "raw": "methoxy-4-acetoxypropenylbenzene",
+   "reading": "2-methoxy-4-(prop-1-en-1-yl)phenyl acetate",
+   "why": "US7169746B2 says so in the same sentence: 'Acetyl isoeugenol (i.e., methoxy-4-acetoxypropenylbenzene)'; the earlier reading put the acetate on the side chain. Flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R8",
+   "raw": "2-(cyclododecadienyl)-1-propanol",
+   "reading": "2-(cyclododeca-4,8-dien-1-yl)propan-1-ol",
+   "why": "US6444637B1 makes it from the 4,8-cyclododecadienyl compound; the earlier reading had the double bonds in the wrong place. Flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R9",
+   "raw": "2,5,5 trimethylacetyl cycloheptane",
+   "reading": "1-(2,5,5-trimethylcycloheptyl)ethan-1-one",
+   "why": "US3869411A makes it from 4-acetyl-2-carene: an acetyl group and three methyls on the seven-membered ring. The earlier reading was a propionyl compound. Flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R10",
+   "raw": "4,6,6-trimethyl-1,3-cyclohexadiene-1-carboxylate",
+   "reading": "ethyl 4,6,6-trimethylcyclohexa-1,3-diene-1-carboxylate",
+   "why": "the quote reads 'ethyl 4,6,6-trimethyl-1,3-cyclohexadiene-1-carboxylate'; the span lost the word 'ethyl', and the earlier structure was the bare acid anion. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R11",
+   "raw": "4(methylthio)butyrate",
+   "reading": "ethyl 4-(methylthio)butanoate",
+   "why": "the quote reads 'Ethyl 4-(methylthio)butyrate'; the span lost the word 'ethyl', and the earlier structure was the bare acid anion. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R12",
+   "raw": "4-(methylthio)butyrate",
+   "reading": "methyl 4-(methylthio)butanoate",
+   "why": "the quote reads 'The methyl 4-(methylthio)butyrate'; the span lost the word 'methyl', and the earlier structure was the bare acid anion. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R13",
+   "raw": "beta-phenylpropionate",
+   "reading": "prop-2-enyl 3-phenylpropanoate",
+   "why": "the quote reads 'allyl beta-phenylpropionate'; the span lost the word 'allyl', and the earlier structure was the bare acid anion. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R14",
+   "raw": "pentylbicyclo[3.2.1]octan-2-one",
+   "reading": "3-pentylbicyclo[3.2.1]octan-2-one",
+   "why": "the quote reads '3-pentylbicyclo[3.2.1]octan-2-one'; the span lost '3-', and the earlier reading put the pentyl elsewhere. Flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R15",
+   "raw": "2-Butenyl-2-ethyl-5-methyl-hex-4-enal",
+   "reading": "2-(but-1-en-1-yl)-2-ethyl-5-methylhex-4-enal",
+   "why": "US4010207A Example IV makes it from 2-ethylhex-2-enal and prenyl chloride with base, which leaves a 1-butenyl group on C2. This confirms the reading OPSIN had chosen by itself. Flat. Approved by Ivan 2026-12-27 (row review)"
   }
  ]
 }
