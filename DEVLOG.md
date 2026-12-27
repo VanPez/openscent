@@ -4,9 +4,9 @@
 
 ---
 
-## RESUME HERE — state as of 2026-09-26 (end of day), amended through 2026-12-13
+## RESUME HERE — state as of 2026-09-26 (end of day), amended through 2026-12-27
 
-**READ THIS FIRST. The 09-24 blocks below it are superseded. The newest paragraph of this block is the one dated 2026-12-13.** Live figures (status.py, re-run 2026-12-13 and identical to 2026-10-29, after rewrites J27-J38, the row fixes and the
+**READ THIS FIRST. The 09-24 blocks below it are superseded. The newest paragraph of this block is the one dated 2026-12-27.** Live figures (status.py, re-run 2026-12-27 and identical to 2026-10-29, after rewrites J27-J38, the row fixes and the
 missed Arctander retirements: COMBINED = v1.0, the CC0 corpus only; the licensed layer is an add-on row; the 09-26 figures this block used to show — 27 of 67,
 1,829 molecules — are now the by-name-text count):
 
@@ -25,7 +25,7 @@ licensed   136 approved descriptor-word rows (licensed/olfatorium-rows.jsonl; Ol
   w/ licensed 25 of 67  1713 molecules   25 of 67  1673 molecules   27 of 67  1832 names     <- add-on, not v1.0
   next: tobacco 28 (needs 2) · sandalwood 28 (needs 2) · apple 26, anisic 26 (need 4) · grapefruit 22 (needs 8) · chlorine 21 (needs 9) · leather 20 (needs 10)
 verbatim invariant: clean · review queue: 0 PRODUCTIVE
-release/v1.0: 1,682 molecules, 1,681 with a structure, 1 name-only (Terpineol), 4,345 quotes (built at 1f0836a, clean tree; still "candidate", not tagged)
+release/v1.0: 1,682 molecules, 1,681 with a structure, 1 name-only (Terpineol), 4,345 quotes (built at b8b7cd1, clean tree; still "candidate", not tagged)
 ```
 
 **NOTHING IS STAGED.** All 6 proposals of 09-26 decided; all 5 targeted rows decided.
@@ -239,6 +239,15 @@ molecules. Later the same day the other 65 names were read too: all 65 agree, no
 Next, in order: (1) Ivan's go for the freeze; (2) release rebuilt as v1.0 final from a clean
 tree, tagged, pushed (Ivan's OK); (3) Ivan deposits it on Zenodo; (4) DOI and frozen figures into both papers, every figure re-derived;
 (5) methods paper to ChemRxiv and JCIM, data paper after it.
+
+**2026-12-27 (log — an audit of the repo, release and site checked and resolved; see the last entry):** corpus and headline unchanged (24 of
+67, 1,682 molecules). **The verbatim rule is now stated as it holds:** every descriptor is in its quote; every patent-side molecule name is
+too (or in the sentence before, for the 16 passage rows); a database row's molecule comes from its PubChem CID and may be absent from the
+quote. By connectivity quote **1,642** (structures alone); the 1,643 in the table counts name-only Terpineol. The preview had been
+stale since 10-19 and still showed one retired Arctander quote; it is rebuilt: **93 of 208 materials described, 115 not** (was 94 / 114).
+**Rebuild order after any row change: `gaps.py` -> `catalog.py` -> `site_build.py`** (all offline; the line further down leaves out `gaps.py`).
+Release (candidate) rebuilt, data files identical. Pushed 12-27, with aroma-index. The "Next, in order" list above still holds: Ivan's go for
+the freeze comes first.
 
 **Emails were READY (09-27):** preview live at https://vanpez.github.io/openscent/ (GitHub Pages,
 master /docs), linked in all three drafts, signed Ivan Pezzini. outreach/ and the shop lists
@@ -6801,3 +6810,51 @@ Release v1.0 (candidate) rebuilt from a clean tree: 2 rows changed in molecules.
 
 - Ivan: go for the freeze.
 - Git: all of today's commits are local, not pushed. The public page still shows the three old structures (J38, M75, M91).
+
+## 2026-12-27 — audit of the repo, release and public site: checked, corrected, pushed
+
+An audit dated today (local file, not committed) compared the release, the papers, the readme, the public site and aroma-index. Its main
+figures were recounted from `release/v1.0` before anything was changed. Most of it holds.
+
+### What it got right, now fixed
+
+- **The verbatim rule was stated too broadly.** The release readme and the data paper said every molecule name is a substring of its quote.
+  Recount over 4,345 rows: descriptor in the quote 4,345 of 4,345; molecule name in the quote 2,578, in the antecedent 16 (passage rows),
+  different only by case 304, absent 1,447. The last two groups are all database rows, whose molecule comes from the PubChem CID. Reworded in
+  the data paper, the readme, `release_build.py` (which writes the release readme) and the preview.
+- **The preview said every tag was reviewed by a person.** It now says patent quotes were approved one by one and database quotes were
+  extracted by rule.
+- **1,643 against 1,642 by connectivity:** the first counts name-only Terpineol as its own identity. `status.py` prints a note with both;
+  the methods paper now gives structures alone (865 and 836 on its patent side; 1,681 and 1,642 for all sources).
+- **Stale introductions:** the readme's status section is rewritten; `NEW-CHAT-PROMPT.md` (local only) is marked superseded.
+- **aroma-index** still called its descriptors, families and note tiers hand-curated. They are AI-generated (its own
+  `reports/descriptor-crosscheck.md`); readme, devlog header, reports, generators and pages now say so.
+
+### What it missed
+
+- **The live preview still showed a retired quote.** Methyl Acetophenone's only evidence (US20090162308A1) was retired for relaying Arctander,
+  but the page had not been rebuilt since 10-19. `site_build.py` refused to run because `gaps.tsv` and `materials.tsv` still marked the
+  material as described. Both regenerated offline: that one row changed, nothing else. Described materials 94 -> 93, quotes 205 -> 204,
+  headline 1,708 / 1,739 -> 1,682 / 1,713. The quote is off the page but remains in the public git history.
+- **`status.py` did not check HSDB descriptors**, although the paper said every span is re-checked on each run. It does now: 1,015 rows, 0 bad.
+  `release_build.py` now also refuses to write when a row breaks the rule.
+- The "hand-curated" wording was on the aroma-index pages as well, not only in its documents.
+
+### Where the audit is wrong
+
+- Database rows are 1,783, not 1,782.
+- 16 of the 2,562 patent rows carry the molecule name in the antecedent, not in the quote.
+- Azarbre and Floralozone are not stereoisomer pairs: in each, the two CIDs have different connectivity. Cedramber and Habanolide are.
+
+### Checks
+
+`status.py`: COMBINED 24 of 67, 1,682 molecules, verbatim invariant clean, 0 productive. Release (candidate) rebuilt from a clean tree at
+b8b7cd1: `molecules.tsv`, `evidence.tsv` and `tags.tsv` identical, checksums verify. Both papers compile. After the push the live OpenScent
+preview and the aroma-index home page were compared with the local files: identical. Commits: b8b7cd1 and e1a77b2 here, 5dd76f2 in aroma-index.
+
+### Open
+
+- Ivan: go for the freeze. The order in the RESUME block is unchanged.
+- aroma-index: `docs/index.html` has been ahead of `generators/mkhtml2.py` since the 08-03 layout. **Do not run its `build.sh`** until the
+  generator is brought in line; it would overwrite the live layout and part of today's wording.
+- `docs/corpus.html` was not rebuilt: the release data did not change. The freeze rebuilds it anyway.
