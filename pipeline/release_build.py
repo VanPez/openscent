@@ -333,6 +333,7 @@ def main() -> int:
         molecules=len(mrows), with_structure=n_ik, name_only=n_none, direct=n_direct, hand=n_hand, conn=n_conn,
         evidence=len(erows), at_bar=len(at_bar), n_tags=N_TAGS, bar=BAR, at_bar_list=", ".join(at_bar),
         types="; ".join(f"{k} {v}" for k, v in sorted(by_type.items())), retired=retired,
+        hsdb=by_type.get("hsdb", 0), flagged=sum(1 for r in S.live_rows(S.PUBCHEM) if r.get("reference_may_be_copyrighted")),
         retired_part=retired_part, excluded=sum(1 for p in (S.PUBCHEM, S.PHYSDESC) if p.exists() for r in S.jsonl(p) if r.get("excluded")),
         # singular or plural for the name-only count (one left after 9-nordrimanol, 2026-11-06)
         has_are=("has", "is") if n_none == 1 else ("have", "are"),
@@ -428,6 +429,9 @@ it or differ in case.
 - Patent text carries OCR errors; spans are verbatim, so `molecule_span` can be misspelt while the molecule is right.
 - The review queue was screened by a model after batch adjudication; rows it screened out were **left undecided, not
   rejected, and have not been read by a human**. Their absence is a recall limit, not a judgement.
+- **HSDB rows:** {flagged} of the {hsdb} cite a work that a publisher-name check marks as possibly copyrighted (HSDB summarises
+  published literature). They are kept because they are short factual odour phrases; four quotes that read
+  like perfumery-book prose were retired as a precaution. The flag is stored per row in `corpus/rows/pubchem-rows.jsonl`.
 - CC0 waives copyright, not patents: a molecule appearing here says nothing about live patent claims.
 - Not in this release: the separately licensed Olfatorium descriptor layer (`licensed/`), {retired} retired patent rows that
   relayed copyrighted reference works, {retired_part} further patent (molecule, descriptor) pairs and {excluded} database rows that

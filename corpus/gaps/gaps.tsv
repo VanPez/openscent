@@ -94,6 +94,7 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 60997	101-94-0	para Cresyl phenylacetate	hekserij	gap		
 88267	19819-98-8	Peomosa	olfatorium	gap		
 61005	103-60-6	Phenirat (Sym)	hekserij	gap		
+108312	55066-48-3	Phenoxanol	olfatorium	gap		
 7654	103-45-7	Phenylethyl acetate	hekserij	gap		
 7601	102-20-5	Phenylethyl phenylacetate	hekserij	gap		
 90978	23787-90-8	Piconia (IFF) | Piconia	hekserij, olfatorium	gap		
@@ -192,7 +193,6 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 643820	106-25-2	Nerol	hekserij	in corpus	pubchem CID	fresh, rose, sweet, wet
 116699	70788-30-6	Norlimbanol (Fir) | Norlimbanol	hekserij, olfatorium	in corpus	name: Timberol	amber, woody
 62334	88-41-5	OTBCHA	hekserij	in corpus	name: 2-tert-Butylcyclohexyl acetate	fruity, green, woody
-108312	55066-48-3	Phenoxanol	olfatorium	in corpus	name: 3-Methyl-5-phenylpentanol	floral, fresh, rose
 31236	122-99-6	Phenoxyethanol	hekserij	in corpus	pubchem CID	aromatic
 6054	60-12-8	Phenyl ethyl alcohol | Alcohol Feniletílico	hekserij, olfatorium	in corpus	pubchem CID	rose
 31234	122-97-4	Phenyl propyl alcohol	hekserij	in corpus	pubchem CID	balsamic, floral, sweet
@@ -200,7 +200,7 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 36081	32210-23-4	PTBCHA (Vertenex type) | PTBCHA	hekserij, olfatorium	in corpus	name: 4-TERT-BUTYLCYCLOHEXYL ACETATE	creamy, floral, soft, sweet, woody
 21648	5471-51-2	Raspberry ketone | Raspberry Ketone	hekserij, olfatorium	in corpus	pubchem CID	fruity, sweet, warm
 7007	90-17-5	Rosalin (Rose crystals)	hekserij	in corpus	name: Rosacetol	geranium, rose
-5463791	25634-93-9	Rosaphen (Sym)	hekserij	in corpus	name: 2-Methyl-5-phenylpentanol	waxy
+5463791	25634-93-9	Rosaphen (Sym)	hekserij	in corpus	loose name: 2-METHYL 5-PHENYLPENTANOL	rose
 27866	16409-43-1	Rose Oxide	olfatorium	in corpus	loose name: cis Rose oxide	geranium, green, mint
 103212	65113-99-7	Sandalore (Giv)	hekserij	in corpus	name: 3-methyl-5-(2,2,3-trimethylcyclopent-3-en-1-yl)pentan-2-ol	sandalwood
 19309	3658-77-3	Strawberry furanone	hekserij	in corpus	pubchem CID	pineapple

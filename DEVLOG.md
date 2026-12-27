@@ -6,26 +6,25 @@
 
 ## RESUME HERE — state as of 2026-09-26 (end of day), amended through 2026-12-27
 
-**READ THIS FIRST. The 09-24 blocks below it are superseded. The newest paragraph of this block is the one dated 2026-12-27.** Live figures (status.py, re-run 2026-12-27 and identical to 2026-10-29, after rewrites J27-J38, the row fixes and the
-missed Arctander retirements: COMBINED = v1.0, the CC0 corpus only; the licensed layer is an add-on row; the 09-26 figures this block used to show — 27 of 67,
-1,829 molecules — are now the by-name-text count):
+**READ THIS FIRST. The 09-24 blocks below it are superseded. The newest paragraph of this block is the one dated 2026-12-27.** Live figures (status.py, re-run 2026-12-27 after the full
+re-read of the corpus; COMBINED = v1.0, the CC0 corpus only; the licensed layer is an add-on row). Older paragraphs below keep the figures of their day:
 
 ```
 4,676 review rows · 1,123 approve · 1,181 reject · 2 skip · 2,370 undecided
-excluded    9 pubchem rows retired (3 mixture, 3 attribution, 3 provenance)
-retired    42 approved patent rows (exclusions.jsonl: quoted copyrighted reference works)
+excluded  124 database rows retired (58 row-review rule, 50 row review, 6 wrong structure, 3 mixture, 3 attribution, 3 provenance, 1 licence)
+retired    46 approved patent rows (exclusions.jsonl: quoted copyrighted reference works) + 152 single (molecule, descriptor) pairs
 licensed   136 approved descriptor-word rows (licensed/olfatorium-rows.jsonl; Olfatorium, CC BY 4.0) — NOT in COMBINED
            BY STRUCTURE (headline)    connectivity only      name text (old)
-  patents    20 of 67    866 molecules   20 of 67    837 molecules   21 of 67    966 names
-  pubchem     7 of 67    833 molecules    7 of 67    825 molecules    7 of 67    835 names
+  patents    18 of 67    835 molecules   18 of 67    808 molecules   19 of 67    936 names
+  pubchem     6 of 67    791 molecules    6 of 67    783 molecules    6 of 67    792 names
   passage     0 of 67      6 molecules    0 of 67      6 molecules    0 of 67      8 names
   targeted    0 of 67      5 molecules    0 of 67      5 molecules    0 of 67      5 names
   licensed    0 of 67     34 molecules    0 of 67     34 molecules    0 of 67     34 names
-  COMBINED   24 of 67   1682 molecules   24 of 67  1643 molecules   27 of 67  1798 names     <- v1.0 (1,643 counts name-only Terpineol; structures alone 1,642, as in the release)
-  w/ licensed 25 of 67  1713 molecules   25 of 67  1673 molecules   27 of 67  1832 names     <- add-on, not v1.0
-  next: tobacco 28 (needs 2) · sandalwood 28 (needs 2) · apple 26, anisic 26 (need 4) · grapefruit 22 (needs 8) · chlorine 21 (needs 9) · leather 20 (needs 10)
+  COMBINED   22 of 67   1610 molecules   22 of 67  1573 molecules   24 of 67  1726 names     <- v1.0 (1,573 counts name-only Terpineol; structures alone 1,572, as in the release)
+  w/ licensed 23 of 67  1641 molecules   23 of 67  1603 molecules   26 of 67  1760 names     <- add-on, not v1.0
+  next: aldehydic 29 (needs 1) · tobacco 27 (needs 3) · sandalwood 26 (needs 4) · apple 24, anisic 24 (need 6) · grapefruit 22 (needs 8) · leather 20 (needs 10)
 verbatim invariant: clean · review queue: 0 PRODUCTIVE
-release/v1.0: 1,682 molecules, 1,681 with a structure, 1 name-only (Terpineol), 4,345 quotes (built at b8b7cd1, clean tree; still "candidate", not tagged)
+release/v1.0: 1,610 molecules, 1,609 with a structure, 1 name-only (Terpineol), 4,079 evidence rows from 2,158 distinct quotes (still "candidate", not tagged)
 ```
 
 **NOTHING IS STAGED.** All 6 proposals of 09-26 decided; all 5 targeted rows decided.
@@ -70,17 +69,14 @@ text".** Next: freeze v1.0 (now 24 of 67 on the headline and also 24 counting on
 tobacco and sandalwood need 1 more each on the headline, 3 and 4 on the trusted-only count; apple and anisic need 4;
 sources are exhausted for the near-bar tags).
 
-**2026-10-03 (log — Joe's review of the 18 set-aside names; see the last entry):** Ivan sent Joe the 12 PROVISIONAL
-repairs and 6 PUBCHEM-CHECK names. **A5 is human-confirmed wrong** (OCR "Z" is a "2"; correct compound is the
-2-isopentyl-2-methyl-4,7-dihydro-1,3-dioxepin already in `names.jsonl`). Joe's other OKs (A2–A4, A6–A12, B1–B6) are
-AI-assisted: he put his own focus only on A1 and A5, so those 16 are still unconfirmed by a human; A1's name is
-open, B3's chain-length doubt is open. **A5 rewrite APPLIED later 10-03 (Ivan's OK)** as a
-REWRITE entry in `structures.py` — see the last entry. Also open: Joe's catalogue page (not opened); Joe's IUPAC <-> SMILES converter idea (Ivan: "let me
-think about it"). **Witness hunt + Ivan's decisions, APPLIED (10-03 night, last two entries): 8 names text-witnessed
+**2026-10-03 (log — outside review of the 18 set-aside names; see the 10-03 night entries):** 12 PROVISIONAL repairs and 6
+PUBCHEM-CHECK names were reviewed. **A5 was wrong** (OCR "Z" is a "2"; the right compound is the 2-isopentyl-2-methyl-4,7-dihydro-
+1,3-dioxepin already in `names.jsonl`) and is corrected by a REWRITE entry in `structures.py`. The other 16 were not
+confirmed by a person at that point. **Witness hunt + Ivan's decisions, APPLIED (10-03 night, last two entries): 8 names text-witnessed
 (`corpus/structures/text-witnesses.json` -> repaired+witness), A11 rewritten to the 2-pentyl structure (two earlier
 patents of its family already print 2-pentyl), A3 rewritten to the 1-ene (Claude's reading, Ivan's choice — the one to
 revisit if wrong). A8 rewritten too (last entry): no PROVISIONAL names remain; the 6 PUBCHEM-CHECK names are the
-remaining set-aside group.** **Later 10-03:** the PubChem half of Ivan's promise is DONE — Joe's SMILES = the corpus structure for
+remaining set-aside group.** **Later 10-03:** the PubChem check is DONE — the reviewer's SMILES = the corpus structure for
 all 11 A items other than A5 (A11 by graph check only: it is in no PubChem record), A5 closed (CID 104471), B1–B6
 each resolve to one PubChem record; flags on B3/B4/B5/B6 in the last entry (B4 carries stereo the patent never states).
 The 367d288 / c10f806 commits are pushed, so the "not committed" note in the evening entry no longer holds.
@@ -103,11 +99,11 @@ model fees in the 09-30 entry are superseded (see the last entry). **Permission-
 **2026-10-09 (log, later — status check; waiting; converter parked; see the last entry):** `status.py` re-run today; the
 block at the top is current. Ivan has heard from none of the six permission requests, so **v1.0 is NOT frozen: wait for
 the follow-up round (~Mon 10-12).** A "yes" could add licensed descriptors (separate labelled layer, never mixed in);
-whether they would count toward any of the 67 tags is not decided. Joe's IUPAC <-> SMILES converter idea moves to a
+whether they would count toward any of the 67 tags is not decided. An IUPAC <-> SMILES converter idea moves to a
 NEW chat; nothing built, handoff in the last entry.
 
 **2026-10-09 (log, evening — converter brainstorm, see the last entry):** no pipeline or corpus change; nothing built,
-nothing sent to Joe. Joe's site (app.lcserve.com) and his Telegram thread (09-28 to 10-06) were read. His "catalogue" is
+nothing sent. Joe's public site (app.lcserve.com) was read. His "catalogue" is
 a 63-rule functional-group SMARTS detector (structure -> groups), not a name or fragment database; his name -> SMILES
 page already exists (OPSIN + RDKit). **Not decided** (Ivan: "not yet, just log"); Claude's recommendation: finish, freeze
 and mint OpenScent first, keep any converter OUT of OpenScent (separate repo, OpenScent corpus as its benchmark), reply to
@@ -249,6 +245,14 @@ stale since 10-19 and still showed one retired Arctander quote; it is rebuilt: *
 Release (candidate) rebuilt, data files identical. Pushed 12-27, with aroma-index. The "Next, in order" list above still holds: Ivan's go for
 the freeze comes first.
 
+**2026-12-27, later (log — every released row read again; papers updated; see the last entry):** a second audit found wrong rows that all
+earlier checks had passed, so all 4,345 rows were read again and Ivan accepted the resulting list ("apply everything"). **266 evidence rows
+retired, 28 moved to a corrected structure. Headline 24 -> 22 of 67 (`acid` and `aldehydic` fall below the bar), 1,682 -> 1,610 molecules.** New
+rules in `REVIEW-RULES.md` ("Settled in the full row review"). `status.py` can now retire a single descriptor of one molecule.
+**After any row change: `structures.py` -> `--todo` -> `--merge` first, then `gaps.py` -> `catalog.py` -> `site_build.py`.**
+Papers: data v0.7, methods v0.5, both on the new figures. Committed locally, **not pushed: the public repo and page still show the old corpus.**
+Next, in order: (1) Ivan's OK to push; (2) Ivan's go for the freeze; then as in the 12-13 list.
+
 **Emails were READY (09-27):** preview live at https://vanpez.github.io/openscent/ (GitHub Pages,
 master /docs), linked in all three drafts, signed Ivan Pezzini. outreach/ and the shop lists
 (corpus/hekserij, corpus/olfatorium) are now LOCAL ONLY (gitignored; still in git history).
@@ -256,7 +260,7 @@ Shop addresses go straight into "To:" — Ivan has them.
 
 **The preview gained spec-sheet fields and tag filtering on 09-27 (later entry at the bottom)** —
 that is the version the emails link to. Rebuild order after any data change:
-`catalog.py` -> `site_build.py` (both offline; PubChem fetches only via Hetzner).
+`gaps.py` -> `catalog.py` -> `site_build.py` (all offline; PubChem fetches only via Hetzner).
 
 **Noted for AFTER the emails, not before:** a visual rework of the preview with OpenScent's own
 identity (see the 09-27 entry). The GenesisL1 look stays until the emails are out.
@@ -3110,16 +3114,10 @@ vocabulary should be re-litigated until that number exists — and nothing has b
 `dup_audit.py` reports groups and refuses to choose a survivor, because removing a document
 invalidates rows that point at it and that goes through `merge_review.py`, deliberately.
 
-## 2026-09-10 — Joe read the paper, understood it, and is a biochemist
+## 2026-09-10 — Joe read the paper; naming layers
 
-**The paper did the job it was written for.** Joe, who on 2026-09-08 said he had lost track
-of the work: *"I soo much better understand what you're depicting now."* Four pages of his
-own template answered what six weeks of Telegram fragments had not.
-
-**And he is qualified where this project is not.** *"I've masters in biochemistry and
-bachelor with minor chemistry I can add-on regarding the field specifics."* That is exactly
-the gap the call brief said to ask him for, offered before the call happened — the call was
-postponed and the question got answered anyway.
+*(Shortened 2026-12-27: quotes from a private conversation removed.)* Joe read the four-page paper and offered help on the
+chemistry.
 
 Asked of him, unanswered so far: whether a 67-term odour vocabulary is defensible; whether
 `sandal` -> sandalwood and `camphor` -> camphoraceous are sound collapses or ones a
@@ -3128,8 +3126,7 @@ this corpus assumes.
 
 ### Three naming layers, and the case for each
 
-Joe: *"For the chemical nomenclature go for IUPAC naming, that is unique for each organic
-molecule possible!"* He is right, and it was missing. `pubchem_smiles.py` now fetches
+Joe suggested IUPAC names, one per structure. That was missing. `pubchem_smiles.py` now fetches
 `IUPACName` and `Title` alongside the structure — one extra field each on a request that
 was already being made.
 
@@ -5171,83 +5168,35 @@ that file is Ivan's, not edited).
 
 ---
 
-## 2026-10-03 (night) — Joe's review of the 18 names: A5 confirmed wrong; nothing else confirmed by a human
+## 2026-10-03 (night) — review of the 18 set-aside names: A5 wrong and corrected; the rest not confirmed by a person
 
-**What was asked.** Ivan sent Joe the 18 set-aside names on Telegram at 11:49 UTC: 12 PROVISIONAL repairs (A1–A12)
-and 6 PUBCHEM-CHECK trade/generic names (B1–B6), "ok / wrong (+ the right name) / can't tell" for each. The draft is
-`outreach/joe-review-18-names-2026-10-03.md` (local only, gitignored). Joe replied between 14:47 and 15:21 UTC.
-Everything below is from that chat (read 10-03); Claude's own comments are marked.
+*(Shortened 2026-12-27: the first version quoted a private conversation. The facts that bear on the corpus are kept.)*
 
-**What Joe said.**
-- **A5 is wrong.** His replacement is `CC(C)CCC1(C)OCC=CCO1` (2-isopentyl-2-methyl-4,7-dihydro-1,3-dioxepin). By
-  reading, that is the compound `names.jsonl` already holds under two verbatim spellings
-  (`2-(3-methylbutyl)-2-methyl-4,7-dihydro-1,3-dioxepin`, `4,7-dihydro-2-isopentyl-2-methyl-1,3-dioxepin`, both
-  InChIKey `FFANAZFONFVGKZ-UHFFFAOYSA-N`). Not checked mechanically (no RDKit in the Mac's python3). The wrong
-  repair on file is InChIKey `QISJTHUWIHNVLJ-UHFFFAOYSA-N`. He adds: the ring C=C is cis, and the ketal carbon is
-  symmetric, so there is no stereocentre and the flat SMILES loses nothing.
-- **A1: "not sure".** The structure he rendered is the one we have (A1 = A6). His doubt is the name: he would
-  count the C=O as C1. *Claude's reading, not verified by a second source:* bicyclo numbering starts at a bridgehead,
-  so "2-one" stands. He did not say the structure was wrong.
-- **A2, A3, A4, A6, A7 "correct I think"; "everything seems fine except A5".** But at 15:08 UTC he said he used AI
-  and put his own deep focus **only on A1 and A5**. So this is NOT a human confirmation. His SMILES + formula list
-  for A1–A12 is AI-assisted too, and has not been diffed against `names.jsonl`.
-- **B1–B6: "I think all your B's are ok".** Only B1 and B2 got reasoning: B1 he assumes alpha ("might be trivial so
-  that it can be left aside… can't tell for sure"); B2 he says 1,8-cineole by a numbering argument. B3 (propanal
-  record vs the name's acetaldehyde) was not addressed; B4–B6 got the blanket OK only. *Claude, from memory,
-  unverified:* his "no enantiomer" for terpineol is true of the carbinol carbon only; alpha-terpineol is chiral at
-  ring C4. The flat row is unaffected.
-- He proposes building an IUPAC <-> SMILES converter with the catalogue ("Let's develop…", 15:21 UTC). His sketch,
-  15:28: a big catalogue of functional group -> SMILES fragments plus a priority function that checks the heaviest
-  atom — "the core idea of chemical nomenclature… it will be complicated". Ivan's answer, 15:26: interesting, "let me
-  think about it" — not a commitment. Joe also offered (in German) to keep explaining the chemistry basics.
+Joe (Joachim Snellings) looked at the 12 PROVISIONAL repairs (A1–A12) and the 6 PUBCHEM-CHECK names (B1–B6).
 
-**Thread, for provenance.** 15:07 UTC: the thanks + B1–B6 question went out from Ivan's Telegram, typed by Claude in
-Chrome on Ivan's approval of the draft. 15:26 UTC: Ivan's second thanks, in his own wording, sent by Ivan (he pasted
-the later messages to Claude as a screenshot). Ivan told Joe he would take A5 and check the rest against the
-catalogue and PubChem.
+- **A5 is wrong.** The right compound is `CC(C)CCC1(C)OCC=CCO1` (2-isopentyl-2-methyl-4,7-dihydro-1,3-dioxepin), which
+  `names.jsonl` already held under two verbatim spellings (InChIKey `FFANAZFONFVGKZ-UHFFFAOYSA-N`). The wrong repair was
+  `QISJTHUWIHNVLJ-UHFFFAOYSA-N`. The ketal carbon is no stereocentre and the ring C=C is cis, so the flat SMILES loses nothing.
+- **A1 (= A6):** structure not contested; the numbering of the name was left open.
+- **A2–A4, A6–A12, B1–B6:** no objection, but not counted as a human confirmation. B3 (a propanal record against a name that
+  says acetaldehyde) stayed open; B4–B6 rest on depositor synonyms.
 
-**State of the 18, after Joe.**
-
-| | |
-|---|---|
-| A5 | human-confirmed wrong |
-| A1 | structure not contested; name unconfirmed |
-| A2–A4, A6–A12 | AI-assisted OK only |
-| B1–B6 | soft OK; B3's chain-length question open; B4–B6 still depositor synonyms |
-
-**Nothing applied at this point** (until the A5 rewrite in the last entry). `names.jsonl`, `structures.py` and
-`review.jsonl` were untouched; the A5 row still carried the wrong repair (PROVISIONAL).
-
-**Open.**
-1. **A5 — DONE later 10-03 night, see the last entry.** (Was: on Ivan's OK, add a REWRITE entry in
-   `structures.py` mapping the A5 name to the 2-isopentyl-2-methyl structure, re-run `structures.py` and
-   `status.py`; the totals may move, re-run, do not predict.)
-2. **DONE later 10-03 (next entry):** Joe's A1–A12 SMILES diffed against `names.jsonl`, and the 18 checked against
-   PubChem — what Ivan told Joe he would do. **Not done:** Joe's catalogue page (the built-in browser would not
-   open it).
-3. B3 and B4–B6: a second source, or leave them marked.
-4. The converter idea: Ivan told Joe "let me think about it" (15:26 UTC). Joe expects it to be complicated.
-5. Unchanged: freeze v1.0; permission-email follow-up ~2026-10-12.
-
-**Corrections to the entries above.** The "Not committed" line was true when written and is fixed above. Open item
-4 of "structure layer finished" (`pubchem_smiles.py` docstring) was done in `c10f806` (11:43 UTC): the docstring now
-says all PubChem traffic goes through Hetzner; the same commit corrected the allergen/catalogue dates in comments.
-No logic changed.
+Nothing was applied at this point; the A5 rewrite, the PubChem check and the witness hunt are in the next entries.
 
 ---
 
 ## 2026-10-03 (night, later) — Joe's SMILES and the 18 names checked against PubChem
 
-**What was done** (Ivan told Joe he would check the rest against the catalogue and PubChem). New script
+**What was done.** New script
 `pipeline/pubchem_smiles_check.py` (stdlib; runs on Hetzner like `structures_pubchem.py`): 38 lookups — corpus SMILES
 and Joe's SMILES for A1–A12 (three variants for A5), name + SMILES for B1–B6. Raw answers and a table are in
-`outreach/joe-check-*` (local only: they quote a private chat). Also a throwaway skeleton-isomorphism check
+`outreach/joe-check-*` (local only). Also a throwaway skeleton-isomorphism check
 (element + connectivity, networkx; not committed) because the Mac and Hetzner have no RDKit.
 
 **A1–A4, A6–A12 (11 items): Joe's SMILES and the corpus SMILES are the same structure.** PubChem connectivity blocks
 are identical for 10 (A11 is not in PubChem); the graph check agrees for all 11, with bond orders for A11. Joe's
 stated formulas equal PubChem's for the 10 (A11's is consistent by hand count), and PubChem's systematic names line
-up with the repaired patent names. What this is: two readings of the SAME repaired name (OPSIN; Joe's AI-assisted
+up with the repaired patent names. What this is: two readings of the SAME repaired name (OPSIN; the reviewer's
 SMILES) agreeing, plus the compound being registered. It does NOT test that the repair is what the patent meant —
 A5 was exactly that failure. A11 has no PubChem record under either spelling: the weakest of the 12. A1/A6: the only
 same-connectivity record is the (1S,4S,5S) isomer; the corpus row stays flat.
@@ -5307,8 +5256,8 @@ COMBINED       26 of 67  1744           26 of 67  1709         27 of 67  1819
 Before: 921 / 896 patents and 1,745 / 1,710 combined; name text unchanged. Still 26 of 67; the at-the-bar list and the
 within-reach list are unchanged; verbatim invariant clean.
 
-**Still PROVISIONAL (11):** A1–A4 and A6–A12. A1/A6 are one compound; none has a witness; Joe's OKs on them are
-AI-assisted; PubChem and the graph check agree with the reading but not with the patent's intent.
+**Still PROVISIONAL (11):** A1–A4 and A6–A12. A1/A6 are one compound; none has a witness or a
+human confirmation; PubChem and the graph check agree with the reading but not with the patent's intent.
 
 ---
 
@@ -5415,7 +5364,7 @@ structure, 1,706 by connectivity, 1,819 by name text (A8 merges with nothing). V
 
 **What "no PROVISIONAL" means, and does not.** Every repaired name now has a second spelling from the corpus, a text
 witness from its own patent, or a hand-authorised rewrite with a stored reason. It does not mean a chemist checked them
-all: Joe's own review covered A1 and A5, his other OKs were AI-assisted, and the witnesses show the patent spells the
+all: only A5 and, in part, A1 had a human review, and the witnesses show the patent spells the
 compound that way, not that the patent meant it (A5 and A11 were exactly that failure and were caught by reading the
 patents). The 6 PUBCHEM-CHECK names are the remaining set-aside group.
 
@@ -5622,10 +5571,7 @@ part, never mixed into the extracted corpus. Whether such descriptors would coun
 
 **The converter (Joe's idea) — parked for a fresh chat; nothing built.** Handoff, everything below was read this session:
 
-- **Joe's proposal** (10-03 night entry): an IUPAC <-> SMILES converter built with his catalogue — a large catalogue of
-  functional group -> SMILES fragments plus a priority function that checks the heaviest atom ("the core idea of chemical
-  nomenclature"); he expects it to be complicated. Ivan told him "let me think about it" on 10-03 and chose on 10-09 to take
-  it up in a new chat. Joe's catalogue page was never opened (the built-in browser would not load it).
+- **The idea:** an IUPAC <-> SMILES converter built on a catalogue of functional groups. Taken up in a new chat (Ivan, 10-09).
 - **What the repo already has:** OPSIN 2.9.0 (`pipeline/tools/opsin-cli-2.9.0-jar-with-dependencies.jar`, offline; downloaded
   10-03, not committed), Java at /usr/bin/java, and `pipeline/structures.py` — the name -> structure pipeline with its
   trust tiers (verbatim / formatting / ocr / rewrite / ...), writing `corpus/structures/names.jsonl`; the hand rewrites sit in
@@ -5641,7 +5587,7 @@ part, never mixed into the extracted corpus. Whether such descriptors would coun
 (`c24aa09`). The RESUME code block still showed the 09-26 figures (27 of 67 / 1,829); refreshed.
 
 **Open.** Follow-up emails ~10-12; freeze v1.0 after them; the 48 names without a structure (10-03 figure, not re-run);
-Joe's 16 AI-assisted OKs still unconfirmed by a human; A3's 1-ene reading (revisit if wrong); Mike's reference MolNFT v2
+16 of the 18 names still unconfirmed by a person; A3's 1-ene reading (revisit if wrong); Mike's reference MolNFT v2
 contract; M's "openscent block" in the bio runtime (10-08) — what it would be is unknown. Uncommitted: `DEVLOG.md` (this
 entry and the RESUME changes).
 
@@ -5693,7 +5639,7 @@ one of the two tags' missing "1"; they can be settled by a hand rewrite on Ivan'
 2. Keep any converter out of OpenScent: it generates, OpenScent extracts; it involves Joe, possibly a paid product, and
    Mike's chain plans; licences are one-way. Separate repo, code MIT or Apache-2.0, data CC0, public from the start unless
    anything is to be paid (then a private repo from day one). OpenScent's 995 name records are its natural benchmark.
-3. Meanwhile, low risk and read-only: reply to Joe (he has waited since 10-03) with questions — format, size and licence of
+3. Meanwhile, low risk and read-only: reply to Joe with questions — format, size and licence of
    his catalogue, whether his code can be open, whether it is tied to the paid version — and, as a scratch benchmark, run
    Openclatura over the corpus names. Neither touches the corpus.
 4. Reframed scope if pursued: (a) name -> SMILES repair layer for OCR / obsolete / trivial names (the gap Joe's page
@@ -5710,8 +5656,8 @@ installed; Hetzner not checked). RDKit is still not installed (checked again). T
 items are closed by this entry (opened and described above). That 10-09 entry's "Uncommitted" line is superseded.
 
 **Open.** Follow-up emails ~10-12; freeze v1.0 after them; decide the converter's scope, home and licence; reply to Joe (not
-drafted); install JDK + RDKit before any OPSIN or Openclatura run; the 48 unresolved names (figure computed today); Joe's
-16 AI-assisted OKs still unconfirmed by a human; A3's 1-ene reading; Mike's reference MolNFT v2 contract; M's "openscent
+drafted); install JDK + RDKit before any OPSIN or Openclatura run; the 48 unresolved names (figure computed today); 
+16 of the 18 names still unconfirmed by a person; A3's 1-ene reading; Mike's reference MolNFT v2 contract; M's "openscent
 block" (10-08). Uncommitted: `DEVLOG.md` (this entry and the RESUME paragraph).
 
 ---
@@ -5768,7 +5714,7 @@ arrived, and the other five had been accepted for delivery, unanswered, by 10-12
 ~10-12" is done.
 
 **Open.** Replies to the follow-ups; the three items above; freeze v1.0 (week of 19 Oct); the converter's scope, home and
-licence; JDK + RDKit install before any OPSIN or Openclatura run; the 48 names without a structure; Joe's 16 AI-assisted OKs
+licence; JDK + RDKit install before any OPSIN or Openclatura run; the 48 names without a structure; the 16 names not confirmed by a person;
 still unconfirmed by a human; A3's 1-ene reading; Mike's reference MolNFT v2 contract; M's "openscent block" (10-08).
 Uncommitted: `DEVLOG.md` (this entry and the RESUME paragraph).
 
@@ -6858,3 +6804,60 @@ preview and the aroma-index home page were compared with the local files: identi
 - aroma-index: `docs/index.html` has been ahead of `generators/mkhtml2.py` since the 08-03 layout. **Do not run its `build.sh`** until the
   generator is brought in line; it would overwrite the live layout and part of today's wording.
 - `docs/corpus.html` was not rebuilt: the release data did not change. The freeze rebuilds it anyway.
+
+---
+
+## 2026-12-27, later — every released row read again; 266 retired; both papers updated
+
+A second audit of the release candidate (local file, not committed) listed wrong rows that every earlier check had passed. They held up
+when checked, so Ivan asked for all rows to be read before anything was changed.
+
+### The re-read
+
+- All 4,345 evidence rows (2,270 distinct quotes) were read against `REVIEW-RULES.md` by eight separate AI readers. 47 rows already known
+  to be wrong were left in as a check; all 47 were flagged (31 of them share
+  one pattern, `acid`, so this says little about other kinds of error). The 243 flagged quotes were read a second time by Claude, passed rows were
+  searched for the same patterns, and every name was compared with its structure.
+- Ivan accepted the list and the proposed answers to 15 open questions ("apply everything"). The list is `reports/openscent-v1-row-review.tsv`,
+  applied by `pipeline/apply_row_review.py`; the rulings are in `REVIEW-RULES.md`.
+- **266 rows retired:** 141 clear errors (90 patent, 51 database), 107 under rulings (49, 58), 18 without a provable structure (12, 6).
+  31 of the clear errors were `acid` taken from a substance's name ("acetic acid odor"); the tag falls from 36 molecules to 6.
+- **28 rows (15 names) moved to a corrected structure.** The quote was right and the molecule was wrong: trade names parsed as systematic
+  ones, a cut-off ester, dropped stereochemistry, a wrong database record.
+- Bauer, Garbe and Surburg joins the quoted-works list. The list named one of its three sentences; the other two (4 evidence rows, both
+  recorded as open on 10-29) were found missing while the papers were being updated and are retired too. They are part of the 266.
+
+### Figures
+
+| | before | now |
+|---|---|---|
+| tags at the bar | 24 | 22 |
+| molecules (with a structure) | 1,682 (1,681) | 1,610 (1,609) |
+| evidence rows (patent / database) | 4,345 (2,562 / 1,783) | 4,079 (2,411 / 1,668) |
+| distinct quotes | 2,270 | 2,158 |
+| tags on direct structures only | 22 | 20 (`amber`, `animalic` fall below) |
+
+Site: 90 of 208 materials described, 118 not (was 93 / 115).
+
+### Papers and wording
+
+- `reports/openscent-paper.tex` v0.7 and `reports/openscent-methods-paper.tex` v0.5: every corpus figure recomputed, the re-read described with
+  its result and its limits. The structural-signal analysis was NOT re-run and says so. Both compile. TODOs for authorship and DOI remain.
+- Patents are no longer called "US Government work" or free of any copyright restriction; the release readme now says that 585 of the 926 HSDB rows
+  cite a work that may be copyrighted.
+- Private conversations quoted in this file were replaced by neutral summaries. This changes the 10-09 decision to leave older entries as they were;
+  the old text stays in the public git history, which is not rewritten. Two old paper drafts now carry the project address.
+
+### Limits
+
+- Rows that the readers passed were not read twice, and the same kind of model drew up the list. This is not an independent estimate of the error left.
+- `attribution_check.py` had flagged several rows that were later retired as NEARER only, a class judged clean on a sample of 25. Its output is a
+  reading list, not a verdict.
+
+### Correction to the entry above
+
+- The warning not to run aroma-index's `build.sh` no longer holds: its generator was brought in line the same day (`5dd76f2`, `1b55d03`).
+
+### Open
+
+- Ivan: OK to push; then the go for the freeze.

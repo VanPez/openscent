@@ -105,7 +105,7 @@ REWRITE_NEW = [
      "ethyl 2-(octahydro-5H-4,7-methanoinden-5-ylidene)propanoate",
      "OCR of 'ethyl alpha-methyl, alpha-(...-ylidene) acetate': US3557188A lists the same ester cleanly ('ethyl a methyl, 0c "
      "(2,3,3a,4,5,6,7,7a-octahydro-4,7-methanoinden-5-ylidene) acetate') and its precursor 'ethyl a-methyl, a-(5-hydroxy-...-5-yl) acetate'. "
-     "No PubChem record. Proposed by Joe (his workbook SMILES; the SMILES in his Telegram note has a cyclobutane and is not this compound). Flat"),
+     "No PubChem record. Proposed by Joe (his workbook SMILES; the SMILES in an earlier note has a cyclobutane and is not this compound). Flat"),
     ("J30", "S", "trans isomer of l-acetoxy-Lsec-butyl-L ethynylcyclohexane", "2-(butan-2-yl)-1-ethynylcyclohexyl acetate",
      "OCR of '1-acetoxy-2-sec-butyl-1-ethynylcyclohexane'; US3852219A's own compound list prints '1-Acetoxy-2-sec-butyl-1-ethynylcyclohexane (trans)'. "
      "PubChem CID 161936. Proposed by Joe. Flat: the patent does not say which C1 group 'trans' refers to"),

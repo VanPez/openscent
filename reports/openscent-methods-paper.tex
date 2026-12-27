@@ -1,19 +1,22 @@
 % =============================================================================
-% OpenScent, paper A (methods), draft 0.4, 2026-11-06 (0.1-0.3 on 2026-10-31; 0.2 added the affiliation, 0.3 the OPSIN version, the competing-interest note and the TOC graphic; 0.4 resolves 9-nordrimanol from Ohloff & Giersch 1985). v0.3 kept as openscent-methods-paper-v0.3.tex. Target: J. Chem. Inf. Model.
+% OpenScent, paper A (methods), draft 0.5, 2026-12-27 (0.1-0.3 on 2026-10-31; 0.2 added the affiliation, 0.3 the OPSIN version, the competing-interest note and the TOC graphic; 0.4 resolves 9-nordrimanol from Ohloff & Giersch 1985; 0.5 adds the full re-read of 2026-12-27; v0.4 is this file at commit 6cc0c34). v0.3 kept as openscent-methods-paper-v0.3.tex. Target: J. Chem. Inf. Model.
 % (Article, subscription route, no open-access fee). Companion to the data paper (B)
 % and the software paper (C).
 % Built from the combined draft v0.4 (now reports/openscent-paper-v0.4.tex).
 %
-% FIGURES COMPUTED 2026-10-31 (names and rewrites re-derived 2026-11-06) from the repository (status.py, review.jsonl, names.jsonl,
-% rewrites.json, attribution_check.py, release/v1.0):
-%   4,676 rows / 4,634 sentences / 1,123 accept / 1,181 reject / 2 defer / 2,370 undecided;
-%   1,323 proposals and their outcomes (815, 481, 15, 10, 1, 1); 220 screen rows accepted;
-%   50 audit rows; 978 names and their tiers (673, 205, 69, 15, 15, 1, 0); 188 rewrite
-%   records (108 strong, 49 medium, 31 ungraded); 42 retired rows; 1,081 / 97 / 24 and the
-%   per-check counts; molecule and term counts by structure and by name text (patents:
-%   866 / 836 / 966, 20 / 20 / 21; all sources: 1,682 / 1,642 / 1,798, 24 / 24 / 27; one of the
-%   866 and 1,682 is name-only, and connectivity counts structures alone);
-%   apple 26 / 34; 578 patent documents (753 counting repeat publications).
+% FIGURES COMPUTED 2026-12-27 from the repository (status.py, review.jsonl, names.jsonl,
+% rewrites.json, attribution_check.py, release/v1.0, reports/openscent-v1-row-review.tsv):
+%   948 names and their tiers (632, 217, 68, 15, 15, 1); 203 rewrite records (111 strong,
+%   46 medium, 46 ungraded: the 31 earliest and 15 of 2026-12-27); 46 retired rows;
+%   attribution check now 1,040 / 95 / 24; molecule and term counts by structure and by name
+%   text (patents: 835 / 807 / 936; all sources: 1,610 / 1,572 / 1,726, 22 / 22 / 24; one of
+%   the 835 and 1,610 is name-only, and connectivity counts structures alone); apple 24 / 33;
+%   557 patent documents (726 counting repeat publications); the re-read: 4,345 rows, 2,270
+%   quotes, 243 quotes flagged, 266 rows retired = 141 clear (90 patent, 51 database; 31 acid)
+%   + 107 by rulings (49, 58) + 18 without a provable structure (12, 6); 28 rows moved.
+% UNCHANGED since 2026-10-31 (decisions, not the release): 4,676 rows / 4,634 sentences /
+%   1,123 accept / 1,181 reject / 2 defer / 2,370 undecided; 1,323 proposals and their outcomes
+%   (815, 481, 15, 10, 1, 1); 220 screen rows accepted; 50 audit rows.
 % CARRIED from DEVLOG (one-time measurements, not re-derived):
 %   5,346 documents; yield sample (200 documents; 1.02 / 0.17 / 0.36); blind test
 %   (20/30, 149/150, nine of ten); 14 of 98; screen counts (2,646 / 2,342 / 220 / 54);
@@ -62,15 +65,16 @@ Written rules settle mixtures, attribution, negation and anaphora. Patent names 
 resolved to structures through tiers that keep each route visible (parsed as written,
 PubChem, OCR repair with a witness, hand-authorized rewrite with a stated reason), and two
 names merge only on a trusted structure. Applied to 5,346 United States patent documents,
-the pipeline produced 4,676 candidate rows, of which 1,123 were accepted. Of 978 distinct
-molecule names, 673 parsed as written and 205 needed a hand-authorized rewrite. With the
+the pipeline produced 4,676 candidate rows, of which 1,123 were accepted. Of 948 distinct
+molecule names, 632 parsed as written and 217 needed a hand-authorized rewrite. With the
 model's proposal hidden, model and human agreed on 20 of 30 rows (67\%), against 149 of
 150 when it was shown. A model screen of the remaining queue missed none of 50 audited
 rows, which bounds its miss rate near 6\%. Rule-based checks for misattribution flagged 35
-accepted rows, of which 12 were wrong. Counting molecules by name text rather than by
-structure overstated the patent-derived set by 100 (966 names against 866 structures).
-The guarantees and their limits are stated so that the method can be applied to other
-property statements in patent text.
+accepted rows, of which 12 were wrong. A final re-read of all 4,345 released assertions, the
+database side included, found 141 clear errors (3.2\%) that these checks had missed.
+Counting molecules by name text overstated the patent-derived set by 101 (936 names against
+835 molecules).
+The method and its limits apply to other property statements in patent text.
 \end{abstract}
 
 % =============================================================================
@@ -170,7 +174,8 @@ Mixture & the odor attributed to one substance, not to a mixture, including a mi
   enantiomers may smell different \\
 Attribution & the odor originating in the molecule & composition-level, counterfactual,
   reagent or precursor statements \\
-Descriptor & a smell quality & substances named as comparisons, intensity, position
+Descriptor & a smell quality; of substances, only \emph{camphor}, \emph{chlorine} and
+  \emph{menthol} & other substances named as comparisons, intensity, position
   (``top note'') and judgement words \\
 Negation & no negated or comparative descriptor & ``devoid of'', ``less floral''
   recorded as the opposite claim \\
@@ -244,10 +249,11 @@ the patent's was used.
 
 \subsection{Audits after adjudication}
 
-Three audits look for errors that pass the verbatim check.
+Four audits look for errors that pass the verbatim check.
 
 \emph{Quoted reference works.} Accepted rows whose sentence relays the descriptor wording
-of a named reference work (Arctander, Fenaroli's handbook, The Good Scents Company) are
+of a named reference work (Arctander, Fenaroli's handbook, The Good Scents Company, and Bauer, Garbe and
+Surburg's \emph{Common Fragrance and Flavor Materials}) are
 retired through an exclusion list keyed on document and sentence; the adjudicator's
 decisions are not edited. A second pass searched up to 1,500 characters before every
 accepted row, because the sentence splitter could cut the work's name into the preceding
@@ -265,6 +271,15 @@ read the row, not a verdict.
 \emph{Duplicate disclosures.} A text-containment comparison grouped documents publishing
 the same disclosure, because the vocabulary-admission criterion counts distinct documents.
 
+\emph{Full re-read.} Before the release was frozen, every assertion in it (4,345 molecule--descriptor
+rows in 2,270 quotes, from the patents and from the government databases of the companion
+paper) was read again against the written rules. The rows were divided among eight instances of the
+language model, each working alone and not told of any known error; 47 rows that an audit of the release
+and our check of it had just shown to be wrong were left in place as a check. The flagged quotes were read a second time by the
+model, passed rows were searched for the same patterns, and every name was compared with its
+structure. The author decided on the resulting list. Retired rows are kept with a
+reason, down to a single descriptor of one molecule.
+
 \subsection{Counting}
 
 An attestation is a distinct sentence. A molecule is a distinct full InChIKey; names with
@@ -279,7 +294,8 @@ chat and agent interface over the project (August to October 2026). The model ve
 changed during that period and was not recorded per row; each proposal's reason is
 stored in the row, and the screen's verdicts are kept with their reasons. The same
 assistant wrote most of the pipeline code under the author's direction and helped draft
-this manuscript. Every accepted row was decided by the author.
+this manuscript. Every accepted patent row was decided by the author;
+the database rows of the companion paper were extracted by rule.
 
 % =============================================================================
 \section{Results}
@@ -289,7 +305,7 @@ this manuscript. Every accepted row was decided by the author.
 The 4,676 candidate rows were decided as follows: 1,123 accepted, 1,181 rejected, 2
 deferred, and 2,370 left undecided. The undecided rows are those the model screen did not
 approve; no human has read them, and they are reported as screened out, not rejected.
-Accepted patent sentence rows in the release come from 578 documents (753 counting repeat publications of the same
+Accepted patent sentence rows in the release come from 557 documents (726 counting repeat publications of the same
 text).
 
 Adjudication ran in batches drawn from a ranked queue. Yield fell from 38\% accepted in
@@ -331,10 +347,10 @@ bounds the screen's miss rate near 6\% (95\% confidence), up to about 140 rows o
 
 \subsection{Name resolution}
 
-Table~\ref{tab:tiers} gives the routes for the 978 distinct molecule names submitted to
-resolution. Over two thirds parsed as written. The rewrites are the largest group after that:
-205 names, each with a stated reason. Of the 188 rewrites kept as curated data, 108 are
-graded strong and 49 medium; the 31 earliest carry no grade. Every name now has a
+Table~\ref{tab:tiers} gives the routes for the 948 distinct molecule names submitted to
+resolution. Two thirds parsed as written. The rewrites are the largest group after that:
+217 names, each with a stated reason. Of the 203 rewrites kept as curated data, 111 are
+graded strong and 46 medium; the 31 earliest and the 15 added after the full re-read carry no grade. Every name now has a
 structure, and one PubChem resolution is held for checking. The last to be resolved shows
 the rule at work: the sentence describes 9-nordrimanol only as ``having four methyl
 groups''. A proposed structure with five methyl groups was refused for that reason, and
@@ -342,16 +358,16 @@ the structure was taken from the drawing in the 1985 paper the sentence reports
 \cite{ohloff1985drimane} (its compound 34, in which C(9) carries no substituent).
 
 \begin{table}
-\caption{Routes by which the 978 patent molecule names received a structure}
+\caption{Routes by which the 948 patent molecule names received a structure}
 \label{tab:tiers}
 \small
 \begin{tabular}{@{}lr@{}}
 \toprule
 Route & Names \\
 \midrule
-Parsed as written (OPSIN) & 673 \\
-Hand-authorized rewrite, reason stored & 205 \\
-PubChem name lookup & 69 \\
+Parsed as written (OPSIN) & 632 \\
+Hand-authorized rewrite, reason stored & 217 \\
+PubChem name lookup & 68 \\
 OCR repair, confirmed by a witness & 15 \\
 Spacing and Unicode repair only, confirmed by a witness & 1 \\
 Parsed without unreadable stereodescriptors & 15 \\
@@ -365,19 +381,20 @@ where the proposal was the C17 khusimyl acetate), and the patent's reading was u
 
 \subsection{Identity by structure}
 
-Counting by name text overstates both molecules and terms. The patent rows name 966
-distinct strings but 866 distinct molecules; across all sources of the corpus the figures
-are 1,798 names against 1,682 molecules. One molecule in both counts has no definite
-structure and is identified by name; the other 865 and 1,681 have structures, 836 and 1,642
-of them distinct by connectivity. By name text 27 terms reach the bar, by structure 24. The
-term \emph{apple} shows the mechanism: 34 names but 26 structures, mostly OCR spellings of one compound.
+Counting by name text overstates both molecules and terms. The patent rows name 936
+distinct strings but 835 distinct molecules; across all sources of the corpus the figures
+are 1,726 names against 1,610 molecules. One molecule in both counts has no definite
+structure and is identified by name; the other 834 and 1,609 have structures, 807 and 1,572
+of them distinct by connectivity. By name text 24 terms reach the bar, by structure 22. The
+term \emph{apple} shows the mechanism: 33 names but 24 structures, mostly OCR spellings of one compound.
 
 \subsection{Audits}
 
 The first pass for quoted reference works retired 30 accepted rows. The second pass, which
 read the text before each accepted row, found 12 more, all relaying Arctander, where the
-splitter had cut ``No.'' or ``Monograph No.'' from the work's name; 42 accepted rows are
-retired in all.
+splitter had cut ``No.'' or ``Monograph No.'' from the work's name; 42 accepted rows were
+retired. The full re-read added four: one whose citation was itself cut off (``odour (S.'' $|$
+``Arctander, \ldots''), and three when a fourth reference work was added to the list.
 
 Before its findings were applied, the attribution check read 1,099 accepted sentence rows
 and flagged 109, of which 35 by a check other than NEARER. Read by hand, 12 of those 35
@@ -386,11 +403,51 @@ chemical class, a mixture, and one sentence the splitter had glued to the next, 
 descriptor of one compound sat on another compound's row (the OCR reading ``l'' for ``1''
 after a full stop hid the boundary). A sample of 25 rows flagged only as NEARER contained
 no error. After the fixes, the check reads 1,081 rows and flags 97: 74 NEARER only, 13
-GLUED, 4 NEGATED, 4 COMPOSITION, 3 CLASS, all of the 24 non-NEARER flags read and correct.
+GLUED, 4 NEGATED, 4 COMPOSITION, 3 CLASS, all of the 24 non-NEARER flags
+read and judged correct. After the full re-read it reads 1,040 rows and flags 95.
 
 The duplicate-disclosure audit grouped 1,035 documents (19.4\%) into 835 groups publishing
 the same disclosure more than once, an upper bound. Molecule counts are computed over sets
 and are unaffected.
+
+\subsection{Full re-read}
+
+The readers flagged all 47 rows left in as a check, as errors or as doubtful, and 243 of the 2,270
+quotes in all. The check is weaker than it looks, because 31 of the 47 share one pattern (below). The review
+that followed retired 266 of 4,345 rows (Table~\ref{tab:reread}): 141 clear errors, 107 under
+rulings on questions the rules had left open, and 18 whose structure could not be shown. The
+clear-error rate was 3.5\% for patent rows, each accepted by a person (90 of 2,562), and 2.9\%
+for database rows extracted by rule (51 of 1,783).
+
+The largest group of clear errors was one word. In 31 rows \emph{acid} had been taken from the
+name of a substance (``acetic acid odor'', ``like hydrochloric acid''). Without them the term falls
+from 36 molecules to 6: it had reached the bar on errors. The others were mostly words that
+describe something else in the sentence (the composition, another compound, a stage of evaporation),
+fragments of other names (\emph{honey} in ``honeysuckle''), impure products, and taste.
+
+Comparing names with structures found a second kind of error, which no reading of the quote
+can show: a correct quote attached to the wrong molecule. For 15 names (28 rows) the structure was
+corrected. The causes were trade names that the parser read as systematic ones, an ester
+whose alcohol had been cut from the span, a stated stereochemistry that had been dropped, and
+a wrong database record. Six further names were retired.
+
+\begin{table}
+\caption{Assertions retired by the full re-read}
+\label{tab:reread}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reason & Patents & Databases & All \\
+\midrule
+Clear error under the existing rules & 90 & 51 & 141 \\
+Ruling on an open question & 49 & 58 & 107 \\
+Structure could not be shown & 12 & 6 & 18 \\
+\midrule
+Retired & 151 & 115 & 266 \\
+Assertions read & 2,562 & 1,783 & 4,345 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % =============================================================================
 \section{Discussion}
@@ -401,7 +458,8 @@ source does not, whoever or whatever proposed it, and a challenge to any source 
 the affected rows without touching the rest. The invariant says nothing about whether the
 descriptor belongs to the molecule. The glued sentence passed it, as did the counterfactual
 rows and the quoted reference works: each was a verbatim span correctly copied and wrongly
-attributed. The invariant is necessary for auditability and insufficient for correctness;
+attributed. So was \emph{acid} in ``acetic acid odor'', which a surface-form match accepts and
+which carried a term over the bar. The invariant is necessary for auditability and insufficient for correctness;
 the written rules and the audits carry the rest.
 
 \textbf{A visible proposal measures confirmation.} Agreement of 99\% with a visible
@@ -424,16 +482,20 @@ from the adjudication rules, and a check on an exclusion should be drawn from ev
 excludes, as the screen audit was.
 
 \textbf{Names are not molecules.} Counting name strings inflated the corpus through OCR
-spellings and spacing variants of one compound, and it moved three terms across the
-threshold. The inflation was found by resolving names to structures, not by any count of
-names. Keeping the route of every structure visible matters as much as resolving it: 205
-names rest on rewrites, 49 of the graded rewrites are medium, and those are the first place
+spellings and spacing variants of one compound, and it moves two terms across the threshold. The inflation was found by resolving names to structures, not by any count of
+names. Keeping the route of every structure visible matters as much as resolving it: 217 names rest on rewrites, 46 of the graded rewrites are medium, and those are the first place
 to look if a structure is ever questioned.
 
 \textbf{Sentence splitting on OCR text fails silently.} Two of the late errors had the same
 cause: OCR damage at a sentence boundary. A lowercase ``l'' for ``1'' after a full stop
 glued two sentences; ``No.'' in a citation split a reference work's name from its wording.
 Neither error was visible in the row; both needed a check that read beyond it.
+
+\textbf{Read everything once more before release.} The targeted audits each found the pattern
+they were written for. Reading every assertion again found 141 clear errors they had missed, and
+one term at the bar without the evidence for it. Rows accepted by a person were not cleaner than
+rows extracted by rule. The re-read was affordable because a model did the reading; it found
+every error we already knew of, which says little about the ones we do not.
 
 \textbf{Transfer.} Little in the pipeline is specific to odor apart from the vocabulary
 table, the candidate gate and some of the rules. The same arrangement (verbatim spans,
@@ -446,7 +508,9 @@ physical state; we have not tested it there.
 One person adjudicated every row; apart from the blind comparison with the model there is
 no inter-annotator agreement, and the blind sample is 30 rows. The screen's miss rate is
 bounded, not measured, and 2,370 rows have been read only by the model. The attribution
-check finds only the patterns it encodes. Rewrites are interpretations of damaged or
+check finds only the patterns it encodes. In the full re-read the model read every row, but the
+rows it passed were not read again, and the author decided on a list the model had drawn
+up; it is not an independent estimate of the remaining error. Rewrites are interpretations of damaged or
 indirect names; they are stated and graded, not verified by an independent reading of the
 patent images. The text is OCR output, not the patent image. The model version and
 prompts were not recorded per row. The document-count criterion for vocabulary admission
@@ -459,8 +523,7 @@ were used.
 Odor statements can be extracted from patent text so that every record is a verbatim span
 of a cited sentence, decided by a person against written rules, and linked to a structure
 by a route that stays visible. The constraint makes the corpus auditable; it does not make
-it correct, and the errors we found late (misattribution across a glued sentence, quoted
-reference works, inflated counts by name text, a ranking read as a census) were all beyond
+it correct, and the errors we found late (misattribution across a glued sentence, quoted reference works, words cut from substance names, inflated counts by name text, a ranking read as a census) were all beyond
 its reach.
 Measured without the model's proposal on screen, model and human agreed two times in three.
 Reporting that number, and the routes behind every structure, is the part of the method we

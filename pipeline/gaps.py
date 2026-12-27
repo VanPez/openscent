@@ -28,7 +28,7 @@ USAGE
 ORIGIN PATENTS — the measurement before any fetch
 -------------------------------------------------
 Every trade-name synthetic was patented by its maker, and a patent claiming a new odorant
-states its odour. Our 5,366 patents come from CPC class walks (C11B 9/00, A23L 27/00); a
+states its odour. Our 5,346 patents come from CPC class walks (C11B 9/00, A23L 27/00); a
 compound patent classified only under C07C never appeared in them. PubChem lists, per CID,
 the patents that mention it (text-mined by Google / SureChEMBL). --origin keeps the US ones,
 drops those we hold, and proposes the EARLIEST few per compound — the low patent numbers
