@@ -77,3 +77,6 @@ corpus/olfatorium/
 
 # OPSIN jar and other downloaded tools (pipeline/structures.py documents URL + sha256)
 pipeline/tools/
+
+# Private notes: local only
+reports/call-brief-*.md
