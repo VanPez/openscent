@@ -183,9 +183,12 @@ Nearest below are \emph{tobacco} and \emph{sandalwood} (28 each) and \emph{apple
 
 \subsection{Curation}
 
-Every molecule name and descriptor in a row is a literal substring of its quote, and a
-single status utility re-asserts this on every run; the release export refuses to write
-unless its counts agree with that utility. Patent rows were decided one by one against
+Every descriptor is a literal substring of its quote. In patent rows the molecule name is
+too, or, for two-sentence rows, a literal substring of the preceding sentence. In database rows
+the molecule comes from the record's PubChem compound identifier: the quote is often the
+odour clause alone, so the name may be absent from it or differ in case. A single status
+utility re-asserts the substring checks on every run; the release export repeats them and
+refuses to write unless its counts agree with that utility. Patent rows were decided one by one against
 written rules on mixtures, attribution, negation and anaphora; a language model proposed and
 a person decided, and nothing was rejected automatically. Rows that a model screen did not
 propose (2{,}370) were left undecided, not rejected, and are not in the release. Database

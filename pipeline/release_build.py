@@ -26,7 +26,9 @@ Files written to the output directory
   manifest.json   counts, status.py's headline lines, hashes of every input, git head
   SHA256SUMS      checksums of everything above
 
-Nothing is generated: every span is a verbatim substring of its quote (status.py asserts it);
+Nothing is generated: every descriptor span is a verbatim substring of its quote, and every patent-side
+molecule span is one of its quote or, for a passage row, of its antecedent (checked before writing). A
+database row's molecule comes from the PubChem compound identifier, so its name need not be in the quote;
 the only derived columns are the structure fields, which come from names.jsonl (OPSIN, PubChem,
 hand-authorised rewrites with reasons) or from the PubChem record of the compound identifier.
 """
@@ -279,6 +281,10 @@ def main() -> int:
                       "source_id": clean(e["source_id"]), "documents": e["docs"], "source_url": clean(e["url"]),
                       "licence_basis": clean(e["licence"]), "how_decided": e["how"]})
     erows.sort(key=lambda r: (r["molecule_id"], r["tag"], r["evidence_id"]))
+    bad = [r["evidence_id"] for r in erows if r["descriptor_span"] not in r["quote"] or
+           (r["source_type"].startswith("patent") and r["molecule_span"] not in (r["antecedent"] or r["quote"]))]
+    if bad:
+        sys.exit(f"{len(bad)} rows break the verbatim rule, e.g. {bad[:5]} — nothing written")
     seen = collections.Counter()
     for r in erows:                                  # identical assertions from two source records: keep both, make the id unique
         seen[r["evidence_id"]] += 1
@@ -363,8 +369,11 @@ def main() -> int:
 README = """# OpenScent v1.0 (candidate) — the corpus as flat files
 
 **CC0 1.0.** A structure–odour corpus built only from public-domain sources: United States patent text and
-United States government databases (HSDB, CAMEO Chemicals, OSHA, NIOSH) read through PubChem. Every molecule
-name and every descriptor in `evidence.tsv` is a verbatim substring of its `quote`; nothing is generated.
+United States government databases (HSDB, CAMEO Chemicals, OSHA, NIOSH) read through PubChem. Every descriptor
+in `evidence.tsv` is a verbatim substring of its `quote`; nothing is generated. Every patent-side molecule name is
+too (for a `passage` row, of its `antecedent`). **A database row's molecule comes from the record's PubChem compound
+identifier, not from the quote:** the quote is often the odour clause alone (`SWEET`), so the name can be absent from
+it or differ in case.
 
 | file | one line per | lines |
 |---|---|---|

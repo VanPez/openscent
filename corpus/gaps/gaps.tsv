@@ -75,6 +75,7 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 175948	103694-68-4	Majantol (Sym)	hekserij	gap		
 83763	13828-37-0	Mayol (Fir) | Mayol	hekserij, olfatorium	gap		
 61016	106-72-9	Melonal	hekserij	gap		
+8500	122-00-9	Methyl Acetophenone	hekserij	gap		
 637520	103-26-4	Methyl Cinnamate	hekserij	gap		
 6660	80-71-7	Methyl Cyclopentenolone	hekserij	gap		
 637776	93-16-3	Methyl Isoeugenol	hekserij	gap		
@@ -183,7 +184,6 @@ cid	cas	products	shops	status	matched_by	corpus_tags
 119674	27606-09-3	Magnolan (Sym) | Magnolan	hekserij, olfatorium	in corpus	loose name: 4,4a,5,9b-Tetrahydro-2,4-dimethylindeno[1,2-d]-1,3-dioxin	floral, grapefruit, green
 16220111	32388-55-9	MCK Coeur	olfatorium	in corpus	name: Methyl cedryl ketone	musk, woody
 16666	2216-51-5	Menthol (org)	hekserij	in corpus	pubchem CID	mint
-8500	122-00-9	Methyl Acetophenone	hekserij	in corpus	name: p-Methylacetophenone	floral, nutty
 8635	134-20-3	Methyl anthranilate | Antranilato Metilo	hekserij, olfatorium	in corpus	pubchem CID	floral
 7150	93-58-3	Methyl benzoate	hekserij	in corpus	pubchem CID	fruity
 57353762	82356-51-2	Muscenone (Fir) | Muscenone Delta	hekserij, olfatorium	in corpus	CLEANED name: Muscenone	powdery

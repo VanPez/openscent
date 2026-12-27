@@ -21,7 +21,7 @@ licensed   136 approved descriptor-word rows (licensed/olfatorium-rows.jsonl; Ol
   passage     0 of 67      6 molecules    0 of 67      6 molecules    0 of 67      8 names
   targeted    0 of 67      5 molecules    0 of 67      5 molecules    0 of 67      5 names
   licensed    0 of 67     34 molecules    0 of 67     34 molecules    0 of 67     34 names
-  COMBINED   24 of 67   1682 molecules   24 of 67  1643 molecules   27 of 67  1798 names     <- v1.0
+  COMBINED   24 of 67   1682 molecules   24 of 67  1643 molecules   27 of 67  1798 names     <- v1.0 (1,643 counts name-only Terpineol; structures alone 1,642, as in the release)
   w/ licensed 25 of 67  1713 molecules   25 of 67  1673 molecules   27 of 67  1832 names     <- add-on, not v1.0
   next: tobacco 28 (needs 2) · sandalwood 28 (needs 2) · apple 26, anisic 26 (need 4) · grapefruit 22 (needs 8) · chlorine 21 (needs 9) · leather 20 (needs 10)
 verbatim invariant: clean · review queue: 0 PRODUCTIVE

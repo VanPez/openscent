@@ -597,8 +597,9 @@ $("#foot").innerHTML=`<b>Licence.</b> OpenScent corpus data: CC0 1.0. <b>License
  Identity and computed properties: PubChem (NCBI); EC and FEMA numbers as listed there. Measured properties only from
  US-government sources (HSDB, NOAA CAMEO, OSHA, NIOSH, DOE PAC), each value shown with its source. EU allergen status:
  Regulation (EC) 1223/2009 Annex III and Regulation (EU) 2023/1545 (EUR-Lex); later bans are not tracked.<br>
- <b>Method.</b> Extract, never generate: every tag rests on a verbatim quote reviewed by a person, and every odour word shown is
- highlighted where it sits in that quote. The licensed layer shows only the word, with a link to the page it comes from.<br>
+ <b>Method.</b> Extract, never generate: every green tag rests on a verbatim quote, and every odour word shown is
+ highlighted where it sits in that quote. Patent quotes were each approved by a person; government-database quotes were extracted by rule,
+ not reviewed one by one. The licensed layer shows only the word, with a link to the page it comes from.<br>
  <b>GenesisL1.</b> OpenScent is a <a href="https://genesisl1.com" target="_blank" rel="noopener">GenesisL1</a> project.
  Planned: the frozen corpus published on-chain as MolNFTs; this page will then read it from the chain.<br>
  <b>Trademarks.</b> Trade names (Iso E Super®, Cashmeran®, Hedione®, Helional® and others) belong to their owners, including IFF,

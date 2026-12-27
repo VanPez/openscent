@@ -14,9 +14,9 @@ Three artifacts, one build:
 
 | | What | Status |
 |---|---|---|
-| **Corpus** | molecule → odour-tag assertions, each backed by a verbatim quote from a public-domain source | **in progress — 1,196 molecules, 20 of 67 tags at ≥30** |
+| **Corpus** | molecule → odour-tag assertions, each backed by a verbatim quote from a public-domain source | **v1.0 candidate, not frozen — 1,682 molecules, 24 of 67 tags at ≥30** |
 | **Model** | one-vs-rest GBDT per tag (GL1F), inference by `eth_call`, no state change | not started |
-| **Paper** | first permissively-licensed odour corpus; verifiable SMILES→prediction path | not started |
+| **Paper** | first permissively-licensed odour corpus; verifiable SMILES→prediction path | data and methods papers drafted, not submitted |
 
 Proposed by Mikhail Fedorov (GenesisL1) 2026-07-31. Built by vanpe.
 
@@ -44,29 +44,32 @@ See `reports/phase0-1-pipeline.md` for the full design and the provenance schema
 
 ---
 
-## Where it actually stands (2026-09-05)
+## Where it actually stands (2026-12-27)
 
-Run `python3 pipeline/status.py` for the live figures — it is the only counter, and every number
-below comes out of it. Do not trust a figure quoted anywhere else in this repo, including here,
-if it disagrees.
+Run `python3 pipeline/status.py` for the live figures — it is the only counter, and the counts in this
+block come out of it or out of the release it is checked against. Do not trust a figure quoted anywhere
+else in this repo, including here, if it disagrees.
 
 ```
 5,346 US patents        CPC C11B 9/00 (/low subtree) + A61Q 13/00, priority 2001+
-4,620 candidate rows    extracted, one per molecule+descriptor sentence
-  962 decided by hand   628 approve · 332 reject · 2 skip
-   20 of 67 tags        at the 30-molecule bar        (12 on 2026-08-20)
-1,196 molecules         544 from patents, the rest PubChem/HSDB
+4,676 candidate rows    extracted, one per molecule+descriptor sentence
+2,306 decided by hand   1,123 approve (42 later retired) · 1,181 reject · 2 skip
+   24 of 67 tags        at the 30-molecule bar
+1,682 molecules         by structure: 875 from patents, 833 from US-government databases, 26 in both
+4,345 evidence rows     2,562 from patents, 1,783 from the databases
 ```
 
-**The human-review seam is worked out.** Every candidate carrying both a name-like span and a
-descriptor has been seen by a human. The 3,658 rows still undecided carry one or neither, and will
-not add molecules between them. Growth from here needs new source material, not more reviewing.
+The flat files are in [`release/v1.0/`](release/v1.0/README.md): a **candidate**, not yet tagged as the
+frozen release.
 
-**Second source.** PubChem's `Odor` annotations — 2,358 records → 1,453 usable CIDs. Its value is
-that PubChem returns the compound ID directly, so the patent pipeline's most dangerous failure (an
-accurate odour description bound to the *wrong* molecule) cannot occur there. It is also one
-database — 2,080 of 2,082 records are HSDB — not a diverse second source, and the paper should say
-so. See `reports/pubchem-source.md`.
+**The human-review queue is worked out.** By the review page's own rule, none of the 2,370 undecided rows
+is productive. They were screened by a model and left undecided, not rejected; a person has not read them.
+
+**Second source.** Odour text from four US-government databases, read through PubChem: HSDB (1,015 rows),
+CAMEO Chemicals (399), OSHA (190) and NIOSH (179). PubChem returns the compound ID directly, so the patent
+pipeline's most dangerous failure (an accurate odour description bound to the *wrong* molecule) is much
+less likely there. **These rows were extracted by rule, not approved one by one by a person.** See
+`reports/pubchem-source.md`.
 
 **Filter precision ≈0.2**, established two independent ways (blind sampling, and back-solved across
 the reviewed queue). The filter is a deliberately wide sieve, so precision here is *review cost*,
@@ -82,18 +85,18 @@ by a human. Measured against decisions made *with* the proposals visible, agreem
 number is anchoring, not accuracy. Withholding the proposals on 30 rows gives 67%. Nothing is
 auto-accepted, and auto-reject is off.
 
-**Every span is verbatim.** Each molecule and descriptor is a substring of the source sentence it
-came from, checked mechanically on every run. Nothing is generated or paraphrased.
+**Every descriptor is verbatim**, a substring of its quote, checked mechanically on every run. So is every
+patent-side molecule name (for the 16 two-sentence rows, in the sentence before). A database row's
+molecule comes from its PubChem compound ID instead: the quote is often the odour clause alone, so the
+name can be absent from it. Nothing is generated or paraphrased.
 
-**Next:** new source material — a yield sample on a further CPC class before any fetch. Yield is
-always measured before fetching: that discipline doubled the corpus in August and correctly
-declined a class that would have cost a day for ~280 rows.
+**Next:** freeze v1.0. Sources are exhausted for the tags nearest the bar.
 
 ### Measured findings worth knowing
 
 - **Yield is lower than assumed.** ≈0.2 clean assertions per patent at the v0 filter, against the 1–3
   guessed from hand-picked examples. The original projection was a **600–1,000 molecule** corpus; the
-  patent side has landed at 544 and the combined figure at 1,196 — not Leffingwell's 3,500, but the
+  patent side has landed at 875 and the combined figure at 1,682 — not Leffingwell's 3,500, but the
   largest anyone can use commercially, which is the point.
 - **Measure yield before fetching, always.** Sampling a CPC class costs ~20 minutes and has twice
   changed the decision: C11B 9/00 sampled at 1.02 candidates/patent and doubled the corpus; A23L27/00
@@ -121,7 +124,8 @@ declined a class that would have cost a day for ~280 rows.
 | Source | Licence basis | Role | Status |
 |---|---|---|---|
 | USPTO patent full text | US Government work — no copyright | modern aroma chemicals, incl. captives documented nowhere else | **collected, 5,346 docs** |
-| PubChem `Odor` (HSDB) | US Government work — public domain | common molecules, CID given so linkage is exact | **collected, 1,453 CIDs → 1,018 rows** |
+| PubChem `Odor` (HSDB) | US Government work — public domain | common molecules, CID given so linkage is exact | **collected, 1,015 rows in v1.0** |
+| PubChem `Physical Description` (CAMEO, OSHA, NIOSH) | US Government work | as HSDB | **collected, 768 rows in v1.0** |
 | PubChem / FEMA GRAS | public domain / identifiers | CID·CAS·SMILES backbone; FEMA number as a selection layer | in use |
 | Keller & Vosshall 2016 | CC0 | 480 molecules, calibrated human ratings | not yet ingested |
 | Parry, Piesse (pre-1930) | expired copyright | historical materials | **checked and dropped** — see below |

@@ -11,7 +11,8 @@
 %   50 audit rows; 978 names and their tiers (673, 205, 69, 15, 15, 1, 0); 188 rewrite
 %   records (108 strong, 49 medium, 31 ungraded); 42 retired rows; 1,081 / 97 / 24 and the
 %   per-check counts; molecule and term counts by structure and by name text (patents:
-%   866 / 837 / 966, 20 / 20 / 21; all sources: 1,682 / 1,643 / 1,798, 24 / 24 / 27);
+%   866 / 836 / 966, 20 / 20 / 21; all sources: 1,682 / 1,642 / 1,798, 24 / 24 / 27; one of the
+%   866 and 1,682 is name-only, and connectivity counts structures alone);
 %   apple 26 / 34; 578 patent documents (753 counting repeat publications).
 % CARRIED from DEVLOG (one-time measurements, not re-derived):
 %   5,346 documents; yield sample (200 documents; 1.02 / 0.17 / 0.36); blind test
@@ -365,10 +366,11 @@ where the proposal was the C17 khusimyl acetate), and the patent's reading was u
 \subsection{Identity by structure}
 
 Counting by name text overstates both molecules and terms. The patent rows name 966
-distinct strings but 866 distinct structures (837 by connectivity); across all sources of
-the corpus the figures are 1,798 names against 1,682 structures (1,643 by connectivity),
-and 27 terms at the bar by name text against 24 by structure. The term \emph{apple} shows
-the mechanism: 34 names but 26 structures, mostly OCR spellings of one compound.
+distinct strings but 866 distinct molecules; across all sources of the corpus the figures
+are 1,798 names against 1,682 molecules. One molecule in both counts has no definite
+structure and is identified by name; the other 865 and 1,681 have structures, 836 and 1,642
+of them distinct by connectivity. By name text 27 terms reach the bar, by structure 24. The
+term \emph{apple} shows the mechanism: 34 names but 26 structures, mostly OCR spellings of one compound.
 
 \subsection{Audits}
 

@@ -238,6 +238,11 @@ def main() -> int:
         if r.get("excluded"):
             excluded[r.get("excluded_category") or "?"] += 1
             continue
+        # The descriptor must be verbatim here too (added 2026-12-27; until then only the other sources
+        # were checked). The molecule is NOT checked: it comes from the record's CID, and an HSDB quote
+        # is often the odour clause alone ("SWEET").
+        if not r.get("span") or r["span"] not in (r.get("quote") or ""):
+            violations.append((r.get("source_url"), r.get("span")))
         t = (r.get("tag") or "").strip()
         m = norm(r.get("molecule_name") or "")
         if t and m:
@@ -458,6 +463,11 @@ def main() -> int:
                 mols = {m for s_ in d.values() for m in s_}
                 cells.append(f"{len(bar(d)):>3} of {N_TAGS}  {len(mols):>5} {unit}")
             print(f"{name:<10}{cells[0]:<30}{cells[1]:<26}{cells[2]}")
+        conn = {m for s_ in flat["COMBINED"].values() for m in s_}
+        with_ik = sum(m.startswith("ik:") for m in conn)
+        if with_ik != len(conn):
+            print(f"\nnote        COMBINED by connectivity counts {len(conn) - with_ik} name-only molecule(s) as their own; "
+                  f"structures alone: {with_ik} (the figure the release and the papers quote)")
         if stale:
             print(f"\n!! {stale} patent-side name(s) have no record in names.jsonl — rows changed since structures.py last ran."
                   "\n   They count as their own molecule until it is re-run (python3 pipeline/structures.py; --merge).")
