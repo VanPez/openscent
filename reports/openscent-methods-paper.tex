@@ -1,16 +1,16 @@
 % =============================================================================
-% OpenScent, paper A (methods), draft 0.5, 2026-12-27 (0.1-0.3 on 2026-10-31; 0.2 added the affiliation, 0.3 the OPSIN version, the competing-interest note and the TOC graphic; 0.4 resolves 9-nordrimanol from Ohloff & Giersch 1985; 0.5 adds the full re-read of 2026-12-27; v0.4 is this file at commit 6cc0c34). v0.3 kept as openscent-methods-paper-v0.3.tex. Target: J. Chem. Inf. Model.
+% OpenScent, paper A (methods), draft 0.10, 2026-12-28 (0.10: outside check of the 21 structures and of draft 0.9; 0.9: counts and isomer passages moved to release v1.0.1; 0.8: second outside read; 0.7: blind audit of the screen; 0.6: revised after an outside read; 0.1-0.3 on 2026-10-31; 0.2 added the affiliation, 0.3 the OPSIN version, the competing-interest note and the TOC graphic; 0.4 resolves 9-nordrimanol from Ohloff & Giersch 1985; 0.5 adds the full re-read of 2026-12-27; v0.4 is this file at commit 6cc0c34). v0.3 kept as openscent-methods-paper-v0.3.tex. Target: J. Chem. Inf. Model.
 % (Article, subscription route, no open-access fee). Companion to the data paper (B)
 % and the software paper (C).
 % Built from the combined draft v0.4 (now reports/openscent-paper-v0.4.tex).
 %
-% FIGURES COMPUTED 2026-12-28, at the v1.0 freeze, from the repository (status.py, review.jsonl, names.jsonl,
-% rewrites.json, attribution_check.py, release/v1.0, reports/openscent-v1-row-review.tsv):
-%   946 names and their tiers (629, 219, 67, 15, 15, 1); 205 rewrite records (115 strong,
-%   44 medium, 46 ungraded: the 31 earliest and 15 of 2026-12-27); 51 retired rows, 50 for quoted works;
+% FIGURES COMPUTED 2026-12-28, for release v1.0.1 (structures corrected; same rows as v1.0), from the repository (status.py, review.jsonl, names.jsonl,
+% rewrites.json, attribution_check.py, release/v1.0.1, reports/openscent-v1-row-review.tsv):
+%   946 names and their tiers (629, 234, 67, 15, 1); 220 rewrite records (127 strong,
+%   47 medium, 46 ungraded: the 31 earliest and 15 of 2026-12-27); 51 retired rows, 50 for quoted works;
 %   attribution check now 1,035 / 95 / 24; molecule and term counts by structure and by name
-%   text (patents: 834 / 805 / 934; all sources: 1,609 / 1,570 / 1,724, 22 / 22 / 24; one of
-%   the 834 and 1,609 is name-only, and connectivity counts structures alone); apple 24 / 33;
+%   text (patents: 839 / 804 / 934; all sources: 1,614 / 1,569 / 1,724, 22 / 22 / 24; one of
+%   the 839 and 1,614 is name-only, and connectivity counts structures alone); apple 24 / 33;
 %   553 patent documents (722 counting repeat publications); the re-read: 4,345 rows, 2,270
 %   quotes, 243 quotes flagged, 266 rows retired = 141 clear (90 patent, 51 database; 31 acid)
 %   + 107 by rulings (49, 58) + 18 without a provable structure (12, 6); 28 rows moved.
@@ -20,10 +20,16 @@
 % CARRIED from DEVLOG (one-time measurements, not re-derived):
 %   5,346 documents; yield sample (200 documents; 1.02 / 0.17 / 0.36); blind test
 %   (20/30, 149/150, nine of ten); 14 of 98; screen counts (2,646 / 2,342 / 220 / 54);
-%   0 of 50; ten batches (38 % -> 10-13 %); precision 0.2 / 0.82; attribution check
+%   0 of 50 (proposal visible, so no bound is given); blind audit 4 / 7 / 39 of 50 and 17 / 2 / 1 of 20 (outreach/blind-screen-audit-2026-12-28); ten batches (38 % -> 10-13 %); attribution check
 %   before fixes (1,099 / 109 / 35 / 12; 25 NEARER-only); first Arctander pass (30 rows);
-%   four of 25 external proposals; 835 groups / 1,035 documents / 19.4 %.
+%   four of 25 external proposals; 835 groups (reports/dupgroups.json: 1,870
+%   documents, 1,035 beyond the first of each group = 19.4 %).
+% TRACED 2026-12-28: 2,370 undecided = 2,287 screened out + 53 without a vocabulary term + 30 repeats;
+%   1,129 accepted - 30 retired = 1,099; - 6 rejected - 12 retired = 1,081; - 46 emptied by the re-read = 1,035;
+%   4,345 = 3,737 passed + 342 flagged and kept + 266 retired; 4,345 - 266 - 6 - 9 = 4,064;
+%   the ten blind disagreements from git (0a20997 -> bec0c92): 8 of 9 acceptances reversed the same day.
 % Sole author, decided 2026-12-28. Zenodo DOI of v1.0: 10.5281/zenodo.25711293
+% BEFORE SUBMISSION: put the DOI of v1.0.1 in \newdoi below and in openscent-methods.bib, and make the git tag v1.0.1.
 % =============================================================================
 \documentclass[journal=jcisd8,manuscript=article]{achemso}
 
@@ -34,6 +40,7 @@
 \usepackage{url}
 
 \newcommand{\ie}{i.e.}
+\newcommand{\newdoi}{[DOI of v1.0.1 to be added when it is deposited]}
 
 \author{Ivan Pezzini}
 \email{openscent.data@gmail.com}
@@ -41,7 +48,7 @@
 
 \title[Verbatim-constrained odor extraction from patents]
   {Verbatim-Constrained Extraction of Structure--Odor Statements from United States
-   Patents, with Human Adjudication and Measured Error Rates}
+   Patents, with Human Adjudication and Error Audits}
 
 \keywords{text mining, patents, olfaction, chemical name resolution, data provenance,
   large language models, human-in-the-loop}
@@ -57,22 +64,22 @@
 Statements that a molecule has a given odor are scattered through patent full text, where
 many aroma chemicals are first described. We describe a pipeline that turns such
 statements into structure-linked records under one constraint: every molecule name and
-odor word in a record is a literal substring of its source sentence, re-checked on every
-run. A language model proposes and a human decides; nothing is rejected automatically.
-Written rules settle mixtures, attribution, negation and anaphora. Patent names are
-resolved to structures through tiers that keep each route visible (parsed as written,
-PubChem, OCR repair with a witness, hand-authorized rewrite with a stated reason), and two
-names merge only on a trusted structure. Applied to 5,346 United States patent documents,
-the pipeline produced 4,676 candidate rows, of which 1,123 were accepted. Of 946 distinct
-molecule names, 629 parsed as written and 219 needed a hand-authorized rewrite. With the
-model's proposal hidden, model and human agreed on 20 of 30 rows (67\%), against 149 of
-150 when it was shown. A model screen of the remaining queue missed none of 50 audited
-rows, which bounds its miss rate near 6\%. Rule-based checks for misattribution flagged 35
-accepted rows, of which 12 were wrong. A final re-read of all 4,345 released assertions, the
-database side included, found 141 clear errors (3.2\%) that these checks had missed.
-Counting molecules by name text overstated the patent-derived set by 100 (934 names against
-834 molecules).
-The method and its limits apply to other property statements in patent text.
+odor word in a record is a literal substring of its cited source text, re-checked on every
+run. A language model proposes, a person decides every patent row that is accepted, and
+nothing is rejected automatically. Applied to 5,346 United States patent documents, the
+pipeline produced 4,676 candidate rows: 1,123 were accepted, 1,181 rejected, 2 deferred, and
+2,370 were left undecided after a model screen. In a blind sample of 50 rows the screen had
+left out, the adjudicator accepted 4 (8\%, 95\% interval 3--19\%); the model, reading
+those 4 with the answers known, judged that none would have added to the release. Of 946 distinct molecule names,
+629 parsed as written and 234 needed a hand-authorized rewrite. With the model's proposal
+hidden, model and human agreed on 20 of 30 rows (67\%, 95\% interval 49--81\%), against 149 of
+150 when it was shown; eight of the ten disagreements were later settled the model's way. A re-read of all 4,345 assertions in the release candidate, including
+those from government databases, found 141 clear errors (3.2\%) that earlier checks had
+missed; a second reading of 400 passed assertions found 2 more. The corrected release (v1.0.1) holds
+4,064 assertions on 1,614 molecules. Counting molecules by name text overstated the
+patent-derived set by 95 (934 names against 839 molecules), while names read without their
+stereodescriptors had merged four pairs of isomers. The constraint makes the corpus
+auditable, not correct, and we report the errors it cannot catch.
 \end{abstract}
 
 % =============================================================================
@@ -84,9 +91,10 @@ databases \cite{sanchez2019machine,lee2023pom}; the permissively licensed altern
 holds panel ratings on fixed scales rather than descriptors \cite{keller2016}. Patent full
 text is a third source. New aroma chemicals are disclosed and characterized there, often
 in a sentence such as ``the compound has a strong woody, amber odor'', and the text of
-United States patents is generally not subject to copyright restrictions
-\cite{uspto_terms}. The companion data paper describes the corpus built this way
-(OpenScent v1.0); this paper describes the method and what it got wrong.
+United States patents is typically not subject to copyright restrictions
+\cite{uspto_terms}. The corpus built this way is OpenScent \cite{pezzini2026openscent}, version 1.0.1, which corrects structures in version 1.0; a
+companion data paper, in preparation, describes its contents. This paper describes the method and
+what it got wrong.
 
 Extracting chemical entities from patents at scale is established
 \cite{papadatos2016surechembl,he2021chemu}. An odor statement is a relation between an
@@ -99,12 +107,12 @@ corpus in which a model's paraphrase is indistinguishable from an extracted clai
 audited.
 
 The method therefore rests on one constraint, \emph{extract, never generate}: every
-molecule name and every descriptor in a record is a literal substring of the sentence it
-came from, and a software check refuses to report figures when any span fails. Around that
+molecule name and every descriptor in a record is a literal substring of the source text it is
+quoted from, and a software check refuses to report figures when any span fails. Around that
 constraint we built written adjudication rules, a propose-only role for the model, a
 name-to-structure resolution that never alters the extracted span, and audits that look
 for the errors the constraint cannot see. We report each component with the failure it
-prevents, the error rates we could measure without the model's proposal on screen, and the
+prevents, the checks we made and what each can and cannot show, and the
 failures that were found late.
 
 % =============================================================================
@@ -114,13 +122,29 @@ failures that were found late.
 
 Full text of United States patent documents was retrieved for the Cooperative Patent
 Classification groups C11B~9/00 (essential oils, perfumes) and A61Q~13/00 (perfumes),
-5,346 documents in all. Non-US documents were excluded throughout, because the copyright
-position on which the corpus licence rests is specific to United States patents. Before
+5,346 documents in all, from Google Patents in August 2026. (The identifier list published
+with the corpus has 5,366 entries; 20 recent documents on it were not retrieved.) For
+scanned patents the text is OCR output as served there. Aroma disclosures classified
+elsewhere are out of scope. Non-US documents were excluded throughout, because the copyright
+position on which the corpus licence rests is specific to United States patents. That
+position has two limits. A patent may carry a copyright notice for material in it, with a
+prescribed authorization for facsimile reproduction \cite{cfr171}; a search for the words
+``facsimile reproduction'' found six such documents among the 5,346, none of them cited in the release.
+And a patent may quote a copyrighted work, which the quoted-work rule below addresses. Before
 any classification was harvested, a 200-document sample was retrieved and its yield of
 candidate sentences measured. The sample changed three decisions: C11B~9/00 (1.02
 candidates per document) was retrieved; A23L~27/00 (0.17) and C11D~3/50 (0.36) were not.
 Yield alone proved insufficient, because most of the C11D~3/50 candidates fell on terms
 that already had enough molecules; target coverage is now measured beside yield.
+
+The release also holds assertions from four United States government databases (HSDB, CAMEO
+Chemicals, OSHA and NIOSH), extracted by rule from records read through PubChem. The records come from United States
+government agencies, and we treat them as government works, which have no copyright protection in
+the United States (17 U.S.C. 105); that is the basis for including them under CC0, and each row links to the terms of its
+source. HSDB summarizes published literature, and 585 of its 926 rows cite a work that may itself
+be under copyright. They are kept as short factual phrases; four
+quotes in the style of a perfumery reference book were retired. The extraction itself is described in the
+data paper. They appear here only where an audit covered the whole release.
 
 \subsection{Candidate extraction and the verbatim invariant}
 
@@ -140,20 +164,23 @@ compounds differently.
 
 A single status utility computes every figure reported for the corpus. On each run it
 re-asserts that every molecule span and every descriptor span of every accepted row is a
-substring of its normalized sentence, and it refuses to print figures when one is not. The
+substring of its normalized sentence (for a passage row, defined below, of whichever of its two
+sentences supplied the span), and it refuses to print figures when one is not. The
 release export refuses to write unless its counts agree with the status utility. Text
 normalization is versioned and applied identically to sentence and span.
 
 Descriptor words are mapped to a 67-term vocabulary by a hand-written table of surface
 forms (for example \emph{muguet} $\to$ \emph{lily}, \emph{grassy} $\to$ \emph{green}). The
-table is the only point at which extracted text becomes a category, and it is published
-with the corpus.
+table is the only point at which extracted text becomes a category. Each entry is a judgement
+(\emph{camphor-like} counts as \emph{camphoraceous}), and no check in this paper measures how good
+those judgements are; the table is published with the corpus and every row keeps the original word.
 
 \subsection{Written adjudication rules}
 
-The rules were written down after a blind comparison of the model's labels with 300 of the
-author's decisions disagreed on 14 of 98 rows; the disagreements were two unwritten
-conventions applied in opposite directions. Table~\ref{tab:rules} lists the rules in force.
+The rules were written down after a first blind comparison, in August 2026, of the model's labels with the
+author's decisions disagreed on 14 of 98 rows; the disagreements were mostly two unwritten
+conventions applied in opposite directions. Because those rows shaped the rules, they cannot also
+test them, and the later comparison below used new rows. Table~\ref{tab:rules} lists the rules in force.
 When in doubt, a row is rejected: a missing row costs one row, while a wrong row is
 indistinguishable from a right one once it is in the corpus.
 
@@ -165,7 +192,7 @@ indistinguishable from a right one once it is in the corpus.
 \toprule
 Rule & A row requires & Failure prevented \\
 \midrule
-Definite molecule & a name that resolves to one structure; stereodescriptors are kept &
+Definite molecule & a name that resolves to one structure; stereodescriptors are kept (for the exceptions see Limitations) &
   a family (``7-alkoxy-\ldots'', ``the acetal of X'') recorded as a molecule \\
 Mixture & the odor attributed to one substance, not to a mixture, including a mixture
   of stereoisomers or a stated E/Z ratio & a blend's odor assigned to one component;
@@ -191,7 +218,9 @@ Quoted work & no sentence relaying the wording of a copyrighted reference work &
 
 A passage row records both sentences, which one supplied which span, and a flag marking the
 reference as human-resolved; passage rows are kept in a separate file and counted on a
-separate line, so that the sentence-only corpus can be recovered unchanged. A patent that
+separate line, so that the sentence-only corpus can be recovered unchanged. A few further rows came from
+a targeted search of the same documents for terms short of the threshold; they were approved by the
+author and are also counted apart. A patent that
 restates a research finding in its own words (``Ohloff et al. have reported that
 9-nordrimanol \ldots\ produces an excellent amber odor'') is kept; a sentence relaying a
 reference work's descriptor wording, such as Arctander's monograph \cite{arctander1969},
@@ -208,13 +237,19 @@ proposal.
 
 Agreement with a visible proposal measures confirmation as much as accuracy
 \cite{parasuraman2010complacency}. To measure it without anchoring, the model labeled 100
-rows and its proposals for the first 30 were withheld, so that the adjudicator decided them
-without seeing the model's answer.
+new rows in September 2026, under the written rules, and its proposals for the first 30 in queue order were withheld, so that the adjudicator decided them
+without seeing the model's answer. The other 70 were shown with their proposals as usual and are
+not part of the blind figure.
 
 After batch adjudication, the model read the entire undecided queue and proposed approvals
 only (``screen''): rows it did not approve stayed undecided, not rejected, so the cost of a
-screening error is recall, not correctness. A seeded random sample of 50 screened-out rows
-was staged as proposed rejections and put to the adjudicator as an audit.
+screening error is recall, not correctness. The screen therefore decided which rows a person
+would see. A random sample of 50 screened-out rows (seed 20260924) was put to the
+adjudicator, but as proposed rejections, with the proposal visible; by the argument above that
+is a test of agreement, not of the screen. The audit was therefore repeated blind: 50 other
+screened-out rows, drawn at random from the 2,287 still undecided, were shuffled with 20 rows
+accepted earlier and still in the release (seed 20261228), and the adjudicator judged all 70 with no verdict or group
+shown, knowing only that the list was mixed.
 
 \subsection{Name-to-structure resolution}
 
@@ -222,23 +257,30 @@ A record needs a molecule, not a name. Patent-side names were resolved to struct
 tiers, and every structure carries the route that produced it: parsed as written with OPSIN \cite{lowe2011opsin} (version 2.9.0, run offline); parsed
 after Unicode and spacing repairs only; parsed after listed OCR repairs (l$\to$1,
 O$\to$0, rn$\to$m and similar); resolved by PubChem name lookup \cite{kim2023pubchem};
-parsed without the stereodescriptors OPSIN could not read (a less specific structure than
-the name, never a different one); or given by a hand-authorized rewrite.
+or given by a hand-authorized rewrite. In v1.0 there was one more route: a name whose stereodescriptors OPSIN could
+not read was parsed without them. It was closed for v1.0.1 (see Identity by structure).
 
 An OCR repair can turn a damaged name into a different valid one, and the parser cannot
 tell. Each repaired name was therefore compared with a \emph{witness}: another spelling of
 the same molecule in the corpus that parsed as written, or the repaired name printed in
 the patent's own text. A rewrite states how the span is to be read (an ``X of Y'' phrase
 written out, an OCR slip repaired against the patent's synthesis section, a trade name
-pinned to a structure) and is stored with its reason and, for the later rewrites, a
+pinned to a structure, in one case a structure read from the journal article the patent reports) and is stored with its reason and, for the later rewrites, a
 strength (strong or medium). A rewrite outranks the mechanical tiers, including a parse as
 written, and a mechanical tier never accepts a disconnected parse, since a name stands for
 one molecule. The extracted span itself is never altered: the reading lives beside it.
 
+Where a name states \emph{cis}, \emph{trans}, \emph{exo} or \emph{endo} for a ring system in which OPSIN does not
+read the word, the rewrite gives the relative configuration as R* and S* labels. Which labels
+match the word was worked out from the geometry of the parsed structure, by a script tested on compounds of known configuration
+(the norborneols, $\beta$-santalol, \emph{cis}- and \emph{trans}-decalin). For one name no form that OPSIN
+reads was found, and the structure is stored with the rewrite. A standard InChIKey cannot say that only the relative configuration is
+known, so such a compound is stored as one of its two enantiomers.
+
 Molecule identity is the full InChIKey \cite{heller2015inchi}, stereochemistry retained,
 because enantiomers can differ in odor; the first InChIKey block (connectivity only) is
 reported as a lower bound. Two names merge into one molecule only when both structures
-are trusted, so an unconfirmed structure never makes two molecules one.
+are trusted: parsed as written, found in PubChem, repaired with a witness, or rewritten by hand.
 
 Structures proposed by an external chemist for names the pipeline could not resolve were
 treated as proposals: each was checked against the patent text, the parser and PubChem
@@ -268,9 +310,10 @@ nearer to another named molecule than to the row's own (NEARER). A flag is a rea
 read the row, not a verdict.
 
 \emph{Duplicate disclosures.} A text-containment comparison grouped documents publishing
-the same disclosure, because the vocabulary-admission criterion counts distinct documents.
+the same disclosure, because a term was admitted to the vocabulary on appearing in at least 20
+documents with at least 30 attestations.
 
-\emph{Full re-read.} Before the release was frozen, every assertion in it (4,345 molecule--descriptor
+\emph{Full re-read.} Before the release was frozen, every assertion in the candidate (4,345 molecule--descriptor
 rows in 2,270 quotes, from the patents and from the government databases of the companion
 paper) was read again against the written rules. The rows were divided among eight instances of the
 language model, each working alone and not told of any known error; 47 rows that an audit of the release
@@ -283,17 +326,19 @@ reason, down to a single descriptor of one molecule.
 
 An attestation is a distinct sentence. A molecule is a distinct full InChIKey; names with
 no definite structure are counted as their own units and reported separately. A term is
-``at the bar'' when at least 30 distinct molecules carry it. The status utility prints the
+``at the bar'' when at least 30 distinct molecules carry it. This is a different test from
+admission to the vocabulary, which counts documents and attestations. The status utility prints the
 count by structure, by connectivity only, and by name text side by side.
 
 \subsection{AI use}
 
 The proposal and screening model was Claude (Anthropic), used interactively through a
-chat and agent interface over the project (August to October 2026). The model version
+chat and agent interface over the project (August to December 2026). The model version
 changed during that period and was not recorded per row; each proposal's reason is
 stored in the row, and the screen's verdicts are kept with their reasons. The same
 assistant wrote most of the pipeline code under the author's direction and helped draft
-this manuscript. Every accepted patent row was decided by the author;
+this manuscript. The interactive sessions cannot be replayed: the
+stored proposals, reasons and decisions are the record. Every accepted patent row was decided by the author;
 the database rows of the companion paper were extracted by rule.
 
 % =============================================================================
@@ -301,27 +346,100 @@ the database rows of the companion paper were extracted by rule.
 
 \subsection{Rows and decisions}
 
-The 4,676 candidate rows were decided as follows: 1,123 accepted, 1,181 rejected, 2
-deferred, and 2,370 left undecided. The undecided rows are those the model screen did not
-approve; no human has read them, and they are reported as screened out, not rejected.
-Accepted patent sentence rows in the release come from 553 documents (722 counting repeat publications of the same
-text).
+Table~\ref{tab:flow} follows the rows from candidates to the release. Version 1.0.1 changed structures only, so its rows are those of v1.0. The 2,370
+undecided rows are 2,287 that the model screen left out, 53 that it would have approved but
+that hold no term of the vocabulary, and 30 repeats from the same document. No person had
+reviewed them at the freeze, and they are reported as undecided, not rejected.
+
+\begin{table}
+\caption{From candidate rows to the release (v1.0.1). A row is a sentence with its molecules
+and descriptors; an assertion is one molecule with one descriptor}
+\label{tab:flow}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stage & Count \\
+\midrule
+Patent documents & 5,346 \\
+Candidate rows & 4,676 \\
+\quad accepted by the adjudicator (final decisions) & 1,123 \\
+\quad rejected by the adjudicator & 1,181 \\
+\quad deferred & 2 \\
+\quad undecided, not reviewed by a person & 2,370 \\
+\midrule
+Assertions in the release candidate (patents 2,562, databases 1,783) & 4,345 \\
+\quad retired by the full re-read & $-266$ \\
+\quad retired after the sample of 400 & $-15$ \\
+Assertions in the release & 4,064 \\
+\midrule
+\quad patent sentences (839 molecules, 987 quotes, 553 documents) & 2,375 \\
+\quad patent passages (6 molecules, 8 quotes) & 16 \\
+\quad patents, targeted search (5 molecules, 4 quotes) & 9 \\
+\quad government databases (791 molecules, 1,152 quotes) & 1,664 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 1,123 accepted rows cover 1,084 distinct sentences. Of these, 1,034 were in the release candidate;
+the others had been retired as quoted works or hold no term of the vocabulary. With one
+assertion for each pair of molecule and term they gave 2,537 assertions, and the passage
+and targeted rows added 16 and 9, which makes the 2,562 of Table~\ref{tab:flow}. Decisions reversed
+during the work, such as the 15 described below, are counted as they finally stood.
+
+The release holds 1,614 molecules, 2,151 distinct quotes and 22 terms at the bar. The 553
+documents behind the patent sentences are 722 when repeat publications of the same text are
+counted.
 
 Adjudication ran in batches drawn from a ranked queue. Yield fell from 38\% accepted in
-the first four batches to 10--13\% in the last three. The candidate filter's precision over
-the whole queue was about 0.2; a figure of 0.82 measured earlier was precision within the
-subset the ranking favored, and is not the filter's precision.
+the first four batches to 10--13\% in the last three. The precision of the candidate filter
+is not known for the whole queue, because half of it was not reviewed. Of the rows a person
+decided, 1,123 of 2,304 were accepted (49\%), but those rows were chosen by ranking and by the
+screen; accepted rows are 24\% of all candidates. In two blind samples during development (August 2026),
+4 and 5 of 25 sentences kept by the third and fourth versions of the filter were good (seeds 20260801 and 20260804). The filter is a wide sieve, and
+its precision is a review cost, not an error rate of the corpus.
 
 \subsection{Model and human}
 
 Table~\ref{tab:agree} sets the anchored agreement beside the blind one. Across all 1,323
 rows with a proposal, the final decision followed the proposed approve or reject in 1,296 of
 1,298 cases; of 25 proposed splits, 15 were accepted and 10 rejected. With the proposal
-hidden, agreement fell to 20 of 30. Nine of the ten blind disagreements were rows the
-adjudicator accepted and the model rejected, in two categories the adjudicator had
-predicted before seeing the result: odor attributed in food, tobacco or composition contexts
-(five) and OCR-damaged names (four). The tenth went the other way: the adjudicator rejected
-as damaged a name the model accepted as a missing hyphen.
+hidden, agreement fell to 20 of 30 (95\% Wilson interval 49--81\%).
+
+Table~\ref{tab:ten} lists the ten blind disagreements. In nine the adjudicator accepted a row the model
+rejected. Four attributed the odor to a food or to tobacco rather than to the compound (``causes
+the tobacco to have a distinct and natural maple and spicey note''), four had OCR-damaged
+names, and one named two compounds at once (``7 and 8-acetyl''). The adjudicator had named the
+first two categories as likely weak points before seeing the result. In the tenth the adjudicator rejected as
+damaged a name the model accepted as a missing hyphen.
+
+The same day the model re-read all 433 rows accepted until then and proposed reversing 15; the adjudicator
+reversed all 15, eight of them from these nine. The final decision therefore sides with the
+model in eight of the ten disagreements. That second look was made with the model's proposal
+visible, so it does not show that the model was right eight times; it does show that the
+adjudicator's first, unaided decisions were not a gold standard. The 67\% therefore describes agreement between two
+first answers, not the decisions that stand.
+
+\begin{table}
+\caption{The ten blind disagreements. Quotes are shortened; the OCR is as in the source}
+\label{tab:ten}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{2.0cm}Xp{2.3cm}p{1.2cm}p{1.2cm}p{1.2cm}@{}}
+\toprule
+Patent & Sentence & Issue & Model & Person, blind & Final \\
+\midrule
+US3863013A & ``The 2,4-dimethyl-l,3-dithiane imparts a sulfurymeaty note to the soup \ldots'' & food & reject & accept & reject \\
+US3875307A & ``The use of the 1,2-cyclohexanedione causes the tobacco to have a distinct and natural maple and spicey note \ldots'' & tobacco & reject & accept & reject \\
+US3903900A & ``\ldots\ enhances the natural tobacco character causing the tobacco to have a sweeter taste and aroma on smoking.'' & tobacco & reject & accept & reject \\
+US3903900A & ``The use of the l,2-cyclohexanedione causes the tobacco to have a distinct and natural maple and spicey note \ldots'' & tobacco & reject & accept & reject \\
+US3875307A & ``\ldots\ 2-hydroxy-3,5- dimethyl-2-cyclohexanI-one \ldots\ having a charred wood, phenolic sweet note \ldots'' & damaged name & reject & accept & reject \\
+US3907718A & ``The isobutyl-Z-methyl-4-pentenoate \ldots\ imparts a green, tart, seed note to the strawberry aroma.'' & damaged name & reject & accept & reject \\
+US3914322A & ``The 1,3,15,5- tetramethyl-7-carbomethoxy-bicyclo-[2.2.21-0ct-5-ene imparts a warm, woody fruity note \ldots'' & damaged name & reject & accept & reject \\
+US3904556A & ``The 4-methylthio)butanol imparts a green celery jasmin note to this composition.'' & damaged name & reject & accept & accept \\
+US3914322A & ``The 1,3,3,5- tetramethyl-7 and 8-acetylbicyclo-[2.2.2]-oct-5-ene imparts \ldots\ a fruity slightly camphoraceous note \ldots'' & two compounds & reject & accept & reject \\
+US3914314A & ``Cis-3,4,4a,5,6,7,8,8a-octahydro-2,4a,8,8,8apentamethyl-1(2H)-naphthalenone (III) has a warm woody odor \ldots'' & missing hyphen & accept & reject & reject \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{table}
 \caption{Agreement between model proposals and the adjudicator's decisions}
@@ -340,21 +458,61 @@ Proposal withheld (blind) & 20 of 30 & 67\% \\
 
 The screen read 2,646 undecided rows: it proposed 274 approvals, marked 30 as repeats from
 the same document and screened out 2,342. Of the approvals, 220 were staged (54 had no
-descriptor in the vocabulary table); all 220 were accepted, one in part. None of the 50
-audited screened-out rows was overturned. By the rule of three \cite{hanley1983zero} this
-bounds the screen's miss rate near 6\% (95\% confidence), up to about 140 rows of the 2,342.
+descriptor in the vocabulary table; one of these was accepted separately); all 220 were accepted, one in part. None of the 50
+audited screened-out rows was overturned. Both results were obtained with the proposal on
+screen, and we do not read either as an accuracy or as a bound on what the screen missed.
+
+Judged blind, the result was different (Table~\ref{tab:blind}). Of 50 screened-out rows the
+adjudicator accepted 4 (8\%, 95\% Wilson interval 3--19\%), was unsure of 7 and rejected 39. If every
+unsure row were good the rate would be 22\% (13--35\%). The sampling frame is the 2,287 rows still
+undecided. The other 55 of the 2,342 had been decided by the adjudicator, all as rejections: 50 in the first audit
+and 5 in a later search of the queue. Applied to the 2,287 rows, 8\% is about
+180 acceptable rows, with a range of 70 to 430.
+
+We then looked at the four. One repeats a statement the release already holds from
+another patent; one gives only \emph{apricot}, which is not in the vocabulary; one says of itself that the
+compound is a mixture of two isomers, which the rules exclude; and one is a report that
+the patent goes on to contradict for the pure compound. None would have
+added an assertion to the release. This reading was made by the model with the answers known, so
+it explains the four rows and does not replace the 8\%.
+
+Of the 20 rows accepted earlier, the adjudicator accepted 17 again, was unsure of 2 and rejected 1.
+One person's decisions on the same sentences are thus not fully repeatable, and the rates above
+carry that uncertainty too. The row rejected this time (US20210395640A1,
+\emph{musk}) says that adding a compound ``can impart'' a musk nuance to a composition, a form the rules allow. It stays in the release:
+a second answer by the same person is not better evidence than the first, and v1.0.1 corrected structures only. The three
+rows are listed for a second look before a later version.
+
+\begin{table}
+\caption{Blind audit of the model screen: 70 rows judged without a verdict or group shown}
+\label{tab:blind}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group & Rows & Accepted & Unsure & Rejected \\
+\midrule
+Screened out by the model & 50 & 4 & 7 & 39 \\
+Accepted earlier, in the release & 20 & 17 & 2 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Name resolution}
 
 Table~\ref{tab:tiers} gives the routes for the 946 distinct molecule names submitted to
 resolution. Two thirds parsed as written. The rewrites are the largest group after that:
-219 names, each with a stated reason. Of the 205 rewrites kept as curated data, 115 are
-graded strong and 44 medium; the 31 earliest and the 15 added after the full re-read carry no grade. Every name now has a
-structure, and one PubChem resolution is held for checking. The last to be resolved shows
+234 names, each with a stated reason. Of these, 217 use
+the curated rewrite file and 17 are written in the resolver's code. The curated file holds 220
+records, three of them for names no longer in use; 127 are
+graded strong and 47 medium, and the 31 earliest and the 15 added after the full re-read carry no grade. Of the 946 names, 934 come from
+sentence rows, 7 only from passage rows and 5 from the targeted search. One name,
+\emph{Terpineol}, has a PubChem match that is not trusted, because the name covers several isomers; it is
+counted by name. A route says how a structure was obtained, not that it is right: the full
+re-read found trade names among those ``parsed as written''. The last to be resolved shows
 the rule at work: the sentence describes 9-nordrimanol only as ``having four methyl
 groups''. A proposed structure with five methyl groups was refused for that reason, and
 the structure was taken from the drawing in the 1985 paper the sentence reports
-\cite{ohloff1985drimane} (its compound 34, in which C(9) carries no substituent).
+\cite{ohloff1985drimane} (its compound 34, in which C(9) carries no substituent). It is counted among the rewrites.
 
 \begin{table}
 \caption{Routes by which the 946 patent molecule names received a structure}
@@ -365,11 +523,10 @@ the structure was taken from the drawing in the 1985 paper the sentence reports
 Route & Names \\
 \midrule
 Parsed as written (OPSIN) & 629 \\
-Hand-authorized rewrite, reason stored & 219 \\
+Hand-authorized rewrite, reason stored & 234 \\
 PubChem name lookup & 67 \\
 OCR repair, confirmed by a witness & 15 \\
 Spacing and Unicode repair only, confirmed by a witness & 1 \\
-Parsed without unreadable stereodescriptors & 15 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -380,12 +537,52 @@ where the proposal was the C17 khusimyl acetate), and the patent's reading was u
 
 \subsection{Identity by structure}
 
-Counting by name text overstates both molecules and terms. The patent rows name 934
-distinct strings but 834 distinct molecules; across all sources of the corpus the figures
-are 1,724 names against 1,609 molecules. One molecule in both counts has no definite
-structure and is identified by name; the other 833 and 1,608 have structures, 805 and 1,570
+All counts here are those of v1.0.1. Counting by name text overstates both molecules and terms. The patent rows name 934
+distinct strings but 839 distinct molecules; across all sources of the corpus the figures
+are 1,724 names against 1,614 molecules. One molecule in both counts has no definite
+structure and is identified by name; the other 838 and 1,613 have structures, 804 and 1,569
 of them distinct by connectivity. By name text 24 terms reach the bar, by structure 22. The
 term \emph{apple} shows the mechanism: 33 names but 24 structures, mostly OCR spellings of one compound.
+
+The rule that stereoisomers stay apart was broken in the other direction, and v1.0 was published with the
+error. Four pairs of isomers that their patents describe separately had each become one molecule (Table~\ref{tab:isomers}). Two
+pairs fell together on the route that dropped unreadable stereodescriptors, which was trusted for merging. The other two were merged by
+rewrites that had left the stereodescriptors out on purpose. In two of the four the isomers have different odors, so the merged
+molecule carried both.
+
+\begin{table}
+\caption{Isomers merged in v1.0 and separated in v1.0.1}
+\label{tab:isomers}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Patent & Compound & Isomers & Odor terms \\
+\midrule
+US20120207697A1 & a cyclopenta[\emph{h}]quinazoline & \emph{cis} / \emph{trans} & musk / amber \\
+US4193934A & 3-methyl-5-phenylpent-2-enenitrile & \emph{cis} / \emph{trans} & fruity / citrus \\
+US4000050A & a bicyclic pentenol & \emph{exo} / \emph{endo} & sandalwood, woody (both) \\
+US4000050A & a bicyclic propanol & \emph{exo} / \emph{endo} & sandalwood, woody (both) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 15 names of the dropped-descriptor route were then read again in their patents and given rewrites that state the
+configuration. Two of them were wrong in more than their stereochemistry. In ``(3R,5Z)-methyl-cyclopentadec-5-en-1-one'' the
+3 gives the position of the methyl group, and the parser had put it on another carbon. In US5114915A the odor paragraph
+prints ``3,4a,8,8a-tetramethyl'' for the compound that the patent's own example calls ``3,4a,8,8-tetramethyl''; the name parses, and
+a parser cannot see that it is a misprint. The full re-read, which compared every name with
+its structure, had missed both and the four pairs; all but the misprint came to light when the draft of this paper was
+checked. One compound had also been counted twice, because one of its two spellings had lost its \emph{cis}. In all, 21 names (43 assertions) changed
+structure, and the count rose from 1,609 to 1,614 molecules. The four pairs account for six more, because for the quinazoline and
+the nitrile other names that state no isomer keep the unspecified structure as a third molecule; the compound counted twice
+accounts for one fewer. The other changes replaced one molecule by another. No quote, name or descriptor changed, and the
+same 22 terms are at the bar.
+
+The misprint was found by an outside check, made by an AI agent that had no part in the work. It derived the 21 structures from the names and
+patents before it saw ours. Ten agreed and eleven did not. After comparing them with ours it withdrew ten of the eleven as its own errors, and the
+eleventh was ours. It could not confirm the two nitriles, because the patent does not say which groups its \emph{cis} and \emph{trans}
+refer to; we read them along the main chain and grade the reading medium. We then searched each patent for our names
+printed with other locants (707 names with two or more numbers). It gave 17 hits; the others were damaged text or different compounds, and no second misprint was found.
 
 \subsection{Audits}
 
@@ -395,20 +592,25 @@ splitter had cut ``No.'' or ``Monograph No.'' from the work's name; 42 accepted 
 retired. The full re-read added four: one whose citation was itself cut off (``odour (S.'' $|$
 ``Arctander, \ldots''), and three when a fourth reference work was added to the list.
 Two more, again with a cut-off citation, came from the sample described below, and two when a fifth
-reference work was added.
+reference work was added (rows are counted here; those two rows held three assertions).
 
 Before its findings were applied, the attribution check read 1,099 accepted sentence rows
+(1,129 accepted at the time, less the 30 retired by the first pass)
 and flagged 109, of which 35 by a check other than NEARER. Read by hand, 12 of those 35
 were wrong: counterfactual sentences with negated descriptors, a descriptor naming a
 chemical class, a mixture, and one sentence the splitter had glued to the next, so that a
 descriptor of one compound sat on another compound's row (the OCR reading ``l'' for ``1''
 after a full stop hid the boundary). A sample of 25 rows flagged only as NEARER contained
-no error. After the fixes, the check reads 1,081 rows and flags 97: 74 NEARER only, 13
+no error. In the same revision six rows were
+rejected (which brings the 1,129 accepted rows to the 1,123 of Table~\ref{tab:flow}), the wrong descriptors were removed from others, and the 12 rows of the second quoted-work pass were retired. After these fixes the check read 1,081 rows and flagged 97: 73 NEARER only, 13
 GLUED, 4 NEGATED, 4 COMPOSITION, 3 CLASS, all of the 24 non-NEARER flags
-read and judged correct. After the full re-read it reads 1,035 rows and flags 95.
+read by the model and judged correct. The full re-read left 46 of these rows without any descriptor; the check now
+reads 1,035 rows and flags 95. The re-read also retired rows that the check had flagged only as
+NEARER, so the clean sample of 25 was too small to clear that class.
 
-The duplicate-disclosure audit grouped 1,035 documents (19.4\%) into 835 groups publishing
-the same disclosure more than once, an upper bound. Molecule counts are computed over sets
+The duplicate-disclosure audit found 835 groups of documents publishing
+the same disclosure. They hold 1,870 documents, so 1,035 (19.4\% of the 5,346) repeat another
+one; this is an upper bound. Molecule counts are computed over sets
 and are unaffected.
 
 \subsection{Full re-read}
@@ -432,10 +634,12 @@ corrected. The causes were trade names that the parser read as systematic ones, 
 whose alcohol had been cut from the span, a stated stereochemistry that had been dropped, and
 a wrong database record. Six further names were retired.
 
-Of the 3,737 rows that passed without a flag, a random 400 were then read once more by the same model, with the
+Of the 4,345 rows, 266 were retired, 342 were flagged and kept, and 3,737 passed without a
+flag. A random 400 of the last group (seed 20261228) were then read once more by the same model, with the
 structure and, for most patent rows, the surrounding patent text beside the quote. Two were clearly wrong (0.5\%, 95\% confidence interval 0.1--1.8\%): one
 relayed a reference work whose citation had been cut off, and in one the parser had put a stated
-\emph{R} on the wrong carbon. Both errors, 17 rows in all, are corrected in the release. Two more rows were arguable; they and the rows like them (six in all) were retired as well.
+\emph{R} on the wrong carbon. With the rows like them these made 17: six were retired and eleven given the right structure. Two more rows were arguable; they and the rows like them (six in all) were retired as well, and so were three assertions, from two sentences, that relayed a fifth reference work. The release is therefore 15 assertions smaller than the re-read
+left it.
 
 \begin{table}
 \caption{Assertions retired by the full re-read}
@@ -472,25 +676,31 @@ the written rules and the audits carry the rest.
 proposal fell to 67\% when the proposal was hidden. The anchored figure is the one a
 pipeline reports by default, because it is free; it should not be reported as accuracy.
 The design consequence was to keep the model propose-only, to keep automatic rejection
-off, and to quote the blind figure. The blind disagreements were also informative about
-the human: they fell where the adjudicator had predicted, which is what makes a
-propose-only arrangement work.
+off, and to quote the blind figure. The blind figure is not the model's accuracy either. It
+measures agreement with one person, and most of the disagreements were later settled the
+model's way. Eight of the ten fell where the adjudicator had predicted trouble, which
+suggests using the model as a second reader for exactly those cases. We made the same mistake once more, in the first audit of the
+screen, which staged its sample with the proposal visible and overturned none of 50 rows.
+Repeated blind on a new sample, the audit found 4 of 50 acceptable.
 
 \textbf{A ranking is not a census.} Before the model screen, adjudication was declared
 complete when a ranking heuristic returned no further productive rows. The heuristic
 required a digit inside a chemical name, and perfumery materials are often named without
 one (santalol, ambroxide, Hedione). The error surfaced when a perfumer's palette listed a
 compound present in the patents and absent from the corpus. At the time, 1,281 undecided
-rows carried a vocabulary term with such a trivially named compound, and a sample of the
-713 without obvious disqualifiers was 47\% admissible. A heuristic that orders work well
+rows carried a vocabulary term with such a trivially named compound, and a sample of the 713 without obvious
+disqualifiers was 47\% admissible (the size of that sample was not recorded). That rate did not last: the first
+four batches drawn from these rows were accepted at 38\%, and the fifth, once they had used up the better rows, at 10\%. A heuristic that orders work well
 will be read as measuring the work remaining; a count of reviewable rows should follow
 from the adjudication rules, and a check on an exclusion should be drawn from everything it
-excludes, as the screen audit was.
+excludes, and judged blind.
 
 \textbf{Names are not molecules.} Counting name strings inflated the corpus through OCR
 spellings and spacing variants of one compound, and it moves two terms across the threshold. The inflation was found by resolving names to structures, not by any count of
-names. Keeping the route of every structure visible matters as much as resolving it: 219 names rest on rewrites, 44 of the graded rewrites are medium, and those are the first place
-to look if a structure is ever questioned.
+names. Keeping the route of every structure visible matters as much as resolving it: 234 names rest on rewrites, 47 of the graded rewrites are medium, and those are the first place
+to look if a structure is ever questioned. The opposite error is quieter. A name read with less than it states merges
+compounds that differ, and a count by structure looks no worse for it; the way to find it is to list, for each structure, the
+names that share it and compare the stereodescriptors they state.
 
 \textbf{Sentence splitting on OCR text fails silently.} Two of the late errors had the same
 cause: OCR damage at a sentence boundary. A lowercase ``l'' for ``1'' after a full stop
@@ -500,7 +710,8 @@ Neither error was visible in the row; both needed a check that read beyond it.
 \textbf{Read everything once more before release.} The targeted audits each found the pattern
 they were written for. Reading every assertion again found 141 clear errors they had missed, and
 one term at the bar without the evidence for it. Rows accepted by a person were not cleaner than
-rows extracted by rule. The re-read was affordable because a model did the reading; it found
+rows extracted by rule, although the two come from different sources and the comparison does not
+test human review as such. The re-read was affordable because a model did the reading; it found
 every error we already knew of, which says little about the ones we do not.
 
 \textbf{Transfer.} Little in the pipeline is specific to odor apart from the vocabulary
@@ -512,25 +723,31 @@ physical state; we have not tested it there.
 \subsection{Limitations}
 
 One person adjudicated every row; apart from the blind comparison with the model there is
-no inter-annotator agreement, and the blind sample is 30 rows. The screen's miss rate is
-bounded, not measured, and 2,370 rows have been read only by the model. The attribution
+no inter-annotator agreement, and the blind sample is 30 rows. The adjudicator is not a chemist. The screen's miss
+rate rests on 50 rows judged once by the same person, and 2,370 rows have otherwise been read only by the
+model; the recall of the whole pipeline is unknown. The attribution
 check finds only the patterns it encodes. In the full re-read the model read every row, but of
 the rows it passed only a sample of 400 was read again, by the same model, and the author decided on a list the model had drawn
 up; it is not an independent estimate of the remaining error. Rewrites are interpretations of damaged or
 indirect names; they are stated and graded, not verified by an independent reading of the
 patent images. The text is OCR output, not the patent image. The model version and
-prompts were not recorded per row. The document-count criterion for vocabulary admission
-has not been recounted after the duplicate-disclosure audit. Only United States patents
-were used.
+prompts were not recorded per row, and no
+seed was kept with the results of the 200-document sample or the 25 NEARER rows. The document-count criterion for vocabulary admission
+has not been recounted after the duplicate-disclosure audit. For 34 names (25 molecules) the
+structure still carries none of the configuration, or optical rotation, that the name states. In most a rewrite left it out on purpose, for a stated reason. Others may carry only part of it; no two names that state different configurations share a
+structure. Where a patent gives only a relative configuration, the stored InChIKey is that of one enantiomer and says more
+than the patent does. The configurations assigned in v1.0.1 were checked by an AI agent, as described, but not by a chemist.
+Only United States patents in two classification groups were used.
 
 % =============================================================================
 \section{Conclusions}
 
 Odor statements can be extracted from patent text so that every record is a verbatim span
-of a cited sentence, decided by a person against written rules, and linked to a structure
-by a route that stays visible. The constraint makes the corpus auditable; it does not make
-it correct, and the errors we found late (misattribution across a glued sentence, quoted reference works, words cut from substance names, inflated counts by name text, a ranking read as a census) were all beyond
-its reach.
+of a cited source, and so that each accepted patent row was decided by a person under written
+rules and is linked to a structure by a route that stays visible. The constraint makes the corpus auditable; it does not make
+it correct. The errors we found late (misattribution across a glued sentence, quoted
+reference works, words cut from substance names, inflated counts by name text, merged
+stereoisomers, a ranking read as a census) were all beyond its reach.
 Measured without the model's proposal on screen, model and human agreed two times in three.
 Reporting that number, and the routes behind every structure, is the part of the method we
 would keep first.
@@ -538,10 +755,11 @@ would keep first.
 % =============================================================================
 \section*{Data and Software Availability}
 
-The corpus (OpenScent v1.0, CC0~1.0), the vocabulary table, the adjudication rules and the
+The corpus (OpenScent v1.0.1, CC0~1.0), the vocabulary table, the adjudication rules and the
 pipeline code (Apache-2.0) are at \url{https://github.com/VanPez/openscent}; they
-are archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25711293}). The working rows and the batch scripts are in
-the repository only (tag \texttt{v1.0}). Every row carries its document identifier,
+are archived on Zenodo \cite{pezzini2026openscent}: v1.0.1 at \newdoi{} and the superseded v1.0 at
+\url{https://doi.org/10.5281/zenodo.25711293}. The working rows, the undecided rows and the batch scripts are in
+the repository only (tag \texttt{v1.0.1}). Every released patent row carries its document identifier,
 the verbatim sentence, the extracted spans and its decision; every rewrite carries its
 reason. OPSIN \cite{lowe2011opsin} is open source; PubChem \cite{kim2023pubchem} is
 publicly accessible.

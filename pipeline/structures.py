@@ -293,9 +293,12 @@ REWRITE = {" ".join(k.lower().split()): v for k, v in REWRITE_RAW.items()}
 # More hand-authorised rewrites live in corpus/structures/rewrites.json (curated data, same meaning as REWRITE_RAW: a span
 # stays verbatim, the rewrite only decides which structure it stands for; each carries its reason). Added 2026-10-03.
 REWRITE_FILE = OUT_DIR / "rewrites.json"
+GIVEN = {}
 if REWRITE_FILE.exists():
     for _w in json.loads(REWRITE_FILE.read_text(encoding="utf-8"))["rewrites"]:
         REWRITE[" ".join(_w["raw"].lower().split())] = (_w["reading"], _w["why"], None)
+        if _w.get("inchikey"):          # OPSIN has no name for it: the entry carries the structure, and says how it was made
+            GIVEN[_w["reading"]] = (_w["smiles"], _w["inchikey"])
 
 # Text witnesses (curated 2026-10-03, Ivan): for an OCR-repaired name, a spelling of the SAME compound printed elsewhere in
 # the SAME patent's text. The spelling is resolved by the same repair chain as the name and the name is lifted from
@@ -379,6 +382,10 @@ def run() -> None:
         return (v[0], ["REWRITE"]) if v else (None, [])
     todo_rw = [r for r in left if rewrite_of(r)[0]]
     res = resolve_batch(java, [rewrite_of(r)[0] for r in todo_rw])
+    for rd_, st_ in GIVEN.items():
+        if rd_ in res and res[rd_][1] != st_[1]:
+            sys.exit(f"OPSIN now reads {rd_!r} differently from the structure stored in rewrites.json")
+        res.setdefault(rd_, st_)
     n = len(left)
     for r in todo_rw:
         s_, _ = rewrite_of(r)

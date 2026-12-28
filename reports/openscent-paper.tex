@@ -1,5 +1,5 @@
 % =============================================================================
-% OpenScent — draft v0.7, 2026-12-27: the DATA paper (paper B). The method, its error
+% OpenScent — draft v0.9, 2026-12-28 (0.9: citation of the 3,523 figure; name 10 corrected in the release; 0.8: counts moved to release v1.0.1): the DATA paper (paper B). The method, its error
 % rates and its failures moved to the methods paper (paper A,
 % reports/openscent-methods-paper.tex); this draft keeps what the corpus contains and how
 % far it can be trusted. Target: J. Cheminformatics, Data Note (Objective; Data
@@ -8,21 +8,21 @@
 % Set THIS file as the main document in Overleaf; upload reports/references.bib with it
 % (it adds the entries this draft cites to the template's three).
 %
-% FIGURES COMPUTED 2026-12-28 from pipeline/status.py and release/v1.0 (frozen that day, tag v1.0):
-%   1,609 molecules; 1,608 with a structure; 1,570 by connectivity; 1 name-only; 22 of 67
+% FIGURES COMPUTED 2026-12-28 from pipeline/status.py and release/v1.0.1 (same rows as v1.0, structures corrected):
+%   1,614 molecules; 1,613 with a structure; 1,569 by connectivity; 1 name-only; 22 of 67
 %   terms (list); 24 / 1,724 by name text; near-bar terms; 4,064 evidence rows by source
 %   type and molecules per source (2,375 / 16 / 9; HSDB 926 / 607; CAMEO 381 / 356;
-%   OSHA 184 / 171; NIOSH 173 / 161); 843 patent-side and 791 database molecules, 25 in
-%   both; 562 patent documents; 2,151 distinct quotes; 1,425 direct / 183 hand-derived
+%   OSHA 184 / 171; NIOSH 173 / 161); 848 patent-side and 791 database molecules, 25 in
+%   both; 562 patent documents; 2,151 distinct quotes; 1,425 direct / 188 hand-derived
 %   structures; 20 terms on direct structures; 51 (50 for quoted works) + 128 retired rows; 2,370 undecided rows;
-%   3D conformers for 1,490 of 1,608; the re-read (4,345 rows, 266 retired, 28 moved);
+%   3D conformers for 1,490 of the 1,608 structures of v1.0 (the page still shows v1.0); the re-read (4,345 rows, 266 retired, 28 moved);
 %   585 of 926 HSDB rows with a possibly copyrighted citation.
 % CARRIED (one-time measurements, not re-derived): 5,346 documents; the Physical
 % Description measurement (2,923 / 72 %); the structural-signal analysis (648 compounds,
 % 15 labels, AUC 0.62-0.94, fatty 0.93 n=16, mint 0.87 n=24; RDKit is not on this Mac);
 % 3,523 and 480 molecules in the cited datasets.
-% These are the frozen v1.0 figures. Zenodo DOI of v1.0: 10.5281/zenodo.25711293
-% v1.0 = the CC0 corpus only. The attribution-licensed retailer layer is NOT in it
+% Zenodo DOI of v1.0: 10.5281/zenodo.25711293. BEFORE SUBMISSION: fill in the DOI of v1.0.1 (\newdoi), tag v1.0.1, rebuild the page.
+% The release = the CC0 corpus only. The attribution-licensed retailer layer is NOT in it
 % and is deliberately not mentioned here.
 % =============================================================================
 \documentclass[
@@ -30,6 +30,7 @@
 ]{genesisl1-paper}
 
 \usepackage{tabularx}
+\newcommand{\newdoi}{[DOI of v1.0.1 to be added when it is deposited]}
 \newcommand{\AbstractPart}[2]{\par\noindent{\sffamily\bfseries #1.}\ #2}
 
 % -----------------------------------------------------------------------------
@@ -38,7 +39,7 @@
 \GenesisTitle{OpenScent: a permissively licensed structure--odour corpus}
 \GenesisSubtitle{A public-domain dataset from US patents and US government databases}
 \GenesisRunningTitle{OpenScent: a CC0 structure--odour corpus}
-\GenesisVersion{Draft 0.7}
+\GenesisVersion{Draft 0.9}
 \GenesisStatus{DRAFT}
 \GenesisDate{\today}
 \GenesisAuthors{Ivan Pezzini}
@@ -51,7 +52,7 @@
 \GenesisLicense{Data CC0 1.0; code Apache-2.0}
 
 % Optional exact-artifact metadata. Fill at submission, not before.
-\GenesisDataIdentifier{doi:10.5281/zenodo.25711293}
+\GenesisDataIdentifier{}
 \GenesisCodeIdentifier{}
 \GenesisModelIdentifier{}
 \GenesisExecutionIdentifier{}
@@ -71,7 +72,7 @@
       is dedicated to the public domain (CC0).
     }
     \AbstractPart{Data description}{
-      Release v1.0 holds 1{,}609 molecules, 1{,}608 of them with a structure (SMILES and
+      Release v1.0.1 holds 1{,}614 molecules, 1{,}613 of them with a structure (SMILES and
       full InChIKey), and 4{,}064 evidence rows, each pairing a molecule with a term of a
       67-term odour vocabulary and quoting the verbatim sentence it comes from. Sources are
       United States patent text (2{,}400 rows, each decided by a person against written
@@ -91,11 +92,11 @@
 % =============================================================================
 \section{Objective}
 
-The dataset most widely used for structure--odour learning comprises 3{,}523 molecules with
+A widely used dataset for structure--odour learning comprises 3{,}523 molecules with
 expert-assigned descriptors, curated from the commercial \emph{Leffingwell PMP 2001} database
-and released with the reference deep-learning treatment of the problem
+\cite{leffingwell2020} by the authors of a reference deep-learning treatment of the problem
 \cite{sanchez2019machine}. It is distributed under CC~BY-NC, with files released only on
-request for non-commercial use \cite{leffingwell2020}. A non-commercial clause forecloses
+request for non-commercial use. A non-commercial clause forecloses
 commercial application and prevents a third party from redistributing a corrected or
 extended version. The permissively licensed alternative, 480 molecules under CC0
 \cite{keller2016}, holds panel ratings on fixed scales rather than curated descriptors.
@@ -128,17 +129,17 @@ PubChem's \emph{Physical Description} heading.
 
 The release is four tab-separated or JSON files with checksums (Table~\ref{tab:files}).
 Table~\ref{tab:sources} gives the rows and molecules per source. The two sides overlap
-little: 843 molecules come from patents and 791 from the databases, 25 from both.
+little: 848 molecules come from patents and 791 from the databases, 25 from both.
 
 \begin{table}[h]
 \centering\small
-\caption{Files of release v1.0.}
+\caption{Files of release v1.0.1.}
 \label{tab:files}
 \begin{tabularx}{\linewidth}{@{}lXr@{}}
 \toprule
 File & One line per & Lines \\
 \midrule
-\texttt{molecules.tsv} & distinct molecule & 1{,}609 \\
+\texttt{molecules.tsv} & distinct molecule & 1{,}614 \\
 \texttt{evidence.tsv} & molecule--descriptor pair, with quote and source & 4{,}064 \\
 \texttt{tags.tsv} & vocabulary term, with its surface forms & 67 \\
 \texttt{manifest.json} & counts, input checksums, git commit & --- \\
@@ -154,7 +155,7 @@ File & One line per & Lines \\
 \toprule
 Source & How a row was decided & Rows & Molecules \\
 \midrule
-US patents, one sentence & by a person, against written rules & 2{,}375 & 834 \\
+US patents, one sentence & by a person, against written rules & 2{,}375 & 839 \\
 US patents, two sentences & by a person; the reference resolved by a person & 16 & 6 \\
 US patents, targeted search & by a person & 9 & 5 \\
 HSDB & extracted by rule; span checked against the quote & 926 & 607 \\
@@ -162,7 +163,7 @@ CAMEO Chemicals & as HSDB & 381 & 356 \\
 OSHA & as HSDB & 184 & 171 \\
 NIOSH & as HSDB & 173 & 161 \\
 \midrule
-All & & 4{,}064 & 1{,}609 \\
+All & & 4{,}064 & 1{,}614 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -177,7 +178,7 @@ documents, the name spellings and PubChem compound identifiers.
 
 Twenty-two terms are carried by at least 30 distinct molecules: \emph{amber, animalic, aromatic, camphoraceous, citrus, earthy, fatty, floral, fresh, fruity, green,
 herbal, lily, mint, musk, musty, powdery, pungent, rose, spicy, sweet} and \emph{woody}.
-Nearest below are \emph{aldehydic} (29), \emph{tobacco} (27), \emph{sandalwood} (26), and
+Nearest below are \emph{aldehydic} (29), \emph{sandalwood} (28), \emph{tobacco} (27), and
 \emph{apple} and \emph{anisic} (24 each).
 
 \subsection{Curation}
@@ -205,25 +206,26 @@ are retired, for this and for earlier findings. Retired rows stay in the reposit
 its reason, and are not in the release.
 
 A molecule is a distinct full InChIKey \cite{heller2015inchi} with stereochemistry kept,
-because enantiomers can differ in odour; by connectivity alone the 1{,}608 structures are 1{,}570. Patent names were resolved to structures with OPSIN \cite{lowe2011opsin} and PubChem,
+because enantiomers can differ in odour; by connectivity alone the 1{,}613 structures are 1{,}569. Patent names were resolved to structures with OPSIN \cite{lowe2011opsin} and PubChem,
 with witnessed OCR repairs and hand-authorised rewrites that each carry a stored reason; the
 span in the row is never altered. The \texttt{structure\_strength} column records the
 result: 1{,}425 structures are \emph{direct} (the name parsed as written or matched in
-PubChem, or the row's own compound identifier) and 183 \emph{hand-derived} (a rewrite, an OCR
-repair or a stereochemistry-free reading). Two names merge into one molecule only when the
-structure is trusted. Counted by name text instead, the corpus would hold 1{,}724 names and 24 terms at the bar; identity by structure removes OCR spellings and spacing variants of one
+PubChem, or the row's own compound identifier) and 188 \emph{hand-derived} (a rewrite or an OCR
+repair). Two names merge into one molecule only when the
+structure is trusted. Version 1.0.1 corrects the structures of 21 patent names in v1.0 and separates four pairs of isomers that
+v1.0 had stored as one molecule each \cite{pezzini_methods}; its quotes, names and descriptors are those of v1.0. Counted by name text instead, the corpus would hold 1{,}724 names and 24 terms at the bar; identity by structure removes OCR spellings and spacing variants of one
 compound.
 
 \subsection{FAIR-ification}
 
 Findable and accessible: the release, the vocabulary table, the rules and the code are at
 \url{https://github.com/VanPez/openscent} and archived on Zenodo
-(\url{https://doi.org/10.5281/zenodo.25711293}). Interoperable: molecules carry InChIKey, SMILES and PubChem compound
+(v1.0.1: \newdoi; v1.0: \url{https://doi.org/10.5281/zenodo.25711293}). Interoperable: molecules carry InChIKey, SMILES and PubChem compound
 identifiers; the files are plain TSV and JSON with documented columns. Reusable: the data are
 CC0~1.0 and the code Apache-2.0; every row carries its source identifier, licence basis and
 decision route, so a challenge to one source removes the affected rows rather than
-invalidating the corpus \cite{wilkinson2016fair}. A browsable page lists every molecule with
-its quotes, a scent map and, for 1{,}490 of the 1{,}608 structures, PubChem's 3D conformer.
+invalidating the corpus \cite{wilkinson2016fair}. A browsable page, at present built from v1.0, lists every molecule with
+its quotes, a scent map and, for 1{,}490 of the 1{,}608 structures of that version, PubChem's 3D conformer.
 The release is also to be published as tokens on the GenesisL1 blockchain, one per molecule
 with a structure; that is a mirror, and the Zenodo archive is the reference copy.
 
@@ -241,9 +243,12 @@ $n=24$).
 % =============================================================================
 \begin{GenesisLimitations}
 Twenty-two of 67 terms reach 30 molecules; the design target was 60--100. The 2{,}370
-undecided patent rows were read only by a model screen, whose miss rate is bounded near
-6\,\% \cite{pezzini_methods}. Counting only \emph{direct} structures gives 20 terms at the bar (\emph{amber} and \emph{animalic} fall below). One molecule has no definite
-structure and is identified by name text. Patent text is OCR output: spans are verbatim, so
+undecided patent rows were read only by a model screen. In a blind sample of 50 rows it had left
+out, the adjudicator accepted 4 (8\,\%, 95\,\% confidence interval 3--19\,\%)
+\cite{pezzini_methods}, so some usable statements are missing from the corpus. Counting only \emph{direct} structures gives 20 terms at the bar (\emph{amber} and \emph{animalic} fall below). One molecule has no definite
+structure and is identified by name text. For 34 patent names (25 molecules) the structure carries none of the
+configuration, or optical rotation, that the name states. Where a patent gives only a relative configuration, the structure is drawn as one of the two
+enantiomers, so an absolute configuration should not be read from it. Patent text is OCR output: spans are verbatim, so
 a molecule span can be misspelt while the molecule is right. Database rows were not decided
 one by one by a person. Of the 3{,}737 rows that the
 re-read passed without a flag, a random 400 were read once more by the model: 2 were clearly wrong (0.5\,\%, 95\,\%
@@ -252,7 +257,7 @@ list of errors it found was drawn up by the model, so some errors will remain. H
 published literature: 585 of its 926 rows cite a work that may be copyrighted. They are kept
 as short factual phrases; four quotes in the style of a perfumery reference book were retired. The structural-signal analysis covers 648 HSDB compounds and
 predates both the structures resolved for patent names and the re-read; it has not been re-run
-on v1.0. CC0
+on the release. CC0
 waives copyright, not patents: a molecule's presence in the corpus says nothing about live
 patent claims covering it.
 \end{GenesisLimitations}
@@ -260,9 +265,9 @@ patent claims covering it.
 % =============================================================================
 \section*{Availability of data and materials}
 
-OpenScent v1.0 (CC0~1.0) and the pipeline code (Apache-2.0):
-archived on Zenodo, \url{https://doi.org/10.5281/zenodo.25711293}; development repository, with the working rows and
-the batch scripts, at \url{https://github.com/VanPez/openscent} (tag \texttt{v1.0}).
+OpenScent v1.0.1 (CC0~1.0) and the pipeline code (Apache-2.0):
+archived on Zenodo, \newdoi{} (v1.0: \url{https://doi.org/10.5281/zenodo.25711293}); development repository, with the working rows and
+the batch scripts, at \url{https://github.com/VanPez/openscent} (tag \texttt{v1.0.1}).
 
 % \PrintGenesisArtifactRecord
 

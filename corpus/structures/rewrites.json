@@ -154,20 +154,26 @@
   {
    "id": "S7",
    "raw": "2-methyl-3-methylene alpha-(1-methylethenyl) bicyclo(2.2.1) heptane-2-endo-propanol",
-   "reading": "2-methyl-3-methylene-alpha-(1-methylethenyl)bicyclo[2.2.1]heptane-2-propanol",
-   "why": "US4000050A prints both the endo and exo propanol 18 times; endo/exo not expressed, so the two names merge (flat). Approved by Ivan 2026-10-03 (readings table of that date)"
+   "reading": "1-[2-[(1R*,2R*,4S*)-2-methyl-3-methylidenebicyclo[2.2.1]heptan-2-yl]ethyl]-2-methylprop-2-en-1-ol",
+   "why": "US4000050A lists the endo and exo propanol as two compounds. Side chain endo. OPSIN cannot read this word here; the R*/S* labels were matched to it from the 3D geometry (controls: norborneols, beta-santalol, decalins). Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1).",
+   "reading_v1_0": "2-methyl-3-methylene-alpha-(1-methylethenyl)bicyclo[2.2.1]heptane-2-propanol",
+   "why_v1_0": "US4000050A prints both the endo and exo propanol 18 times; endo/exo not expressed, so the two names merge (flat). Approved by Ivan 2026-10-03 (readings table of that date)"
   },
   {
    "id": "S7",
    "raw": "2-methyl-3-methylene-alpha(1-methylethenyl) bicyclo-(2.2.1) heptane-2-exo-propanol",
-   "reading": "2-methyl-3-methylene-alpha-(1-methylethenyl)bicyclo[2.2.1]heptane-2-propanol",
-   "why": "US4000050A prints both the endo and exo propanol 18 times; endo/exo not expressed, so the two names merge (flat). Approved by Ivan 2026-10-03 (readings table of that date)"
+   "reading": "1-[2-[(1R*,2S*,4S*)-2-methyl-3-methylidenebicyclo[2.2.1]heptan-2-yl]ethyl]-2-methylprop-2-en-1-ol",
+   "why": "US4000050A lists the endo and exo propanol as two compounds. Side chain exo. OPSIN cannot read this word here; the R*/S* labels were matched to it from the 3D geometry (controls: norborneols, beta-santalol, decalins). Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1).",
+   "reading_v1_0": "2-methyl-3-methylene-alpha-(1-methylethenyl)bicyclo[2.2.1]heptane-2-propanol",
+   "why_v1_0": "US4000050A prints both the endo and exo propanol 18 times; endo/exo not expressed, so the two names merge (flat). Approved by Ivan 2026-10-03 (readings table of that date)"
   },
   {
    "id": "S8",
    "raw": "3-Normethyldihydro-B-santalol",
-   "reading": "2-methylene-3-(4-methyl-5-hydroxypentyl)bicyclo[2.2.1]heptane",
-   "why": "US3673261A defines '3-normethyldihydro-B-santalol' with exactly this bicyclic name (exo dropped, flat). Approved by Ivan 2026-10-03 (readings table of that date)"
+   "reading": "2-methyl-5-[(1R*,2S*,4S*)-3-methylidenebicyclo[2.2.1]heptan-2-yl]pentan-1-ol",
+   "why": "US3673261A defines '3-normethyldihydro-B-santalol' with exactly this bicyclic name; side chain exo. OPSIN cannot read this word here; the R*/S* labels were matched to it from the 3D geometry (controls: norborneols, beta-santalol, decalins). Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1).",
+   "reading_v1_0": "2-methylene-3-(4-methyl-5-hydroxypentyl)bicyclo[2.2.1]heptane",
+   "why_v1_0": "US3673261A defines '3-normethyldihydro-B-santalol' with exactly this bicyclic name (exo dropped, flat). Approved by Ivan 2026-10-03 (readings table of that date)"
   },
   {
    "id": "S9",
@@ -485,15 +491,19 @@
    "id": "S43",
    "strength": "S",
    "raw": "Cis-4a,5,6,7,8,8a-hexahydro-3,4a5,5,8apentamethyl-2( lH)-naphthalenone",
-   "reading": "4a,5,6,7,8,8a-hexahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone",
-   "why": "US3914314A prints 'cis-4a,5,6,7,8,8a-hexahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone'; cis dropped (flat). Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "reading": "cis-4a,5,6,7,8,8a-hexahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone",
+   "why": "US3914314A prints 'cis-4a,5,6,7,8,8a-hexahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone'; same compound as the cleanly printed name in the related patent. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1).",
+   "reading_v1_0": "4a,5,6,7,8,8a-hexahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone",
+   "why_v1_0": "US3914314A prints 'cis-4a,5,6,7,8,8a-hexahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone'; cis dropped (flat). Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
   },
   {
    "id": "S44",
-   "strength": "S",
+   "strength": "M",
    "raw": "cis-5-phenyl-3-methyl-2-penten-1-oic acid nitrile",
-   "reading": "3-methyl-5-phenylpent-2-enenitrile",
-   "why": "US4193934A class naming ('-penten-1-oic acid nitrile' = nitrile); cis dropped. Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "reading": "(2Z)-3-methyl-5-phenylpent-2-enenitrile",
+   "why": "US4193934A class naming (nitrile of the acid); it says the separated cis and trans isomers have different fragrance notes. cis is read along the main chain = Z. The patent does not say which groups it means, so this is a medium reading. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1).",
+   "reading_v1_0": "3-methyl-5-phenylpent-2-enenitrile",
+   "why_v1_0": "US4193934A class naming ('-penten-1-oic acid nitrile' = nitrile); cis dropped. Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
   },
   {
    "id": "S45",
@@ -616,10 +626,12 @@
   },
   {
    "id": "S62",
-   "strength": "S",
+   "strength": "M",
    "raw": "trans-5-phenyl-3-methyl-2-penten-1-oic acid nitrile",
-   "reading": "3-methyl-5-phenylpent-2-enenitrile",
-   "why": "US4193934A class naming; trans dropped. Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "reading": "(2E)-3-methyl-5-phenylpent-2-enenitrile",
+   "why": "US4193934A class naming (nitrile of the acid); it says the separated cis and trans isomers have different fragrance notes. trans is read along the main chain = E. The patent does not say which groups it means, so this is a medium reading. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1).",
+   "reading_v1_0": "3-methyl-5-phenylpent-2-enenitrile",
+   "why_v1_0": "US4193934A class naming; trans dropped. Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
   },
   {
    "id": "S63",
@@ -1389,6 +1401,113 @@
    "raw": "(S)-citronellyl lactate",
    "reading": "3,7-dimethyloct-6-en-1-yl (2S)-2-hydroxypropanoate",
    "why": "US6458987B1 states that (R)/(S) refers to the carbon bearing the CH3 and the ester function, i.e. the lactate carbon, and makes the compound from (S)-methyl lactate. The other carbon of the citronellyl chain is not specified, so flat there. OPSIN put the letter on the citronellyl carbon instead. Approved by Ivan 2026-12-28 (sample of passed rows)"
+  },
+  {
+   "id": "V1",
+   "strength": "S",
+   "raw": "(3R,5Z)-methyl-cyclopentadec-5-en-1-one",
+   "reading": "(3R,5Z)-3-methylcyclopentadec-5-en-1-one",
+   "why": "US20160340606A1 writes (3R,5Z)-methyl-cyclopentadec-5-en-1-one for the isomer it elsewhere calls (R,Z)-3-methyl-cyclopentadec-5-en-1-one; '3R' is the position of the methyl. OPSIN had put the methyl on C2. PubChem CID 11356813. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V2",
+   "strength": "S",
+   "raw": "2-methyl-5(2-exo-methyl-3-methylene-bicyclo(2.2.1)-hept-2-yl)-3-penten-2-ol",
+   "reading": "2-methyl-5-[(1R*,2R*,4S*)-2-methyl-3-methylidenebicyclo[2.2.1]heptan-2-yl]pent-3-en-2-ol",
+   "why": "US4000050A lists the exo and the endo compound separately, each with its own drawing and odor. Here the methyl is exo, so the side chain is endo. OPSIN cannot read this word here; the R*/S* labels were matched to it from the 3D geometry (controls: norborneols, beta-santalol, decalins). Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V3",
+   "strength": "S",
+   "raw": "2-methyl-5-(2-endo-methyl-3-methylene-bicyclo(2.2.1)-hept-2-yl)-3-penten-2-ol",
+   "reading": "2-methyl-5-[(1R*,2S*,4S*)-2-methyl-3-methylidenebicyclo[2.2.1]heptan-2-yl]pent-3-en-2-ol",
+   "why": "US4000050A lists the exo and the endo compound separately, each with its own drawing and odor. Here the methyl is endo, so the side chain is exo. OPSIN cannot read this word here; the R*/S* labels were matched to it from the 3D geometry (controls: norborneols, beta-santalol, decalins). Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V4",
+   "strength": "S",
+   "raw": "2- methylene-3-exo(4-methyl-5 -hydroxypentyl)bicyclo[2.2.1]- heptane",
+   "reading": "2-methyl-5-[(1R*,2S*,4S*)-3-methylidenebicyclo[2.2.1]heptan-2-yl]pentan-1-ol",
+   "why": "US3673261A: side chain exo. OPSIN cannot read this word here; the R*/S* labels were matched to it from the 3D geometry (controls: norborneols, beta-santalol, decalins). Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V5",
+   "strength": "S",
+   "raw": "4a,5,6,7,8,8a-hexahydro-3,4a,8,8a-tetramethyl-1(4H)-trans-naphthalenone",
+   "reading": "(4aR*,8aS*)-3,4a,8,8-tetramethyl-4a,5,6,7,8,8a-hexahydronaphthalen-1(4H)-one",
+   "why": "US5114915A prints '3,4a,8,8a-tetramethyl' once, in the odor paragraph; this is a misprint for '3,4a,8,8-tetramethyl'. Example 3 prepares the 8,8 compound and refers to that paragraph for its odor; the patent defines trans by the 4a-methyl against the hydrogen at 8a, so 8a carries no methyl; the 13C spectrum has a CH at 61.6 ppm. Pointed out by an outside check, 2026-12-28. trans is the ring fusion. Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V6",
+   "strength": "S",
+   "raw": "4a,5,6,7,8,8a-hexahydro-4a,8,8-trimethyl-1(4H)-trans-naphthalenone",
+   "reading": "(4aR*,8aS*)-4a,8,8-trimethyl-4a,5,6,7,8,8a-hexahydronaphthalen-1(4H)-one",
+   "why": "US5114915A: trans is the ring fusion (4a-methyl against 8a). Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V7",
+   "strength": "S",
+   "raw": "Cis-3,4,4a,5,6,7,8,8a-octahydro-2,4a,8,8,8a-pentamethyl-1(2H)-naphthalenone",
+   "reading": "(4aR*,8aR*)-2,4a,8,8,8a-pentamethyl-3,4,4a,5,6,7,8,8a-octahydronaphthalen-1(2H)-one",
+   "why": "cis is the ring fusion (4a-methyl and 8a-methyl on one side); the compound is made from thujopsene. C2 is not stated. Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V8",
+   "strength": "S",
+   "raw": "Cis-3,4,4a,5,6,7,8,8a-octahydro-3,4a,5,5,8 a-pentamethyl-2( lH)-naphthalenone",
+   "reading": "(4aR*,8aR*)-3,4a,5,5,8a-pentamethyl-3,4,4a,5,6,7,8,8a-octahydronaphthalen-2(1H)-one",
+   "why": "cis is the ring fusion (4a-methyl and 8a-methyl on one side); the compound is made from thujopsene. C3 is not stated. Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V9",
+   "strength": "S",
+   "raw": "Cis-3,4,4a,5,6,7,8,8a-octahydro-3,4a,5,5,8a-pentamethyl-2(1H)-naphthalenone",
+   "reading": "(4aR*,8aR*)-3,4a,5,5,8a-pentamethyl-3,4,4a,5,6,7,8,8a-octahydronaphthalen-2(1H)-one",
+   "why": "cis is the ring fusion (4a-methyl and 8a-methyl on one side); the compound is made from thujopsene. C3 is not stated. Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V10",
+   "strength": "S",
+   "raw": "Cis-decahydro-1,2-epoxy-2,4a,8,8,8a-pentamethylnaphthalene",
+   "reading": "(4aR*,8aR*)-1,2-epoxy-2,4a,8,8,8a-pentamethyldecahydronaphthalene",
+   "why": "cis is the ring fusion (4a-methyl and 8a-methyl on one side); the compound is made from thujopsene. The side of the epoxide is not stated. Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V11",
+   "strength": "M",
+   "raw": "cis-3,7-dimethylocta-3,6-dienoic acid",
+   "reading": "(3Z)-3,7-dimethylocta-3,6-dienoic acid",
+   "why": "US4496476A: cis read along the main chain, which is Z. PubChem CID 15109116. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V12",
+   "strength": "S",
+   "raw": "cis-4-isopropyl-1-methylcyclohexylmethanol",
+   "reading": "(1s,4s)-[1-methyl-4-(propan-2-yl)cyclohexyl]methanol",
+   "why": "US20090182177A1: cis is the CH2OH against the isopropyl. The patent's own 13C data agree: CH2OH 67.6 ppm in the cis (axial), 75.1 ppm in the trans compound (equatorial). OPSIN has no name for this ring stereo, so the structure is given directly; InChIKey from the InChI library inside OPSIN 2.9.0, tested on cis- and trans-4-isopropenylcyclohexylmethanol. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1).",
+   "smiles": "C[C@]1(CO)CC[C@@H](C(C)C)CC1",
+   "inchikey": "HLBNRIHXRINLIY-PHIMTYICSA-N"
+  },
+  {
+   "id": "V13",
+   "strength": "S",
+   "raw": "Cis-6,6a,7,8,9,9a-hexahydro-7,7,8,9,9-pentamethyl-5H-cyclopenta[H]quinazoline",
+   "reading": "(6aR*,9aS*)-7,7,8,9,9-pentamethyl-6,6a,7,8,9,9a-hexahydro-5H-cyclopenta[h]quinazoline",
+   "why": "US20120207697A1, Formula VI: cis ring fusion (H6a and H9a on one side), told apart from the trans compound by NMR. C8 is not stated. Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V14",
+   "strength": "S",
+   "raw": "trans-6,6a,7,8,9,9a-hexahydro-7,7,8,9,9-pentamethyl-5H-cyclopenta[H]quinazoline",
+   "reading": "(6aR*,9aR*)-7,7,8,9,9-pentamethyl-6,6a,7,8,9,9a-hexahydro-5H-cyclopenta[h]quinazoline",
+   "why": "US20120207697A1, Formula VII: trans ring fusion (H6a and H9a on opposite sides), told apart from the cis compound by NMR. C8 is not stated. Relative configuration only: it is drawn as one enantiomer, because the patent does not say which. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
+  },
+  {
+   "id": "V15",
+   "strength": "S",
+   "raw": "trans-2-ethylidene-cis-3-hexenal",
+   "reading": "(2E,3Z)-2-ethylidenehex-3-enal",
+   "why": "US4107217A says it in words: the methyl is trans to the carbonyl group, and the hexenal double bond is cis. PubChem CID 88718217. v1.0.1, 2026-12-28 (Ivan: prepare v1.0.1)."
   }
  ]
 }

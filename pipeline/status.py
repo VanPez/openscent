@@ -96,7 +96,8 @@ STRUCT = ROOT / "corpus" / "structures" / "names.jsonl"          # structures.py
 STRUCT_PC = ROOT / "corpus" / "structures" / "pubchem-names.json"  # Hetzner stage 2: also holds CID InChIKeys
 SMILES_CACHE = ROOT / "corpus" / "raw-pubchem" / "smiles.json"
 # structures.py trust classes whose structure is safe to MERGE two names on.
-MERGE_TRUST = {"verbatim", "pubchem", "repaired+witness", "rewritten", "flat"}
+# "flat" (stereo words OPSIN could not read) was on this list in v1.0 and merged isomers; taken off for v1.0.1.
+MERGE_TRUST = {"verbatim", "pubchem", "repaired+witness", "rewritten"}
 BAR = 30
 N_TAGS = 67
 

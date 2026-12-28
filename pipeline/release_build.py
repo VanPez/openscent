@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-release_build.py — the v1.0 release export: the CC0 corpus as flat, self-describing files.
+release_build.py — the release export (v1.0.1 now; v1.0 is frozen and published): the CC0 corpus as flat, self-describing files.
 
-    python3 pipeline/release_build.py                 # writes release/v1.0/ (refuses if it exists)
+    python3 pipeline/release_build.py                 # writes release/v1.0.1/ (refuses if it exists; never release/v1.0)
     python3 pipeline/release_build.py --out DIR [--force]
-    python3 pipeline/release_build.py --final --force # the freeze: version 1.0, no '(candidate)'; clean tree only
+    python3 pipeline/release_build.py --final --force # the freeze: no '(candidate)'; clean tree only
 
 Offline. Reads the same files status.py reads and counts the same way (it imports
 status.py's own loaders and re-applies its row rules); it then RUNS status.py and refuses to
@@ -41,6 +41,8 @@ S = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(S)
 
 N_TAGS, BAR = S.N_TAGS, S.BAR
+VERSION = "1.0.1"
+FROZEN = ("v1.0",)          # published on Zenodo: this script must never write there again
 # US patents are not government works; USPTO: "the text and drawings of a patent are typically not subject to
 # copyright restrictions" (limited exceptions: 37 CFR 1.71(d)-(e), 1.84(s)). Checked 2026-10-31.
 PATENT_LICENCE = "https://www.uspto.gov/terms-use-uspto-websites"
@@ -64,12 +66,14 @@ def sha256(p: pathlib.Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "release" / "v1.0"))
+    ap.add_argument("--out", default=str(ROOT / "release" / f"v{VERSION}"))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--final", action="store_true",
-                    help="the freeze: version '1.0' and no '(candidate)' in the README; refuses unless the tree is clean")
+                    help="the freeze: no '(candidate)' in the README; refuses unless the tree is clean")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
+    if out.resolve() in {(ROOT / "release" / f).resolve() for f in FROZEN}:
+        sys.exit(f"{out} is a published release and is not rewritten, not even with --force")
     if a.final:      # checked before anything is written; the output folder itself is left out, as below
         try:
             spec = [f":(exclude){out.resolve().relative_to(ROOT)}"]
@@ -329,7 +333,7 @@ def main() -> int:
               "terms_at_bar": len(at_bar), "terms_total": N_TAGS, "unmapped_descriptor_pairs_skipped": sum(unmapped.values())}
     print(json.dumps(counts, indent=1))
 
-    (out / "README.md").write_text((README if not a.final else README.replace("v1.0 (candidate)", "v1.0", 1)).format(
+    (out / "README.md").write_text((README if not a.final else README.replace(f"v{VERSION} (candidate)", f"v{VERSION}", 1)).format(
         molecules=len(mrows), with_structure=n_ik, name_only=n_none, direct=n_direct, hand=n_hand, conn=n_conn,
         evidence=len(erows), at_bar=len(at_bar), n_tags=N_TAGS, bar=BAR, at_bar_list=", ".join(at_bar),
         types="; ".join(f"{k} {v}" for k, v in sorted(by_type.items())), retired=retired,
@@ -357,7 +361,7 @@ def main() -> int:
     except ValueError:
         outspec = []
     dirty = git("status", "--porcelain", "--untracked-files=no", "--", ".", *outspec)
-    manifest = {"version": "1.0" if a.final else "1.0-candidate", "built_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+    manifest = {"version": VERSION if a.final else VERSION + "-candidate", "built_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 "git_head": head, "tracked_files_modified_at_build": (len(dirty.splitlines()) if dirty is not None else None),
                 "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
                 "counts": counts, "terms_at_bar": at_bar,
@@ -371,7 +375,7 @@ def main() -> int:
     return 0
 
 
-README = """# OpenScent v1.0 (candidate) — the corpus as flat files
+README = """# OpenScent v1.0.1 (candidate) — the corpus as flat files
 
 **CC0 1.0.** A structure–odour corpus built only from public-domain sources: United States patent text and
 United States government databases (HSDB, CAMEO Chemicals, OSHA, NIOSH) read through PubChem. Every descriptor
@@ -395,6 +399,22 @@ it or differ in case.
 - **{at_bar} of {n_tags} vocabulary terms** reach {bar} molecules: {at_bar_list}.
 - Evidence rows by source type: {types}.
 
+## What changed from v1.0
+
+No quote, name or descriptor was added or removed; only structures changed. The evidence rows are the same {evidence}.
+
+- **Isomers that v1.0 stored as one molecule are now separate.** Four pairs: the cis and trans quinazoline of
+  US20120207697A1 (musk; amber), the exo and endo pentenol of US4000050A, the exo and endo propanol of US4000050A, and the
+  cis and trans nitrile of US4193934A (fruity; citrus). For the quinazoline and the nitrile, names that state no isomer keep
+  the unspecified structure as a third molecule.
+- **Fifteen names had been read without some or all of the stereochemistry they state; it is now included.** Two of them also had a
+  methyl group on the wrong carbon: `(3R,5Z)-methyl-cyclopentadec-5-en-1-one`, and the `3,4a,8,8a-tetramethyl` naphthalenone of
+  US5114915A, a misprint in the patent for `3,4a,8,8-tetramethyl`.
+- **One compound that was counted twice is now one** (US3914314A and a related patent, the cis hexahydro-pentamethyl-naphthalenone).
+- Where a patent gives only a relative configuration (cis, trans, exo, endo), the structure is drawn as one of the two
+  mirror images, because an InChIKey cannot say "relative". Do not read an absolute configuration from it.
+- The column `molecules_v1_0` in `tags.tsv` keeps its name so that existing scripts work; it holds the counts of this version.
+
 ## Definitions
 
 - **A molecule is a distinct full InChIKey, stereochemistry kept** (enantiomers can smell different). It is not a
@@ -404,9 +424,9 @@ it or differ in case.
 - **`molecule_id`** is the InChIKey, or `name:<text>` for the molecules without a definite structure.
 - **`structure_basis`**: `pubchem-cid` (PubChem record of the row's compound identifier), `opsin-verbatim` (OPSIN
   read the span as extracted), `pubchem-name` (PubChem name match), `ocr-repair-witnessed`, `rewritten`
-  (hand-authorised reading), `flat-stereo` (stereo descriptors not readable, so no stereochemistry).
+  (hand-authorised reading). `flat-stereo` was used in v1.0 only.
   **`structure_strength`**: `direct` when at least one basis is `pubchem-cid`, `opsin-verbatim` or `pubchem-name`;
-  `hand-derived` when it rests only on the other three; `none` otherwise. Counting only `direct` structures changes
+  `hand-derived` when it rests only on the other two; `none` otherwise. Counting only `direct` structures changes
   the number of terms at the bar (see the paper's Limitations).
 - **`tag`** is one of the {n_tags} vocabulary terms; `descriptor_span` is the verbatim word that was mapped to it by
   the human-written table `ontology/odor_terms.tsv` (listed per term in `tags.tsv`). Descriptor words with no entry
@@ -424,8 +444,10 @@ it or differ in case.
 
 - The {name_only} {mol_it[0]} without a structure cannot be used for structure work; {mol_it[1]} kept because {mol_it[2]}
   descriptor evidence is valid and counted by `status.py`.
-- {hand} molecules have a hand-derived structure only (a rewrite, an OCR repair or a stereo-free reading). The
+- {hand} molecules have a hand-derived structure only (a rewrite or an OCR repair). The
   readings are in `corpus/structures/`; question them first if a structure looks wrong.
+- Some hand-made readings still leave out stereochemistry that the name states (for example `(E)-α-damascone`). They are
+  less specific than the name; the reason is stored with each reading.
 - Patent text carries OCR errors; spans are verbatim, so `molecule_span` can be misspelt while the molecule is right.
 - The review queue was screened by a model after batch adjudication; rows it screened out were **left undecided, not
   rejected, and have not been read by a human**. Their absence is a recall limit, not a judgement.
