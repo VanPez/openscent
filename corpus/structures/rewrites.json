@@ -644,17 +644,17 @@
   },
   {
    "id": "M66",
-   "strength": "M",
+   "strength": "S",
    "raw": "(R)-dihydrocitronellyl lactate",
-   "reading": "3,7-dimethyloctyl 2-hydroxypropanoate",
-   "why": "dihydrocitronellyl = 3,7-dimethyloctyl; (R) dropped (flat). Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "reading": "3,7-dimethyloctyl (2R)-2-hydroxypropanoate",
+   "why": "US6458987B1 states that (R)/(S) refers to the carbon bearing the CH3 and the ester function, i.e. the lactate carbon, and makes the compound from (R)-methyl lactate. The other carbon of the dihydrocitronellyl chain is not specified, so flat there. Replaces the flat reading of 2026-10-03, which dropped the letter and merged the (R) and (S) compounds. Approved by Ivan 2026-12-28 (sample of passed rows)"
   },
   {
    "id": "M67",
-   "strength": "M",
+   "strength": "S",
    "raw": "(S)-dihydrocitronellyl lactate",
-   "reading": "3,7-dimethyloctyl 2-hydroxypropanoate",
-   "why": "dihydrocitronellyl = 3,7-dimethyloctyl; (S) dropped (flat). Approved by Ivan 2026-10-03 (strong and medium groups of the readings table of that date)"
+   "reading": "3,7-dimethyloctyl (2S)-2-hydroxypropanoate",
+   "why": "US6458987B1 states that (R)/(S) refers to the carbon bearing the CH3 and the ester function, i.e. the lactate carbon, and makes the compound from (S)-methyl lactate. The other carbon of the dihydrocitronellyl chain is not specified, so flat there. Replaces the flat reading of 2026-10-03, which dropped the letter and merged the (R) and (S) compounds. Approved by Ivan 2026-12-28 (sample of passed rows)"
   },
   {
    "id": "M68",
@@ -1375,6 +1375,20 @@
    "raw": "2-Butenyl-2-ethyl-5-methyl-hex-4-enal",
    "reading": "2-(but-1-en-1-yl)-2-ethyl-5-methylhex-4-enal",
    "why": "US4010207A Example IV makes it from 2-ethylhex-2-enal and prenyl chloride with base, which leaves a 1-butenyl group on C2. This confirms the reading OPSIN had chosen by itself. Flat. Approved by Ivan 2026-12-27 (row review)"
+  },
+  {
+   "id": "R16",
+   "strength": "S",
+   "raw": "(R)-citronellyl lactate",
+   "reading": "3,7-dimethyloct-6-en-1-yl (2R)-2-hydroxypropanoate",
+   "why": "US6458987B1 states that (R)/(S) refers to the carbon bearing the CH3 and the ester function, i.e. the lactate carbon, and makes the compound from (R)-methyl lactate. The other carbon of the citronellyl chain is not specified, so flat there. OPSIN put the letter on the citronellyl carbon instead. Approved by Ivan 2026-12-28 (sample of passed rows)"
+  },
+  {
+   "id": "R17",
+   "strength": "S",
+   "raw": "(S)-citronellyl lactate",
+   "reading": "3,7-dimethyloct-6-en-1-yl (2S)-2-hydroxypropanoate",
+   "why": "US6458987B1 states that (R)/(S) refers to the carbon bearing the CH3 and the ester function, i.e. the lactate carbon, and makes the compound from (S)-methyl lactate. The other carbon of the citronellyl chain is not specified, so flat there. OPSIN put the letter on the citronellyl carbon instead. Approved by Ivan 2026-12-28 (sample of passed rows)"
   }
  ]
 }

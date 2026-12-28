@@ -53,10 +53,10 @@ else in this repo, including here, if it disagrees.
 ```
 5,346 US patents        CPC C11B 9/00 (/low subtree) + A61Q 13/00, priority 2001+
 4,676 candidate rows    extracted, one per molecule+descriptor sentence
-2,306 decided by hand   1,123 approve (44 later retired whole, others in part) · 1,181 reject · 2 skip
+2,306 decided by hand   1,123 approve (48 later retired whole, others in part) · 1,181 reject · 2 skip
    22 of 67 tags        at the 30-molecule bar
 1,610 molecules         by structure: 844 from patents, 791 from US-government databases, 25 in both
-4,079 evidence rows     2,411 from patents, 1,668 from the databases
+4,073 evidence rows     2,405 from patents, 1,668 from the databases
 ```
 
 The flat files are in [`release/v1.0/`](release/v1.0/README.md): a **candidate**, not yet tagged as the
@@ -72,7 +72,7 @@ less likely there. **These rows were extracted by rule, not approved one by one 
 `reports/pubchem-source.md`.
 
 **Every row was re-read on 2026-12-27.** Eight AI readers judged all 4,345 rows of the candidate separately; the 243
-quotes they flagged were read again and the author decided on the resulting list. 262 rows were retired and 28
+quotes they flagged were read again and the author decided on the resulting list. 266 rows were retired and 28
 moved to a corrected structure, each with its reason in `corpus/`. Two tags fell below the bar (`acid`,
 `aldehydic`). Rows the readers passed were not read a second time, so some errors may remain.
 

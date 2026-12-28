@@ -9,13 +9,13 @@
 % (it adds the entries this draft cites to the template's three).
 %
 % FIGURES COMPUTED 2026-12-27 from pipeline/status.py and release/v1.0 (candidate, not frozen):
-%   1,610 molecules; 1,609 with a structure; 1,572 by connectivity; 1 name-only; 22 of 67
-%   terms (list); 24 / 1,726 by name text; near-bar terms; 4,079 evidence rows by source
-%   type and molecules per source (2,386 / 16 / 9; HSDB 926 / 607; CAMEO 383 / 357;
+%   1,610 molecules; 1,609 with a structure; 1,571 by connectivity; 1 name-only; 22 of 67
+%   terms (list); 24 / 1,725 by name text; near-bar terms; 4,073 evidence rows by source
+%   type and molecules per source (2,380 / 16 / 9; HSDB 926 / 607; CAMEO 383 / 357;
 %   OSHA 186 / 172; NIOSH 173 / 161); 844 patent-side and 791 database molecules, 25 in
-%   both; 566 patent documents; 2,158 distinct quotes; 1,429 direct / 180 hand-derived
-%   structures; 20 terms on direct structures; 46 + 124 retired rows; 2,370 undecided rows;
-%   3D conformers for 1,495 of 1,609; the re-read (4,345 rows, 266 retired, 28 moved);
+%   both; 565 patent documents; 2,156 distinct quotes; 1,426 direct / 183 hand-derived
+%   structures; 20 terms on direct structures; 48 + 124 retired rows; 2,370 undecided rows;
+%   3D conformers for 1,491 of 1,609; the re-read (4,345 rows, 266 retired, 28 moved);
 %   585 of 926 HSDB rows with a possibly copyrighted citation.
 % CARRIED (one-time measurements, not re-derived): 5,346 documents; the Physical
 % Description measurement (2,923 / 72 %); the structural-signal analysis (648 compounds,
@@ -72,9 +72,9 @@
     }
     \AbstractPart{Data description}{
       Release v1.0 holds 1{,}610 molecules, 1{,}609 of them with a structure (SMILES and
-      full InChIKey), and 4{,}079 evidence rows, each pairing a molecule with a term of a
+      full InChIKey), and 4{,}073 evidence rows, each pairing a molecule with a term of a
       67-term odour vocabulary and quoting the verbatim sentence it comes from. Sources are
-      United States patent text (2{,}411 rows, each decided by a person against written
+      United States patent text (2{,}405 rows, each decided by a person against written
       rules) and four United States government databases read through PubChem (HSDB, CAMEO
       Chemicals, OSHA, NIOSH; 1{,}668 rows extracted by rule). Twenty-two of the 67 terms
       are carried by at least 30 molecules. Every row names its source document and licence
@@ -115,12 +115,12 @@ trusted.
 \subsection{Sources}
 
 Patent text came from 5{,}346 United States documents in the classification groups
-C11B~9/00 and A61Q~13/00; accepted rows cite 566 of them. Non-US documents were excluded
+C11B~9/00 and A61Q~13/00; accepted rows cite 565 of them. Non-US documents were excluded
 throughout. Database records came from the Hazardous Substances Data Bank (HSDB), CAMEO
 Chemicals, OSHA and NIOSH, all United States government works. Excluded on licence
 grounds: sources derived from Good Scents or Leffingwell; patent sentences that relay the
 wording of a copyrighted reference work (Arctander, Fenaroli, Good Scents, and Bauer,
-Garbe and Surburg; 46 accepted rows retired); and descriptions from the Joint FAO/WHO Expert Committee on Food Additives (CC
+Garbe and Surburg; 48 accepted rows retired); and descriptions from the Joint FAO/WHO Expert Committee on Food Additives (CC
 BY-NC-SA 3.0 IGO), which make up about 72\,\% of the 2{,}923 odour attributions under
 PubChem's \emph{Physical Description} heading.
 
@@ -139,7 +139,7 @@ little: 844 molecules come from patents and 791 from the databases, 25 from both
 File & One line per & Lines \\
 \midrule
 \texttt{molecules.tsv} & distinct molecule & 1{,}610 \\
-\texttt{evidence.tsv} & molecule--descriptor pair, with quote and source & 4{,}079 \\
+\texttt{evidence.tsv} & molecule--descriptor pair, with quote and source & 4{,}073 \\
 \texttt{tags.tsv} & vocabulary term, with its surface forms & 67 \\
 \texttt{manifest.json} & counts, input checksums, git commit & --- \\
 \bottomrule
@@ -154,7 +154,7 @@ File & One line per & Lines \\
 \toprule
 Source & How a row was decided & Rows & Molecules \\
 \midrule
-US patents, one sentence & by a person, against written rules & 2{,}386 & 835 \\
+US patents, one sentence & by a person, against written rules & 2{,}380 & 835 \\
 US patents, two sentences & by a person; the reference resolved by a person & 16 & 6 \\
 US patents, targeted search & by a person & 9 & 5 \\
 HSDB & extracted by rule; span checked against the quote & 926 & 607 \\
@@ -162,7 +162,7 @@ CAMEO Chemicals & as HSDB & 383 & 357 \\
 OSHA & as HSDB & 186 & 172 \\
 NIOSH & as HSDB & 173 & 161 \\
 \midrule
-All & & 4{,}079 & 1{,}610 \\
+All & & 4{,}073 & 1{,}610 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -170,7 +170,7 @@ All & & 4{,}079 & 1{,}610 \\
 Each evidence row gives the molecule identifier, the verbatim molecule span and descriptor
 span, the term the descriptor maps to, the quote (and, for two-sentence rows, the preceding
 sentence), the source type and identifier, every patent document carrying the same
-sentence, the licence basis and how the row was decided. The rows quote 2{,}158 distinct
+sentence, the licence basis and how the row was decided. The rows quote 2{,}156 distinct
 sentences. Each molecule row gives the InChIKey and its connectivity block, a label,
 SMILES, the structure basis and strength, the terms, the counts of evidence rows and
 documents, the name spellings and PubChem compound identifiers.
@@ -205,13 +205,13 @@ are retired, for this and for earlier findings. Retired rows stay in the reposit
 its reason, and are not in the release.
 
 A molecule is a distinct full InChIKey \cite{heller2015inchi} with stereochemistry kept,
-because enantiomers can differ in odour; by connectivity alone the 1{,}609 structures are 1{,}572. Patent names were resolved to structures with OPSIN \cite{lowe2011opsin} and PubChem,
+because enantiomers can differ in odour; by connectivity alone the 1{,}609 structures are 1{,}571. Patent names were resolved to structures with OPSIN \cite{lowe2011opsin} and PubChem,
 with witnessed OCR repairs and hand-authorised rewrites that each carry a stored reason; the
 span in the row is never altered. The \texttt{structure\_strength} column records the
-result: 1{,}429 structures are \emph{direct} (the name parsed as written or matched in
-PubChem, or the row's own compound identifier) and 180 \emph{hand-derived} (a rewrite, an OCR
+result: 1{,}426 structures are \emph{direct} (the name parsed as written or matched in
+PubChem, or the row's own compound identifier) and 183 \emph{hand-derived} (a rewrite, an OCR
 repair or a stereochemistry-free reading). Two names merge into one molecule only when the
-structure is trusted. Counted by name text instead, the corpus would hold 1{,}726 names and 24 terms at the bar; identity by structure removes OCR spellings and spacing variants of one
+structure is trusted. Counted by name text instead, the corpus would hold 1{,}725 names and 24 terms at the bar; identity by structure removes OCR spellings and spacing variants of one
 compound.
 
 \subsection{FAIR-ification}
@@ -223,7 +223,7 @@ identifiers; the files are plain TSV and JSON with documented columns. Reusable:
 CC0~1.0 and the code Apache-2.0; every row carries its source identifier, licence basis and
 decision route, so a challenge to one source removes the affected rows rather than
 invalidating the corpus \cite{wilkinson2016fair}. A browsable page lists every molecule with
-its quotes, a scent map and, for 1{,}495 of the 1{,}609 structures, PubChem's 3D conformer.
+its quotes, a scent map and, for 1{,}491 of the 1{,}609 structures, PubChem's 3D conformer.
 The release is also to be published as tokens on the GenesisL1 blockchain, one per molecule
 with a structure; that is a mirror, and the Zenodo archive is the reference copy.
 
@@ -245,7 +245,9 @@ undecided patent rows were read only by a model screen, whose miss rate is bound
 6\,\% \cite{pezzini_methods}. Counting only \emph{direct} structures gives 20 terms at the bar (\emph{amber} and \emph{animalic} fall below). One molecule has no definite
 structure and is identified by name text. Patent text is OCR output: spans are verbatim, so
 a molecule span can be misspelt while the molecule is right. Database rows were not decided
-one by one by a person. The rows that the re-read passed were not read a second time, and the
+one by one by a person. Of the 3{,}737 rows that the
+re-read passed without a flag, a random 400 were read once more by the model: 2 were clearly wrong (0.5\,\%, 95\,\%
+confidence interval 0.1--1.8\,\%) and both errors are corrected here. The others were not read a second time, and the
 list of errors it found was drawn up by the model, so some errors will remain. HSDB summarises
 published literature: 585 of its 926 rows cite a work that may be copyrighted. They are kept
 as short factual phrases; four quotes in the style of a perfumery reference book were retired. The structural-signal analysis covers 648 HSDB compounds and
