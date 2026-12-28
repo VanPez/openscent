@@ -14,7 +14,7 @@ Three artifacts, one build:
 
 | | What | Status |
 |---|---|---|
-| **Corpus** | molecule → odour-tag assertions, each backed by a verbatim quote from a public-domain source | **v1.0 candidate, not frozen — 1,609 molecules, 22 of 67 tags at ≥30** |
+| **Corpus** | molecule → odour-tag assertions, each backed by a verbatim quote from a public-domain source | **v1.0, frozen 2026-12-28 — 1,609 molecules, 22 of 67 tags at ≥30** |
 | **Model** | one-vs-rest GBDT per tag (GL1F), inference by `eth_call`, no state change | not started |
 | **Paper** | first permissively-licensed odour corpus; verifiable SMILES→prediction path | data and methods papers drafted, not submitted |
 
@@ -59,8 +59,8 @@ else in this repo, including here, if it disagrees.
 4,064 evidence rows     2,400 from patents, 1,664 from the databases
 ```
 
-The flat files are in [`release/v1.0/`](release/v1.0/README.md): a **candidate**, not yet tagged as the
-frozen release.
+The flat files are in [`release/v1.0/`](release/v1.0/README.md): the **frozen v1.0 release**
+(tag `v1.0`, 2026-12-28). Corrections go into a later version, never into this one.
 
 **The human-review queue is worked out.** By the review page's own rule, none of the 2,370 undecided rows
 is productive. They were screened by a model and left undecided, not rejected; a person has not read them.
@@ -74,7 +74,8 @@ less likely there. **These rows were extracted by rule, not approved one by one 
 **Every row was re-read on 2026-12-27.** Eight AI readers judged all 4,345 rows of the candidate separately; the 243
 quotes they flagged were read again and the author decided on the resulting list. 266 rows were retired and 28
 moved to a corrected structure, each with its reason in `corpus/`. Two tags fell below the bar (`acid`,
-`aldehydic`). Rows the readers passed were not read a second time, so some errors may remain.
+`aldehydic`). A random 400 of the rows that passed were
+read once more on 2026-12-28: 2 were clearly wrong (0.5 %, 95 % interval 0.1-1.8 %) and are corrected. Some errors will remain.
 
 **Filter precision ≈0.2**, established two independent ways (blind sampling, and back-solved across
 the reviewed queue). The filter is a deliberately wide sieve, so precision here is *review cost*,
@@ -95,7 +96,7 @@ patent-side molecule name (for the 16 two-sentence rows, in the sentence before)
 molecule comes from its PubChem compound ID instead: the quote is often the odour clause alone, so the
 name can be absent from it. Nothing is generated or paraphrased.
 
-**Next:** freeze v1.0. Sources are exhausted for the tags nearest the bar.
+**Next:** a Zenodo deposit with a DOI, then the two papers. Sources are exhausted for the tags nearest the bar.
 
 ### Measured findings worth knowing
 

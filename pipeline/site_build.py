@@ -435,7 +435,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
   corpus. The corpus itself ships as CC0 data files (molecule → tag rows, each with its source quote and location).
   Descriptors from manufacturers or retailers are <b>not</b> used unless the rights holder has given written permission
   (so far: Olfatorium, under CC BY 4.0); those words appear in a separate, labelled, credited section and are counted
-  apart from the patent-derived figures. <b>On-chain:</b> OpenScent is a GenesisL1 project. Once frozen, the corpus will also be
+  apart from the patent-derived figures. <b>On-chain:</b> OpenScent is a GenesisL1 project. The frozen corpus (v1.0) will also be
   published on the GenesisL1 blockchain as MolNFTs, one token per molecule carrying its odour tags and the quotes behind
   them, so it stays permanently citable and reusable by other applications.</div>
  <p class="tagkey" id="tagkey"></p>

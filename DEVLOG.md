@@ -24,7 +24,7 @@ licensed   136 approved descriptor-word rows (licensed/olfatorium-rows.jsonl; Ol
   w/ licensed 23 of 67  1640 molecules   23 of 67  1601 molecules   26 of 67  1758 names     <- add-on, not v1.0
   next: aldehydic 29 (needs 1) · tobacco 27 (needs 3) · sandalwood 26 (needs 4) · apple 24, anisic 24 (need 6) · grapefruit 22 (needs 8) · leather 20 (needs 10)
 verbatim invariant: clean · review queue: 0 PRODUCTIVE
-release/v1.0: 1,609 molecules, 1,608 with a structure, 1 name-only (Terpineol), 4,064 evidence rows from 2,151 distinct quotes (still "candidate", not tagged)
+release/v1.0: 1,609 molecules, 1,608 with a structure, 1 name-only (Terpineol), 4,064 evidence rows from 2,151 distinct quotes (**FROZEN 2026-12-28, tag `v1.0`**)
 ```
 
 **NOTHING IS STAGED.** All 6 proposals of 09-26 decided; all 5 targeted rows decided.
@@ -256,7 +256,11 @@ Papers: data v0.7, methods v0.5, both on the new figures. Pushed the same evenin
 wrong (0.5 %, 95 % interval 0.1-1.8 %), 2 arguable.** The clear errors and their repeats are fixed: 6 rows retired (caryophyllene acetate, relayed
 from Arctander), 11 rows moved (the (R)/(S) citronellyl and dihydrocitronellyl lactates). Then the 9 arguable
 rows were retired too (Ivan) and Müller's *Riechstoff-Kodex* joined the quoted works. **Now 1,609 molecules, 22 of 67.** Pushed 12-28.
-Next: Ivan's go for the freeze, then as in the 12-13 list.
+
+**2026-12-28, later: v1.0 IS FROZEN (Ivan: "Freeze v1.0"; see the last entry).** Tag `v1.0`, made locally; **the push of the commits and the tag
+waits for Ivan's OK.** `release/v1.0` is not to be rebuilt any more: a correction goes into a new version. Next, in order: (1) push with the tag;
+(2) Ivan deposits it on Zenodo; (3) the DOI into both papers and the README; (4) authorship in both papers; (5) methods paper to ChemRxiv and
+JCIM, the data paper after it. The mint still waits for Mike's contract and script.
 
 **Emails were READY (09-27):** preview live at https://vanpez.github.io/openscent/ (GitHub Pages,
 master /docs), linked in all three drafts, signed Ivan Pezzini. outreach/ and the shop lists
@@ -6907,3 +6911,23 @@ molecule each; the 22 tags at the bar are unchanged. The figures above this sect
 
 - Same kind of model as the first readers, so shared blind spots do not show. A person reading 50-100 rows would be a stronger check.
 - Not covered: the 342 released rows whose quote had been flagged and that stayed after the review.
+
+---
+
+## 2026-12-28, later — v1.0 frozen
+
+Ivan's go after the check sample. Built with `release_build.py --final --force` from a clean tree, then `corpus_page_build.py`, committed, and
+tagged `v1.0` (annotated). The data files are those of the last candidate; only the wording and the manifest changed.
+
+- **1,609 molecules** (1,608 with a structure, 1 name-only), **4,064 evidence rows** (2,400 patent, 1,664 database), **22 of 67 terms** at the bar.
+- The release readme gained a limit on the errors that remain (the 400-row sample) and no longer says that every retired patent row relayed a
+  reference work: 50 did, 1 described an impure product.
+- README, preview and paper headers no longer call v1.0 a candidate.
+
+**From now on `release/v1.0` stays as it is.** `release_build.py --force` would overwrite it: a later build goes to another folder and version.
+
+### Open
+
+- Ivan: OK to push the commits and the tag; Zenodo deposit; authorship in both papers.
+- After the DOI: both papers and the README.
+- No independent person has read a sample of the rows; the 0.5 % estimate comes from the same kind of model that did the re-read.
