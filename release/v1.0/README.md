@@ -1,4 +1,4 @@
-# OpenScent v1.0 (candidate) — the corpus as flat files
+# OpenScent v1.0 — the corpus as flat files
 
 **CC0 1.0.** A structure–odour corpus built only from public-domain sources: United States patent text and
 United States government databases (HSDB, CAMEO Chemicals, OSHA, NIOSH) read through PubChem. Every descriptor
@@ -59,9 +59,12 @@ it or differ in case.
 - **HSDB rows:** 585 of the 926 cite a work that a publisher-name check marks as possibly copyrighted (HSDB summarises
   published literature). They are kept because they are short factual odour phrases; four quotes that read
   like perfumery-book prose were retired as a precaution. The flag is stored per row in `corpus/rows/pubchem-rows.jsonl`.
+- **Errors that remain:** every row was re-read by a language model on 2026-12-27 and the author decided on what it flagged. Of the
+  rows that passed unflagged, a random 400 were read once more by the same model: 2 were clearly wrong (0.5 %, 95 % interval
+  0.1-1.8 %) and are corrected here. Expect a small number of wrong rows; no independent reader has measured it.
 - CC0 waives copyright, not patents: a molecule appearing here says nothing about live patent claims.
-- Not in this release: the separately licensed Olfatorium descriptor layer (`licensed/`), 51 retired patent rows that
-  relayed copyrighted reference works, 152 further patent (molecule, descriptor) pairs and 128 database rows that
+- Not in this release: the separately licensed Olfatorium descriptor layer (`licensed/`), 51 retired patent rows
+  (they relayed copyrighted reference works, or described an impure product), 152 further patent (molecule, descriptor) pairs and 128 database rows that
   were retired as wrong, unsupported or without a definite structure, and every rejected or undecided row. All of them
   stay in `corpus/rows/`, each with its reason.
 
