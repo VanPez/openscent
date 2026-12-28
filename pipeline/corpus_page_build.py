@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-corpus_page_build.py — docs/corpus.html: every molecule of the v1.0 candidate, browsable, with a scent map.
+corpus_page_build.py — docs/corpus.html: every molecule of the release, browsable, with a scent map.
 
-    python3 pipeline/corpus_page_build.py            # reads release/v1.0/, writes docs/corpus.html
+    python3 pipeline/corpus_page_build.py            # reads release/v1.0.1/, writes docs/corpus.html
 
 WHAT THE PAGE IS
 ----------------
 One self-contained HTML file in the GenesisL1 family design (../THEME.md): no external fonts,
 scripts, images or requests (outbound LINKS to patents / PubChem only). It lists ALL molecules of
-release/v1.0 — the CC0 corpus, not the 208-material retail catalogue of docs/preview.html — with
+release/v1.0.1 — the CC0 corpus, not the 208-material retail catalogue of docs/preview.html — with
 a table (search, filters, every quote behind every tag, spans highlighted in place), a scent map
-and a per-term view. Everything on it is read from release/v1.0 (molecules.tsv, evidence.tsv,
+and a per-term view. Everything on it is read from release/v1.0.1 (molecules.tsv, evidence.tsv,
 tags.tsv, manifest.json); nothing is typed in or generated.
 
 THE SCENT MAP, AND WHAT IT DOES NOT CLAIM
@@ -27,7 +27,7 @@ from __future__ import annotations
 import collections, csv, datetime, importlib.util, json, math, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REL = ROOT / "release" / "v1.0"
+REL = ROOT / "release" / "v1.0.1"
 OUT = ROOT / "docs" / "corpus.html"
 
 _spec = importlib.util.spec_from_file_location("site_build", ROOT / "pipeline" / "site_build.py")
@@ -175,7 +175,7 @@ def main() -> int:
     mi = {r["molecule_id"]: i for i, r in enumerate(M)}
     # The descriptor -> tag table (contract-level field A3 of reports/molecule-card-v1.md): the card recomputes each
     # molecule's tags from its descriptor words with it, in the browser, as a check on the stored tags (B6). Not part of
-    # release/v1.0 yet, so read from ontology/.
+    # release/v1.0.1 yet, so read from ontology/.
     surf = {}
     for line in (ROOT / "ontology" / "odor_terms.tsv").read_text(encoding="utf-8").splitlines():
         if line.startswith("#") or "\t" not in line:
@@ -229,11 +229,11 @@ def main() -> int:
                 score[fam_of[t]] += c * (0.6 if t in SB.GENERIC else 1)
         return score.most_common(1)[0][0] if score else len(SB.FAMILIES) - 1
 
-    c3 = {}
+    c3, in_release = {}, {r["inchikey"] for r in M if r["inchikey"]}
     c3f = ROOT / "corpus" / "3d" / "conformers.json"
     if c3f.exists():                                  # corpus_3d_fetch.py (Hetzner): PubChem's computed conformers
         for ik, v in json.loads(c3f.read_text(encoding="utf-8")).items():
-            if v.get("cid") or v.get("c3d"):
+            if ik in in_release and (v.get("cid") or v.get("c3d")):
                 c3[ik] = [v.get("cid"), v.get("c3d") or 0]
     print(f"3D: {sum(1 for v in c3.values() if v[1])} conformers, {sum(1 for v in c3.values() if v[0])} PubChem CIDs", flush=True)
     props = {}
@@ -283,32 +283,24 @@ def main() -> int:
     def js(o):
         return json.dumps(o, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
 
-    template = TEMPLATE
-    if man.get("version") == "1.0":          # the frozen release (release_build.py --final): drop the "candidate" wording
-        for old, new, n in FINAL_WORDING:
-            assert template.count(old) == n, (old, template.count(old))
-            template = template.replace(old, new)
+    ver = man["version"]
+    if "candidate" in ver:
+        sys.exit("the page is built from a final release only (release_build.py --final)")
+    template = TEMPLATE.replace("@VER@", ver)
     page = template.replace("/*DATA*/", js(data)).replace("/*EVID*/", js(evid)).replace("/*C3D*/", js(c3))
     OUT.write_text(page, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}  ({OUT.stat().st_size/1e6:.2f} MB)")
     return 0
 
 
-# (text in the template, its replacement on the frozen release, how many times it must occur)
-FINAL_WORDING = [
-    ("every molecule of v1.0 (candidate)", "every molecule of v1.0", 2),
-    ("the OpenScent v1.0 candidate:", "OpenScent v1.0:", 1),
-    ("<small>candidate</small>", "", 1),
-    ("The v1.0 <i>candidate</i>: not frozen yet. ", "OpenScent v1.0, frozen. ", 1),
-]
-
+# @VER@ in the template is the version in the release manifest.
 TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenScent corpus — every molecule of v1.0 (candidate)</title>
+<title>OpenScent corpus — every molecule of v@VER@</title>
 <meta name="color-scheme" content="light dark">
 <script>try{var _t=localStorage.getItem("os-theme");if(_t==="dark"||_t==="light")document.documentElement.dataset.theme=_t}catch(e){}</script>
-<meta name="description" content="Every molecule in the OpenScent v1.0 candidate: a CC0 structure–odour corpus built from US patents and US-government databases. Search, filter, read the quote behind every tag, and explore the scent map.">
-<meta property="og:title" content="OpenScent corpus — every molecule of v1.0 (candidate)"><meta property="og:type" content="website">
+<meta name="description" content="Every molecule in OpenScent v@VER@: a CC0 structure–odour corpus built from US patents and US-government databases. Search, filter, read the quote behind every tag, and explore the scent map.">
+<meta property="og:title" content="OpenScent corpus — every molecule of v@VER@"><meta property="og:type" content="website">
 <style>
 :root{--paper:#f5f7f9;--card:#fff;--ink:#07111d;--mut:#687383;--faint:#718196;--line:#dce4ee;--line-strong:rgba(29,52,78,.3);
  --blue:#245cff;--blue-deep:#1647d9;--blue-pale:#eef3ff;--amber:#9a6a14;--amber-pale:#fdf6e9;--teal:#0f8f7f;--red:#bc4b47;
@@ -419,7 +411,7 @@ footer{max-width:var(--page);margin:0 auto;padding:10px 28px 50px;color:var(--mu
 </div></header>
 <main class="wrap">
  <div class="lab">The corpus</div>
- <h1>Every molecule in OpenScent v1.0<small>candidate</small></h1>
+ <h1>Every molecule in OpenScent v@VER@</h1>
  <p class="lede">A CC0 structure–odour corpus built only from US patents and US-government databases. Each odour tag below is a word quoted verbatim from its source, with the sentence one click away. Nothing is generated.</p>
  <div class="stats" id="stats"></div>
  <div class="licbox" id="lic"></div>
@@ -695,9 +687,9 @@ window.addEventListener('resize',()=>{if(st.view==='map'||st.view==='mw')renderM
 $('themebtn').onclick=()=>{const t=TH.dark?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('os-theme',t)}catch(e){}refreshTheme()};
 if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!root.dataset.theme)refreshTheme()});
 function setTb(){document.documentElement.style.setProperty('--tb',document.querySelector('.topbar').offsetHeight+'px')}setTb();window.addEventListener('resize',setTb);
-$('stats').innerHTML=[['Molecules',fmt(C.molecules),'in release/v1.0'],['With a structure',fmt(C.with_structure),fmt(C.name_only)+' counted by name only'],['Terms at the bar',C.at_bar+' <small>of '+C.terms+'</small>','≥ 30 molecules'],['Quotes',fmt(C.evidence),'verbatim, each with its source']].map(s=>'<div class="stat"><div class="k">'+s[0]+'</div><div class="v">'+s[1]+'</div><div class="k" style="text-transform:none;letter-spacing:0;margin-top:2px">'+s[2]+'</div></div>').join('');
-$('lic').innerHTML='<b>What you are looking at.</b> The v1.0 <i>candidate</i>: not frozen yet. '+fmt(C.hand)+' structures are hand-derived readings of OCR-damaged or obsolete names and '+fmt(C.name_only)+' molecules have no definite structure; both are marked. Database rows were extracted by rule from the odour clause; patent rows were each approved by a person.';
-$('foot').textContent='Built '+D.built+' from release/v1.0 (git '+D.head+'). Every figure on this page is read from the release files.';
+$('stats').innerHTML=[['Molecules',fmt(C.molecules),'in release/v@VER@'],['With a structure',fmt(C.with_structure),fmt(C.name_only)+' counted by name only'],['Terms at the bar',C.at_bar+' <small>of '+C.terms+'</small>','≥ 30 molecules'],['Quotes',fmt(C.evidence),'verbatim, each with its source']].map(s=>'<div class="stat"><div class="k">'+s[0]+'</div><div class="v">'+s[1]+'</div><div class="k" style="text-transform:none;letter-spacing:0;margin-top:2px">'+s[2]+'</div></div>').join('');
+$('lic').innerHTML='<b>What you are looking at.</b> OpenScent v@VER@, frozen. '+fmt(C.hand)+' structures are hand-derived readings of OCR-damaged or obsolete names and '+fmt(C.name_only)+' molecules have no definite structure; both are marked. Database rows were extracted by rule from the odour clause; patent rows were each approved by a person.';
+$('foot').textContent='Built '+D.built+' from release/v@VER@ (git '+D.head+'). Every figure on this page is read from the release files.';
 refreshTheme();refilter();renderTable();
 })();
 </script></body></html>

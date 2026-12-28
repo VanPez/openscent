@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-corpus_3d_fetch.py — PubChem's computed 3D conformers for the molecules of release/v1.0.
+corpus_3d_fetch.py — PubChem's computed 3D conformers for the molecules of release/v1.0.1.
 
 RUNS ON HETZNER (PubChem throttles Ivan's home IP; every PubChem step goes through the server).
 Standard library only; resumable (rerun it and it skips what is done).

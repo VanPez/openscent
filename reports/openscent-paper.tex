@@ -1,5 +1,5 @@
 % =============================================================================
-% OpenScent — draft v0.10, 2026-12-28 (0.10: DOI of v1.0.1; 0.9: citation of the 3,523 figure; name 10 corrected in the release; 0.8: counts moved to release v1.0.1): the DATA paper (paper B). The method, its error
+% OpenScent — draft v0.11, 2026-12-28 (0.11: page rebuilt from v1.0.1; 0.10: DOI of v1.0.1; 0.9: citation of the 3,523 figure; name 10 corrected in the release; 0.8: counts moved to release v1.0.1): the DATA paper (paper B). The method, its error
 % rates and its failures moved to the methods paper (paper A,
 % reports/openscent-methods-paper.tex); this draft keeps what the corpus contains and how
 % far it can be trusted. Target: J. Cheminformatics, Data Note (Objective; Data
@@ -15,13 +15,13 @@
 %   OSHA 184 / 171; NIOSH 173 / 161); 848 patent-side and 791 database molecules, 25 in
 %   both; 562 patent documents; 2,151 distinct quotes; 1,425 direct / 188 hand-derived
 %   structures; 20 terms on direct structures; 51 (50 for quoted works) + 128 retired rows; 2,370 undecided rows;
-%   3D conformers for 1,490 of the 1,608 structures of v1.0 (the page still shows v1.0); the re-read (4,345 rows, 266 retired, 28 moved);
+%   3D conformers for 1,500 of the 1,613 structures (page rebuilt from v1.0.1, 2026-12-28); the re-read (4,345 rows, 266 retired, 28 moved);
 %   585 of 926 HSDB rows with a possibly copyrighted citation.
 % CARRIED (one-time measurements, not re-derived): 5,346 documents; the Physical
 % Description measurement (2,923 / 72 %); the structural-signal analysis (648 compounds,
 % 15 labels, AUC 0.62-0.94, fatty 0.93 n=16, mint 0.87 n=24; RDKit is not on this Mac);
 % 3,523 and 480 molecules in the cited datasets.
-% Zenodo DOIs: v1.0.1 10.5281/zenodo.25725854; v1.0 10.5281/zenodo.25711293. BEFORE SUBMISSION: rebuild the page from v1.0.1.
+% Zenodo DOIs: v1.0.1 10.5281/zenodo.25725854; v1.0 10.5281/zenodo.25711293.
 % The release = the CC0 corpus only. The attribution-licensed retailer layer is NOT in it
 % and is deliberately not mentioned here.
 % =============================================================================
@@ -39,7 +39,7 @@
 \GenesisTitle{OpenScent: a permissively licensed structure--odour corpus}
 \GenesisSubtitle{A public-domain dataset from US patents and US government databases}
 \GenesisRunningTitle{OpenScent: a CC0 structure--odour corpus}
-\GenesisVersion{Draft 0.10}
+\GenesisVersion{Draft 0.11}
 \GenesisStatus{DRAFT}
 \GenesisDate{\today}
 \GenesisAuthors{Ivan Pezzini}
@@ -224,8 +224,8 @@ Findable and accessible: the release, the vocabulary table, the rules and the co
 identifiers; the files are plain TSV and JSON with documented columns. Reusable: the data are
 CC0~1.0 and the code Apache-2.0; every row carries its source identifier, licence basis and
 decision route, so a challenge to one source removes the affected rows rather than
-invalidating the corpus \cite{wilkinson2016fair}. A browsable page, at present built from v1.0, lists every molecule with
-its quotes, a scent map and, for 1{,}490 of the 1{,}608 structures of that version, PubChem's 3D conformer.
+invalidating the corpus \cite{wilkinson2016fair}. A browsable page lists every molecule with
+its quotes, a scent map and, for 1{,}500 of the 1{,}613 structures, PubChem's 3D conformer.
 The release is also to be published as tokens on the GenesisL1 blockchain, one per molecule
 with a structure; that is a mirror, and the Zenodo archive is the reference copy.
 
