@@ -6,8 +6,8 @@
 
 ## RESUME HERE — state as of 2026-09-26 (end of day), amended through 2026-12-28
 
-**READ THIS FIRST. The 09-24 blocks below it are superseded. The newest paragraph of this block is the one dated 2026-12-28.** Live figures (status.py, re-run 2026-12-28 after the full
-re-read of the corpus and a check sample; COMBINED = v1.0, the CC0 corpus only; the licensed layer is an add-on row). Older paragraphs below keep the figures of their day:
+**READ THIS FIRST. The 09-24 blocks below it are superseded. The newest paragraph of this block is the one dated 2026-12-28.** Live figures (status.py, re-run 2026-12-28, evening, after
+the v1.0.1 structure corrections; COMBINED = v1.0.1, the CC0 corpus only; the licensed layer is an add-on row). Older paragraphs below keep the figures of their day:
 
 ```
 4,676 review rows · 1,123 approve · 1,181 reject · 2 skip · 2,370 undecided
@@ -15,16 +15,17 @@ excluded  128 database rows retired (58 row-review rule, 54 row review, 6 wrong 
 retired    51 approved patent rows (exclusions.jsonl: 50 quoted reference works, 1 impure product) + 152 single (molecule, descriptor) pairs
 licensed   136 approved descriptor-word rows (licensed/olfatorium-rows.jsonl; Olfatorium, CC BY 4.0) — NOT in COMBINED
            BY STRUCTURE (headline)    connectivity only      name text (old)
-  patents    18 of 67    834 molecules   18 of 67    806 molecules   19 of 67    934 names
+  patents    18 of 67    839 molecules   18 of 67    805 molecules   19 of 67    934 names
   pubchem     6 of 67    791 molecules    6 of 67    783 molecules    6 of 67    792 names
   passage     0 of 67      6 molecules    0 of 67      6 molecules    0 of 67      8 names
   targeted    0 of 67      5 molecules    0 of 67      5 molecules    0 of 67      5 names
   licensed    0 of 67     34 molecules    0 of 67     34 molecules    0 of 67     34 names
-  COMBINED   22 of 67   1609 molecules   22 of 67  1571 molecules   24 of 67  1724 names     <- v1.0 (1,571 counts name-only Terpineol; structures alone 1,570, as in the release)
-  w/ licensed 23 of 67  1640 molecules   23 of 67  1601 molecules   26 of 67  1758 names     <- add-on, not v1.0
-  next: aldehydic 29 (needs 1) · tobacco 27 (needs 3) · sandalwood 26 (needs 4) · apple 24, anisic 24 (need 6) · grapefruit 22 (needs 8) · leather 20 (needs 10)
+  COMBINED   22 of 67   1614 molecules   22 of 67  1570 molecules   24 of 67  1724 names     <- v1.0.1 (1,570 counts name-only Terpineol; structures alone 1,569, as in the release)
+  w/ licensed 23 of 67  1645 molecules   23 of 67  1600 molecules   26 of 67  1758 names     <- add-on, not in the release
+  next: aldehydic 29 (needs 1) · sandalwood 28 (needs 2) · tobacco 27 (needs 3) · apple 24, anisic 24 (need 6) · grapefruit 22 (needs 8) · leather 20 (needs 10)
 verbatim invariant: clean · review queue: 0 PRODUCTIVE
-release/v1.0: 1,609 molecules, 1,608 with a structure, 1 name-only (Terpineol), 4,064 evidence rows from 2,151 distinct quotes (**FROZEN 2026-12-28, tag `v1.0`**)
+release/v1.0.1: 1,614 molecules, 1,613 with a structure, 1 name-only (Terpineol), 4,064 evidence rows from 2,151 distinct quotes (**CURRENT, tag `v1.0.1`**)
+release/v1.0:   1,609 molecules, the same evidence rows (**FROZEN, superseded, tag `v1.0`**)
 ```
 
 **NOTHING IS STAGED.** All 6 proposals of 09-26 decided; all 5 targeted rows decided.
@@ -261,6 +262,14 @@ rows were retired too (Ivan) and Müller's *Riechstoff-Kodex* joined the quoted 
 **On Zenodo since 12-28: DOI `10.5281/zenodo.25711293`** (all versions: `10.5281/zenodo.25711292`); the DOI is in both papers and the README. Ivan is
 the sole author of both papers. `release/v1.0` is not to be rebuilt any more: a correction goes into a new version. Next, in order: (1) last
 read of the methods paper, then ChemRxiv and JCIM; (2) the data paper after it. The mint still waits for Mike's contract and script.
+
+**2026-12-28, evening (log — v1.0.1 IS THE CURRENT RELEASE; see the last entry):** v1.0 stored four pairs of isomers as one molecule each and had
+incomplete or wrong structures for some names. **v1.0.1 corrects the structures of 21 names (43 evidence rows): 1,609 -> 1,614 molecules, still 22 of 67;
+no quote, name or descriptor changed.** Tag `v1.0.1`, pushed. **Zenodo DOI `10.5281/zenodo.25725854`** (all versions: `10.5281/zenodo.25711292`). The
+website is rebuilt from it and live. Papers: methods v0.11, data v0.11, both on v1.0.1 with its DOI, neither submitted. `release/v1.0` and
+`release/v1.0.1` are both published and not to be rebuilt: the next correction is v1.0.2, so **raise `VERSION` in `release_build.py` first** (its
+`FROZEN` list names only v1.0 so far). **Next, in order:** (1) Ivan's full read of both papers; (2) methods paper to ChemRxiv, then JCIM; (3) data
+paper after it. Left for a later version: 34 names whose structure leaves out stereochemistry the name states.
 
 **Emails were READY (09-27):** preview live at https://vanpez.github.io/openscent/ (GitHub Pages,
 master /docs), linked in all three drafts, signed Ivan Pezzini. outreach/ and the shop lists
@@ -6948,3 +6957,68 @@ Pushed with the tag, then deposited by Ivan: **https://doi.org/10.5281/zenodo.25
 
 - Methods paper: a last read, then ChemRxiv and JCIM. Data paper after it.
 - The mint still waits for the contract and script.
+
+---
+
+## 2026-12-28, night — v1.0.1: structures corrected, released on GitHub and Zenodo, website rebuilt
+
+A check of the methods paper's isomer passages against the data showed that v1.0 merged isomers its own rules keep apart. v1.0 stays as published;
+the corrections are a new version.
+
+### What was wrong
+
+- **Four pairs of isomers were stored as one molecule each:** the cis/trans quinazoline of US20120207697A1 (musk; amber), the exo/endo pentenol and
+  the exo/endo propanol of US4000050A, and the cis/trans nitrile of US4193934A (fruity; citrus). Two pairs came from the route that dropped stereo
+  words OPSIN could not read ("flat"), two from earlier rewrites.
+- **Two names had a methyl group on the wrong carbon:** `(3R,5Z)-methyl-cyclopentadec-5-en-1-one` (US20160340606A1), and a naphthalenone of
+  US5114915A, where the patent itself misprints 3,4a,8,8-tetramethyl as 3,4a,8,8a. The second was missed here and found by the outside check.
+- One compound was counted twice (US3914314A and a related patent).
+
+### What changed
+
+| | v1.0 | v1.0.1 |
+|---|---|---|
+| molecules | 1,609 | 1,614 |
+| with a structure | 1,608 | 1,613 |
+| by connectivity | 1,570 | 1,569 |
+| hand-derived structures | 183 | 188 |
+| terms at the bar | 22 | 22 |
+| evidence rows | 4,064 | 4,064 |
+
+21 names and 43 rows have another structure. The count rises by 6 from the four pairs (the quinazoline and the nitrile keep a third, unspecified
+molecule for names that state no isomer) and falls by 1 for the double count. No quote, name or descriptor changed.
+
+- All 15 names of the "flat" route now have a hand-authorised rewrite, and `status.py` no longer trusts that route for merging.
+- `corpus/structures/rewrites.json` can carry a structure directly, and keeps the v1.0 reading with the reason it was replaced.
+- `release_build.py` writes v1.0.1 and refuses to write into `release/v1.0`.
+- New checks: `stereo_geometry_check.py` (cis/trans/exo/endo of the stored structures) and `locant_misprint_check.py` (names a patent prints
+  elsewhere with other locants; 707 names, 17 hits, one real misprint, the one above).
+
+### Outside check
+
+A second AI system derived the 21 structures from the names and patents without seeing ours, then compared and read the paper. Blind, 10 of 21 agreed;
+after the comparison it withdrew ten of its eleven differences as its own errors. Final: 18 agree, 1 was our error (the misprint, corrected), 2 it could
+not decide (the nitriles, whose patent does not define cis and trans). It also led to a corrected citation (the 3,523 molecules) and to grading the two nitriles medium. No chemist has checked these structures.
+
+### Blind audit of the model screen
+
+50 screened-out rows mixed with 20 accepted ones, judged by Ivan without seeing which was which. Of the 50: 4 accepted (8 %, 95 % interval 3-19 %),
+7 unsure, 39 rejected. Of the 20: 17 accepted, 2 unsure, 1 rejected. So the screen left some usable rows out; the methods paper says so. The
+model, reading those 4 with the answers known, judged that none would have added to the release. The corpus was not changed.
+
+### Published
+
+- **GitHub:** tag `v1.0.1` (commit 5e38d80).
+- **Zenodo:** https://doi.org/10.5281/zenodo.25725854, a new version of the same record, published by Ivan. The public files have the same checksums as
+  the local package, which was built from the tag in the same way as for v1.0.
+- **Website:** both pages rebuilt and live. PubChem 3D shapes for 1,500 of the 1,613 structures; of 31 structures without a stored shape, 20 were found
+  (exact match only), 11 are not in PubChem. The page builder now takes its version from the release manifest.
+- **Papers:** methods v0.11 (26 pages), data v0.11 (4 pages).
+
+### Open
+
+- **34 names (25 molecules) leave out stereochemistry that the name states.** Left for a later version (Ivan). Restoring it would split 6 molecules and
+  could lift sandalwood from 28 to 30 only by counting two compounds twice. Both papers state the limit.
+- **A second look at three released rows** from the blind audit: US20210395640A1 (rejected), US20160075627A1 and US20250154123A1 (unsure).
+- Where a patent gives only a relative configuration, one of the two mirror images is stored; the release readme says so.
+- Ivan's full read of both papers, then submission.
