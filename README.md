@@ -14,7 +14,7 @@ Three artifacts, one build:
 
 | | What | Status |
 |---|---|---|
-| **Corpus** | molecule → odour-tag assertions, each backed by a verbatim quote from a public-domain source | **v1.0 candidate, not frozen — 1,610 molecules, 22 of 67 tags at ≥30** |
+| **Corpus** | molecule → odour-tag assertions, each backed by a verbatim quote from a public-domain source | **v1.0 candidate, not frozen — 1,609 molecules, 22 of 67 tags at ≥30** |
 | **Model** | one-vs-rest GBDT per tag (GL1F), inference by `eth_call`, no state change | not started |
 | **Paper** | first permissively-licensed odour corpus; verifiable SMILES→prediction path | data and methods papers drafted, not submitted |
 
@@ -53,10 +53,10 @@ else in this repo, including here, if it disagrees.
 ```
 5,346 US patents        CPC C11B 9/00 (/low subtree) + A61Q 13/00, priority 2001+
 4,676 candidate rows    extracted, one per molecule+descriptor sentence
-2,306 decided by hand   1,123 approve (48 later retired whole, others in part) · 1,181 reject · 2 skip
+2,306 decided by hand   1,123 approve (51 later retired whole, others in part) · 1,181 reject · 2 skip
    22 of 67 tags        at the 30-molecule bar
-1,610 molecules         by structure: 844 from patents, 791 from US-government databases, 25 in both
-4,073 evidence rows     2,405 from patents, 1,668 from the databases
+1,609 molecules         by structure: 843 from patents, 791 from US-government databases, 25 in both
+4,064 evidence rows     2,400 from patents, 1,664 from the databases
 ```
 
 The flat files are in [`release/v1.0/`](release/v1.0/README.md): a **candidate**, not yet tagged as the
@@ -66,7 +66,7 @@ frozen release.
 is productive. They were screened by a model and left undecided, not rejected; a person has not read them.
 
 **Second source.** Odour text from four US-government databases, read through PubChem: HSDB (926 rows),
-CAMEO Chemicals (383), OSHA (186) and NIOSH (173). PubChem returns the compound ID directly, so the patent
+CAMEO Chemicals (381), OSHA (184) and NIOSH (173). PubChem returns the compound ID directly, so the patent
 pipeline's most dangerous failure (an accurate odour description bound to the *wrong* molecule) is much
 less likely there. **These rows were extracted by rule, not approved one by one by a person.** See
 `reports/pubchem-source.md`.
@@ -101,7 +101,7 @@ name can be absent from it. Nothing is generated or paraphrased.
 
 - **Yield is lower than assumed.** ≈0.2 clean assertions per patent at the v0 filter, against the 1–3
   guessed from hand-picked examples. The original projection was a **600–1,000 molecule** corpus; the
-  patent side has landed at 844 and the combined figure at 1,610 — not Leffingwell's 3,500, but the
+  patent side has landed at 843 and the combined figure at 1,609 — not Leffingwell's 3,500, but the
   largest anyone can use commercially, which is the point.
 - **Measure yield before fetching, always.** Sampling a CPC class costs ~20 minutes and has twice
   changed the decision: C11B 9/00 sampled at 1.02 candidates/patent and doubled the corpus; A23L27/00
@@ -130,7 +130,7 @@ name can be absent from it. Nothing is generated or paraphrased.
 |---|---|---|---|
 | USPTO patent full text | patent text, generally not subject to copyright (USPTO terms of use) | modern aroma chemicals, incl. captives documented nowhere else | **collected, 5,346 docs** |
 | PubChem `Odor` (HSDB) | US Government work — public domain | common molecules, CID given so linkage is exact | **collected, 926 rows in v1.0** |
-| PubChem `Physical Description` (CAMEO, OSHA, NIOSH) | US Government work | as HSDB | **collected, 742 rows in v1.0** |
+| PubChem `Physical Description` (CAMEO, OSHA, NIOSH) | US Government work | as HSDB | **collected, 738 rows in v1.0** |
 | PubChem / FEMA GRAS | public domain / identifiers | CID·CAS·SMILES backbone; FEMA number as a selection layer | in use |
 | Keller & Vosshall 2016 | CC0 | 480 molecules, calibrated human ratings | not yet ingested |
 | Parry, Piesse (pre-1930) | expired copyright | historical materials | **checked and dropped** — see below |

@@ -11,20 +11,20 @@ re-read of the corpus and a check sample; COMBINED = v1.0, the CC0 corpus only; 
 
 ```
 4,676 review rows · 1,123 approve · 1,181 reject · 2 skip · 2,370 undecided
-excluded  124 database rows retired (58 row-review rule, 50 row review, 6 wrong structure, 3 mixture, 3 attribution, 3 provenance, 1 licence)
-retired    48 approved patent rows (exclusions.jsonl: quoted copyrighted reference works) + 152 single (molecule, descriptor) pairs
+excluded  128 database rows retired (58 row-review rule, 54 row review, 6 wrong structure, 3 mixture, 3 attribution, 3 provenance, 1 licence)
+retired    51 approved patent rows (exclusions.jsonl: 50 quoted reference works, 1 impure product) + 152 single (molecule, descriptor) pairs
 licensed   136 approved descriptor-word rows (licensed/olfatorium-rows.jsonl; Olfatorium, CC BY 4.0) — NOT in COMBINED
            BY STRUCTURE (headline)    connectivity only      name text (old)
-  patents    18 of 67    835 molecules   18 of 67    807 molecules   19 of 67    935 names
+  patents    18 of 67    834 molecules   18 of 67    806 molecules   19 of 67    934 names
   pubchem     6 of 67    791 molecules    6 of 67    783 molecules    6 of 67    792 names
   passage     0 of 67      6 molecules    0 of 67      6 molecules    0 of 67      8 names
   targeted    0 of 67      5 molecules    0 of 67      5 molecules    0 of 67      5 names
   licensed    0 of 67     34 molecules    0 of 67     34 molecules    0 of 67     34 names
-  COMBINED   22 of 67   1610 molecules   22 of 67  1572 molecules   24 of 67  1725 names     <- v1.0 (1,572 counts name-only Terpineol; structures alone 1,571, as in the release)
-  w/ licensed 23 of 67  1641 molecules   23 of 67  1602 molecules   26 of 67  1759 names     <- add-on, not v1.0
+  COMBINED   22 of 67   1609 molecules   22 of 67  1571 molecules   24 of 67  1724 names     <- v1.0 (1,571 counts name-only Terpineol; structures alone 1,570, as in the release)
+  w/ licensed 23 of 67  1640 molecules   23 of 67  1601 molecules   26 of 67  1758 names     <- add-on, not v1.0
   next: aldehydic 29 (needs 1) · tobacco 27 (needs 3) · sandalwood 26 (needs 4) · apple 24, anisic 24 (need 6) · grapefruit 22 (needs 8) · leather 20 (needs 10)
 verbatim invariant: clean · review queue: 0 PRODUCTIVE
-release/v1.0: 1,610 molecules, 1,609 with a structure, 1 name-only (Terpineol), 4,073 evidence rows from 2,156 distinct quotes (still "candidate", not tagged)
+release/v1.0: 1,609 molecules, 1,608 with a structure, 1 name-only (Terpineol), 4,064 evidence rows from 2,151 distinct quotes (still "candidate", not tagged)
 ```
 
 **NOTHING IS STAGED.** All 6 proposals of 09-26 decided; all 5 targeted rows decided.
@@ -254,8 +254,9 @@ Papers: data v0.7, methods v0.5, both on the new figures. Pushed the same evenin
 
 **2026-12-28 (log — a sample of the passed rows read again; see the last entry):** 400 random rows of the 3,737 the readers had passed: **2 clearly
 wrong (0.5 %, 95 % interval 0.1-1.8 %), 2 arguable.** The clear errors and their repeats are fixed: 6 rows retired (caryophyllene acetate, relayed
-from Arctander), 11 rows moved (the (R)/(S) citronellyl and dihydrocitronellyl lactates). Still 1,610 molecules and 22 of 67. Committed, **not pushed**.
-Open for Ivan: two arguable cases and Müller's *Riechstoff Kodex* (last entry). Next: push, then the go for the freeze, then as in the 12-13 list.
+from Arctander), 11 rows moved (the (R)/(S) citronellyl and dihydrocitronellyl lactates). Then the 9 arguable
+rows were retired too (Ivan) and Müller's *Riechstoff-Kodex* joined the quoted works. **Now 1,609 molecules, 22 of 67.** Pushed 12-28.
+Next: Ivan's go for the freeze, then as in the 12-13 list.
 
 **Emails were READY (09-27):** preview live at https://vanpez.github.io/openscent/ (GitHub Pages,
 master /docs), linked in all three drafts, signed Ivan Pezzini. outreach/ and the shop lists
@@ -6892,11 +6893,15 @@ Both clear errors were patent rows (2 of 226); the 174 database rows had none.
 One molecule lost, one split in two: still 1,610, 22 of 67. Evidence rows 4,079 -> 4,073. No other row or structure changed (compared file by file).
 README, both papers and the release carry the new figures; both papers now report the sample.
 
-### Open, for Ivan
+### Then retired too (Ivan, same day: "Retire all 9, push")
 
 - **Acetophenone, 4 rows:** "sweet pungent taste and odor resembling the odor of oranges". `sweet` and `pungent` may belong to the taste only.
 - **4,6-dimethyl-3-octen-5-ol, 2 rows** (US20180105765A1): the patent says the product smelled of was a composition; it was at least 96 % the compound.
-- **Caryophyllene, 3 rows** (US3966819A, US3965189A) cite Müller, *Internationaler Riechstoff Kodex*, a reference book that is not on the quoted-works list.
+- **Caryophyllene, 3 rows** (US3966819A, US3965189A) cite Müller, *Internationaler Riechstoff Kodex*, a reference book. It is now on the quoted-works list
+  in `REVIEW-RULES.md`.
+
+Only 4,6-dimethyl-3-octen-5-ol lost its last row: 1,610 -> 1,609 molecules. Evidence rows 4,073 -> 4,064; `green`, `herbal` and `cedar` lose one
+molecule each; the 22 tags at the bar are unchanged. The figures above this section are those before this step.
 
 ### Limits
 

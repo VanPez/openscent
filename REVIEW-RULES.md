@@ -217,7 +217,8 @@ descriptors in the odour sentence.
 A US patent's own words are free; a copyrighted text the patent QUOTES is not. When the
 sentence relays the descriptor wording of a named reference work — **Arctander** (*Perfume and
 Flavor Chemicals*, 1969), **Fenaroli's Handbook**, **The Good Scents Company**, and since 2026-12-27
-**Bauer, Garbe and Surburg** (*Common Fragrance and Flavor Materials*) — the row does
+**Bauer, Garbe and Surburg** (*Common Fragrance and Flavor Materials*), and since 2026-12-28 **Müller**
+(*Internationaler Riechstoff-Kodex*) — the row does
 not ship, whether or not the words are in quotation marks. A reference work *is* its
 descriptor wording.
 

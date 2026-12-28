@@ -480,7 +480,7 @@ def main() -> int:
     if excluded:
         print(f"excluded    {sum(excluded.values())} database rows retired  {dict(excluded)}")
     if retired:
-        print(f"retired     {retired} approved patent rows (corpus/rows/exclusions.jsonl: quoted copyrighted reference works)")
+        print(f"retired     {retired} approved patent rows (corpus/rows/exclusions.jsonl: quoted reference works, or another reason given on the line)")
     if retired_part:
         print(f"            + {retired_part} single (molecule, descriptor) pairs of approved patent rows (same file: row review 2026-12-27)")
     if held:
