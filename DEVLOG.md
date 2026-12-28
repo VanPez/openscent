@@ -257,10 +257,10 @@ wrong (0.5 %, 95 % interval 0.1-1.8 %), 2 arguable.** The clear errors and their
 from Arctander), 11 rows moved (the (R)/(S) citronellyl and dihydrocitronellyl lactates). Then the 9 arguable
 rows were retired too (Ivan) and Müller's *Riechstoff-Kodex* joined the quoted works. **Now 1,609 molecules, 22 of 67.** Pushed 12-28.
 
-**2026-12-28, later: v1.0 IS FROZEN (Ivan: "Freeze v1.0"; see the last entry).** Tag `v1.0`, made locally; **the push of the commits and the tag
-waits for Ivan's OK.** `release/v1.0` is not to be rebuilt any more: a correction goes into a new version. Next, in order: (1) push with the tag;
-(2) Ivan deposits it on Zenodo; (3) the DOI into both papers and the README; (4) authorship in both papers; (5) methods paper to ChemRxiv and
-JCIM, the data paper after it. The mint still waits for Mike's contract and script.
+**2026-12-28, later: v1.0 IS FROZEN (Ivan: "Freeze v1.0"; see the last entry).** Tag `v1.0`, pushed the same day.
+**On Zenodo since 12-28: DOI `10.5281/zenodo.25711293`** (all versions: `10.5281/zenodo.25711292`); the DOI is in both papers and the README. Ivan is
+the sole author of both papers. `release/v1.0` is not to be rebuilt any more: a correction goes into a new version. Next, in order: (1) last
+read of the methods paper, then ChemRxiv and JCIM; (2) the data paper after it. The mint still waits for Mike's contract and script.
 
 **Emails were READY (09-27):** preview live at https://vanpez.github.io/openscent/ (GitHub Pages,
 master /docs), linked in all three drafts, signed Ivan Pezzini. outreach/ and the shop lists
@@ -6928,6 +6928,23 @@ tagged `v1.0` (annotated). The data files are those of the last candidate; only 
 
 ### Open
 
-- Ivan: OK to push the commits and the tag; Zenodo deposit; authorship in both papers.
-- After the DOI: both papers and the README.
 - No independent person has read a sample of the rows; the 0.5 % estimate comes from the same kind of model that did the re-read.
+
+---
+
+## 2026-12-28, evening — v1.0 on Zenodo
+
+Pushed with the tag, then deposited by Ivan: **https://doi.org/10.5281/zenodo.25711293** (version 1.0; the DOI for all versions is
+`10.5281/zenodo.25711292`). Checked on the public record: the three files have the same checksums as the local package, open access, ORCID set.
+
+- **In the deposit:** `README.md`; a data zip (the release files, `odor_terms.tsv`, `rewrites.json`, `REVIEW-RULES.md`, licences), identical to the
+  tag; a code zip (`pipeline/*.py` and `*.html`), identical except for a server address masked in the comments of two scripts.
+- **Not in it, only in the repository:** the working rows (some retired ones quote reference works), the licensed layer, the one-off `apply_*` and
+  `stage_*` scripts, the test sets.
+- **Papers:** Ivan is sole author of both, with his ORCID; Joachim Snellings and Mikhail Fedorov are thanked in both. The DOI is in both papers and
+  the README. Both declare that the author owns Formentera Essence (room fragrances); the 648-compound sentence left the data paper. The copy of the readme inside `release/v1.0` stays as frozen.
+
+### Open
+
+- Methods paper: a last read, then ChemRxiv and JCIM. Data paper after it.
+- The mint still waits for the contract and script.

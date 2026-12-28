@@ -61,6 +61,10 @@ else in this repo, including here, if it disagrees.
 
 The flat files are in [`release/v1.0/`](release/v1.0/README.md): the **frozen v1.0 release**
 (tag `v1.0`, 2026-12-28). Corrections go into a later version, never into this one.
+It is archived on Zenodo: [10.5281/zenodo.25711293](https://doi.org/10.5281/zenodo.25711293).
+
+**Cite as:** Pezzini, I. (2026). *OpenScent v1.0: a public-domain structure–odour corpus from US patents and US government
+databases* (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25711293
 
 **The human-review queue is worked out.** By the review page's own rule, none of the 2,370 undecided rows
 is productive. They were screened by a model and left undecided, not rejected; a person has not read them.
@@ -96,7 +100,7 @@ patent-side molecule name (for the 16 two-sentence rows, in the sentence before)
 molecule comes from its PubChem compound ID instead: the quote is often the odour clause alone, so the
 name can be absent from it. Nothing is generated or paraphrased.
 
-**Next:** a Zenodo deposit with a DOI, then the two papers. Sources are exhausted for the tags nearest the bar.
+**Next:** the two papers. Sources are exhausted for the tags nearest the bar.
 
 ### Measured findings worth knowing
 

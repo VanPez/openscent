@@ -21,7 +21,7 @@
 % Description measurement (2,923 / 72 %); the structural-signal analysis (648 compounds,
 % 15 labels, AUC 0.62-0.94, fatty 0.93 n=16, mint 0.87 n=24; RDKit is not on this Mac);
 % 3,523 and 480 molecules in the cited datasets.
-% These are the frozen v1.0 figures; the DOI is still to be added.
+% These are the frozen v1.0 figures. Zenodo DOI of v1.0: 10.5281/zenodo.25711293
 % v1.0 = the CC0 corpus only. The attribution-licensed retailer layer is NOT in it
 % and is deliberately not mentioned here.
 % =============================================================================
@@ -41,8 +41,8 @@
 \GenesisVersion{Draft 0.7}
 \GenesisStatus{DRAFT}
 \GenesisDate{\today}
-\GenesisAuthors{Ivan Pezzini}                       % TODO authorship
-\GenesisAffiliations{Independent researcher, Formentera, Spain}
+\GenesisAuthors{Ivan Pezzini}
+\GenesisAffiliations{Independent researcher, Formentera, Spain. ORCID: 0009-0009-6404-1841}
 \GenesisCorrespondence{openscent.data@gmail.com}
 \GenesisIdentifier{}
 \GenesisRepository{https://github.com/VanPez/openscent}
@@ -51,7 +51,7 @@
 \GenesisLicense{Data CC0 1.0; code Apache-2.0}
 
 % Optional exact-artifact metadata. Fill at submission, not before.
-\GenesisDataIdentifier{}
+\GenesisDataIdentifier{doi:10.5281/zenodo.25711293}
 \GenesisCodeIdentifier{}
 \GenesisModelIdentifier{}
 \GenesisExecutionIdentifier{}
@@ -217,8 +217,8 @@ compound.
 \subsection{FAIR-ification}
 
 Findable and accessible: the release, the vocabulary table, the rules and the code are at
-\url{https://github.com/VanPez/openscent} and will be archived on Zenodo with a DOI
-(TODO: add the DOI). Interoperable: molecules carry InChIKey, SMILES and PubChem compound
+\url{https://github.com/VanPez/openscent} and archived on Zenodo
+(\url{https://doi.org/10.5281/zenodo.25711293}). Interoperable: molecules carry InChIKey, SMILES and PubChem compound
 identifiers; the files are plain TSV and JSON with documented columns. Reusable: the data are
 CC0~1.0 and the code Apache-2.0; every row carries its source identifier, licence basis and
 decision route, so a challenge to one source removes the affected rows rather than
@@ -261,17 +261,15 @@ patent claims covering it.
 \section*{Availability of data and materials}
 
 OpenScent v1.0 (CC0~1.0) and the pipeline code (Apache-2.0):
-\url{https://github.com/VanPez/openscent}; Zenodo DOI to be added at release (TODO).
+archived on Zenodo, \url{https://doi.org/10.5281/zenodo.25711293}; development repository, with the working rows and
+the batch scripts, at \url{https://github.com/VanPez/openscent} (tag \texttt{v1.0}).
 
 % \PrintGenesisArtifactRecord
 
 \section*{Author contributions}
 
-% TODO authorship and CRediT roles. Mikhail Fedorov proposed the
-% project, specified the 30-molecule threshold and the 60--100 term target. Candidate reading:
-% M. Fedorov, Conceptualization and Supervision; I. Pezzini, Data curation, Methodology,
-% Software, Formal analysis, Investigation and Writing.
-\emph{[To be completed.]}
+% Sole author, decided 2026-12-28.
+Ivan Pezzini: Data curation, Methodology, Software, Formal analysis, Investigation, Writing.
 
 \section*{Use of AI}
 
@@ -285,14 +283,14 @@ takes responsibility for the content.
 % Same wording as the methods paper (agreed 2026-10-31).
 The author operates a validator on the GenesisL1 blockchain, earns commission from it and
 holds the chain's native token (L1). The project was proposed by the founder of GenesisL1,
-and the corpus is to be published as tokens on that chain, minted by the author; a derived
-feature table of 648 compounds has been supplied to GenesisL1 for a separate modelling
-effort. The author may offer paid models or services built on the corpus; the corpus itself
+and the corpus is to be published as tokens on that chain, minted by the author. The author owns Formentera Essence, a company that sells room
+fragrances (reed diffusers and room sprays). The author may offer paid models or services built on the corpus; the corpus itself
 is dedicated to the public domain (CC0~1.0) and stays so. No funding was received.
 
 \section*{Acknowledgements}
 
-We thank Joachim Snellings for help with resolving molecule structures.
+The author thanks Joachim Snellings for help with resolving molecule structures, and Mikhail
+Fedorov (GenesisL1), who proposed the project and set the 30-molecule threshold.
 
 % Bibliography set tight (natbib's \bibsep defaults to a full \itemsep).
 \begingroup

@@ -23,7 +23,7 @@
 %   0 of 50; ten batches (38 % -> 10-13 %); precision 0.2 / 0.82; attribution check
 %   before fixes (1,099 / 109 / 35 / 12; 25 NEARER-only); first Arctander pass (30 rows);
 %   four of 25 external proposals; 835 groups / 1,035 documents / 19.4 %.
-% OPEN FOR IVAN (marked TODO below): authorship, Zenodo DOI.
+% Sole author, decided 2026-12-28. Zenodo DOI of v1.0: 10.5281/zenodo.25711293
 % =============================================================================
 \documentclass[journal=jcisd8,manuscript=article]{achemso}
 
@@ -38,8 +38,6 @@
 \author{Ivan Pezzini}
 \email{openscent.data@gmail.com}
 \affiliation{Independent researcher, Formentera, Spain}
-% TODO authorship: whether M. Fedorov (GenesisL1, proposed the project) is a co-author is
-% his to state; until then he is named in the Acknowledgments.
 
 \title[Verbatim-constrained odor extraction from patents]
   {Verbatim-Constrained Extraction of Structure--Odor Statements from United States
@@ -541,8 +539,9 @@ would keep first.
 \section*{Data and Software Availability}
 
 The corpus (OpenScent v1.0, CC0~1.0), the vocabulary table, the adjudication rules and the
-pipeline code (Apache-2.0) are at \url{https://github.com/VanPez/openscent}; the release
-will be archived on Zenodo with a DOI (TODO). Every row carries its document identifier,
+pipeline code (Apache-2.0) are at \url{https://github.com/VanPez/openscent}; they
+are archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25711293}). The working rows and the batch scripts are in
+the repository only (tag \texttt{v1.0}). Every row carries its document identifier,
 the verbatim sentence, the extracted spans and its decision; every rewrite carries its
 reason. OPSIN \cite{lowe2011opsin} is open source; PubChem \cite{kim2023pubchem} is
 publicly accessible.
@@ -556,14 +555,17 @@ direction, and helped draft and edit this manuscript; the author reviewed all of
 takes responsibility for the content.
 \end{acknowledgement}
 
+\section*{ORCID}
+Ivan Pezzini: \url{https://orcid.org/0009-0009-6404-1841}
+
 \section*{Notes}
 % Wording agreed with Ivan 2026-10-31. An L1 airdrop received in 2021 (a general distribution,
 % not tied to this work, outside the usual 36-month disclosure window) is covered by "holds L1".
-% If M. Fedorov becomes a co-author, add his own line: founder of GenesisL1.
 The author declares the following competing financial interests. The author operates a
 validator on the GenesisL1 blockchain, earns commission from it and holds the chain's native
 token (L1). The project was proposed by the founder of GenesisL1, and the corpus is to be
-published as tokens on that chain, minted by the author. The author may offer paid models or
+published as tokens on that chain, minted by the author. The author owns Formentera Essence, a company that sells room
+fragrances (reed diffusers and room sprays). The author may offer paid models or
 services built on the corpus; the corpus itself is dedicated to the public domain (CC0~1.0)
 and stays so. No funding was received for this work.
 
