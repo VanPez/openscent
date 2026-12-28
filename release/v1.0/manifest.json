@@ -1,24 +1,24 @@
 {
  "version": "1.0-candidate",
- "built_at_utc": "2026-12-27T17:42:54+00:00",
- "git_head": "4fedc7f408c6d81717e08719655c37e12beeda39",
+ "built_at_utc": "2026-12-28T08:08:34+00:00",
+ "git_head": "6ffdb13bc7f8449e384e061c1af50eddb0299dc0",
  "tracked_files_modified_at_build": 0,
  "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
  "counts": {
   "molecules": 1610,
   "molecules_with_structure": 1609,
-  "molecules_connectivity_only": 1572,
-  "structure_direct": 1429,
-  "structure_hand_derived": 180,
+  "molecules_connectivity_only": 1571,
+  "structure_direct": 1426,
+  "structure_hand_derived": 183,
   "molecules_name_only": 1,
-  "evidence_rows": 4079,
+  "evidence_rows": 4073,
   "evidence_by_source_type": {
    "cameo": 383,
    "hsdb": 926,
    "niosh": 173,
    "osha": 186,
    "patent-passage": 16,
-   "patent-sentence": 2386,
+   "patent-sentence": 2380,
    "patent-targeted": 9
   },
   "terms_at_bar": 22,
@@ -59,11 +59,11 @@
   "corpus/rows/pubchem-physdesc-rows.jsonl": "000330ceddb4201ddf178fc7623fac344cf99482dd6528525cdf2bce55df0e1d",
   "corpus/rows/passage-rows.jsonl": "3159c027fa8b3a895ceed2d87aa8de622ac17c318335a58a0148bced1c1fa6d8",
   "corpus/rows/targeted-rows.jsonl": "a218707306212eb2a588666ad35d83e308c8401bee775ad45adf825a9e6c731f",
-  "corpus/rows/exclusions.jsonl": "8a9383ca20b67d4d9ac8f69f3546e47af0e62231d08266d1c9762676b3cc44f4",
-  "corpus/structures/names.jsonl": "c9e97ebf0db78223595715c96b6e1e4b2cee83acff04ef8add9e1c9b27de338b",
+  "corpus/rows/exclusions.jsonl": "2058f25d042d919d18a6a683bc708c0b298187ee737d127d73d2b96b3ff4bbb8",
+  "corpus/structures/names.jsonl": "a70ea4901040cfc7f11575d35c1ceef993aeb5297139b51005b1c6daeb919bf8",
   "corpus/structures/pubchem-names.json": "0d237141f728bc30baa4b595686abc447b4980830715489e05c2cccb1ea28156",
   "corpus/raw-pubchem/smiles.json": "c4c9c5b468e97161fbc3fb999fc9cb90aca83d6e2ad6623c8b66fa6a1e3b6c3e",
-  "corpus/structures/rewrites.json": "97ea6b78643a8e434b6c82e9019d16792aaab9fbab5146283f30f4c6f8c92a56",
+  "corpus/structures/rewrites.json": "5c20cde483b49d94eb71e76a684f57935ddb26824a4440d96e4b08c2c8e67455",
   "ontology/odor_terms.tsv": "584956deaf19b12f4fd0a1a2b2dee2e9a7d0a0d14d29b1a9c062607cf7d1403b"
  }
 }
