@@ -1,0 +1,69 @@
+{
+ "version": "1.0.1",
+ "built_at_utc": "2026-12-28T18:04:10+00:00",
+ "git_head": "007220e70ef7a7cd6809b986db38e9cba38d07e1",
+ "tracked_files_modified_at_build": 0,
+ "scope": "CC0 corpus only; the licensed layer, retired rows, rejected and undecided rows are not included",
+ "counts": {
+  "molecules": 1614,
+  "molecules_with_structure": 1613,
+  "molecules_connectivity_only": 1569,
+  "structure_direct": 1425,
+  "structure_hand_derived": 188,
+  "molecules_name_only": 1,
+  "evidence_rows": 4064,
+  "evidence_by_source_type": {
+   "cameo": 381,
+   "hsdb": 926,
+   "niosh": 173,
+   "osha": 184,
+   "patent-passage": 16,
+   "patent-sentence": 2375,
+   "patent-targeted": 9
+  },
+  "terms_at_bar": 22,
+  "terms_total": 67,
+  "unmapped_descriptor_pairs_skipped": 436
+ },
+ "terms_at_bar": [
+  "amber",
+  "animalic",
+  "aromatic",
+  "camphoraceous",
+  "citrus",
+  "earthy",
+  "fatty",
+  "floral",
+  "fresh",
+  "fruity",
+  "green",
+  "herbal",
+  "lily",
+  "mint",
+  "musk",
+  "musty",
+  "powdery",
+  "pungent",
+  "rose",
+  "spicy",
+  "sweet",
+  "woody"
+ ],
+ "status_py_headline": {
+  "COMBINED": "COMBINED   22 of 67   1614 molecules",
+  "at_the_bar": "AT THE BAR (22):\n  amber, animalic, aromatic, camphoraceous, citrus, earthy, fatty, floral, fresh, fruity, green, herbal, lily, mint, musk, musty, powdery, pungent, rose, spicy, sweet, woody"
+ },
+ "inputs_sha256": {
+  "corpus/rows/review.jsonl": "421a216f5049f944588168d33ad7455f9a00f5bfca5e4c45c42ea71e4ff2cba6",
+  "corpus/rows/pubchem-rows.jsonl": "6b123681d97e62d8186161914513cec81be2bd7e4aa18c8896ee5dad8eeacad4",
+  "corpus/rows/pubchem-physdesc-rows.jsonl": "5627849895845a8856621823a9eb8d26119c95966ec750ee46317599c5758077",
+  "corpus/rows/passage-rows.jsonl": "3159c027fa8b3a895ceed2d87aa8de622ac17c318335a58a0148bced1c1fa6d8",
+  "corpus/rows/targeted-rows.jsonl": "a218707306212eb2a588666ad35d83e308c8401bee775ad45adf825a9e6c731f",
+  "corpus/rows/exclusions.jsonl": "7d4df172f335c91567a67971c90dc12e5be3cbc55b66fb2fcb9e7ee85789dbc4",
+  "corpus/structures/names.jsonl": "a9609fa05aaafea2e5dc7cffad910a30a40ccc32a513e67e6b1dd5984ac68ea6",
+  "corpus/structures/pubchem-names.json": "0d237141f728bc30baa4b595686abc447b4980830715489e05c2cccb1ea28156",
+  "corpus/raw-pubchem/smiles.json": "c4c9c5b468e97161fbc3fb999fc9cb90aca83d6e2ad6623c8b66fa6a1e3b6c3e",
+  "corpus/structures/rewrites.json": "9905f253be8e603a4b8dc0098181823a8318c7d207a8c344ad4d5b7b07323249",
+  "ontology/odor_terms.tsv": "584956deaf19b12f4fd0a1a2b2dee2e9a7d0a0d14d29b1a9c062607cf7d1403b"
+ }
+}

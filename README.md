@@ -14,7 +14,7 @@ Three artifacts, one build:
 
 | | What | Status |
 |---|---|---|
-| **Corpus** | molecule → odour-tag assertions, each backed by a verbatim quote from a public-domain source | **v1.0, frozen 2026-12-28 — 1,609 molecules, 22 of 67 tags at ≥30** |
+| **Corpus** | molecule → odour-tag assertions, each backed by a verbatim quote from a public-domain source | **v1.0.1, 2026-12-28 — 1,614 molecules, 22 of 67 tags at ≥30** |
 | **Model** | one-vs-rest GBDT per tag (GL1F), inference by `eth_call`, no state change | not started |
 | **Paper** | first permissively-licensed odour corpus; verifiable SMILES→prediction path | data and methods papers drafted, not submitted |
 
@@ -44,7 +44,7 @@ See `reports/phase0-1-pipeline.md` for the full design and the provenance schema
 
 ---
 
-## Where it actually stands (2026-12-27)
+## Where it actually stands (2026-12-28)
 
 Run `python3 pipeline/status.py` for the live figures — it is the only counter, and the counts in this
 block come out of it or out of the release it is checked against. Do not trust a figure quoted anywhere
@@ -55,16 +55,19 @@ else in this repo, including here, if it disagrees.
 4,676 candidate rows    extracted, one per molecule+descriptor sentence
 2,306 decided by hand   1,123 approve (51 later retired whole, others in part) · 1,181 reject · 2 skip
    22 of 67 tags        at the 30-molecule bar
-1,609 molecules         by structure: 843 from patents, 791 from US-government databases, 25 in both
+1,614 molecules         by structure: 848 from patents, 791 from US-government databases, 25 in both
 4,064 evidence rows     2,400 from patents, 1,664 from the databases
 ```
 
-The flat files are in [`release/v1.0/`](release/v1.0/README.md): the **frozen v1.0 release**
-(tag `v1.0`, 2026-12-28). Corrections go into a later version, never into this one.
-It is archived on Zenodo: [10.5281/zenodo.25711293](https://doi.org/10.5281/zenodo.25711293).
+The flat files are in [`release/v1.0.1/`](release/v1.0.1/README.md) (tag `v1.0.1`, 2026-12-28). **Use this version, not v1.0:**
+v1.0 stored four pairs of isomers as one molecule each and had the wrong structure for some names. v1.0.1 corrects the structures
+of 21 names; quotes, names and descriptors are the same. A published version is never edited; corrections go into a new one.
 
-**Cite as:** Pezzini, I. (2026). *OpenScent v1.0: a public-domain structure–odour corpus from US patents and US government
-databases* (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25711293
+The earlier [`release/v1.0/`](release/v1.0/README.md) (tag `v1.0`, 1,609 molecules) is archived on Zenodo:
+[10.5281/zenodo.25711293](https://doi.org/10.5281/zenodo.25711293). v1.0.1 is not on Zenodo yet; its DOI will be added here.
+
+**Cite as:** Pezzini, I. (2026). *OpenScent v1.0.1: a public-domain structure–odour corpus from US patents and US government
+databases* (Version 1.0.1) [Data set]. https://github.com/VanPez/openscent (tag `v1.0.1`)
 
 **The human-review queue is worked out.** By the review page's own rule, none of the 2,370 undecided rows
 is productive. They were screened by a model and left undecided, not rejected; a person has not read them.
@@ -106,7 +109,7 @@ name can be absent from it. Nothing is generated or paraphrased.
 
 - **Yield is lower than assumed.** ≈0.2 clean assertions per patent at the v0 filter, against the 1–3
   guessed from hand-picked examples. The original projection was a **600–1,000 molecule** corpus; the
-  patent side has landed at 843 and the combined figure at 1,609 — not Leffingwell's 3,500, but the
+  patent side has landed at 848 and the combined figure at 1,614 — not Leffingwell's 3,500, but the
   largest anyone can use commercially, which is the point.
 - **Measure yield before fetching, always.** Sampling a CPC class costs ~20 minutes and has twice
   changed the decision: C11B 9/00 sampled at 1.02 candidates/patent and doubled the corpus; A23L27/00
@@ -134,8 +137,8 @@ name can be absent from it. Nothing is generated or paraphrased.
 | Source | Licence basis | Role | Status |
 |---|---|---|---|
 | USPTO patent full text | patent text, generally not subject to copyright (USPTO terms of use) | modern aroma chemicals, incl. captives documented nowhere else | **collected, 5,346 docs** |
-| PubChem `Odor` (HSDB) | US Government work — public domain | common molecules, CID given so linkage is exact | **collected, 926 rows in v1.0** |
-| PubChem `Physical Description` (CAMEO, OSHA, NIOSH) | US Government work | as HSDB | **collected, 738 rows in v1.0** |
+| PubChem `Odor` (HSDB) | US Government work — public domain | common molecules, CID given so linkage is exact | **collected, 926 rows in v1.0.1** |
+| PubChem `Physical Description` (CAMEO, OSHA, NIOSH) | US Government work | as HSDB | **collected, 738 rows in v1.0.1** |
 | PubChem / FEMA GRAS | public domain / identifiers | CID·CAS·SMILES backbone; FEMA number as a selection layer | in use |
 | Keller & Vosshall 2016 | CC0 | 480 molecules, calibrated human ratings | not yet ingested |
 | Parry, Piesse (pre-1930) | expired copyright | historical materials | **checked and dropped** — see below |
@@ -198,8 +201,8 @@ Three licences, split by what the file is:
 | **Licensed layer** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the rights holder's written permission | `licensed/` only |
 
 **The licensed layer is not part of the corpus.** `licensed/` holds descriptor words used with a rights holder's written
-permission (so far: Olfatorium), credited on every row. It sits outside `corpus/` on purpose: the CC0 corpus, the v1.0
-release and the MolNFT tokens contain none of it. See [licensed/README.md](licensed/README.md).
+permission (so far: Olfatorium), credited on every row. It sits outside `corpus/` on purpose: the CC0 corpus, its
+releases and the MolNFT tokens contain none of it. See [licensed/README.md](licensed/README.md).
 
 CC0 on the data is the whole point — no non-commercial clause, no share-alike, nothing
 that blocks a commercial or tradeable derivative. Apache-2.0 on the code because CC0
