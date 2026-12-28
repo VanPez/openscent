@@ -63,11 +63,12 @@ The flat files are in [`release/v1.0.1/`](release/v1.0.1/README.md) (tag `v1.0.1
 v1.0 stored four pairs of isomers as one molecule each and had the wrong structure for some names. v1.0.1 corrects the structures
 of 21 names; quotes, names and descriptors are the same. A published version is never edited; corrections go into a new one.
 
-The earlier [`release/v1.0/`](release/v1.0/README.md) (tag `v1.0`, 1,609 molecules) is archived on Zenodo:
-[10.5281/zenodo.25711293](https://doi.org/10.5281/zenodo.25711293). v1.0.1 is not on Zenodo yet; its DOI will be added here.
+It is archived on Zenodo: [10.5281/zenodo.25725854](https://doi.org/10.5281/zenodo.25725854). The earlier
+[`release/v1.0/`](release/v1.0/README.md) (tag `v1.0`, 1,609 molecules) is at
+[10.5281/zenodo.25711293](https://doi.org/10.5281/zenodo.25711293).
 
 **Cite as:** Pezzini, I. (2026). *OpenScent v1.0.1: a public-domain structure–odour corpus from US patents and US government
-databases* (Version 1.0.1) [Data set]. https://github.com/VanPez/openscent (tag `v1.0.1`)
+databases* (Version 1.0.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25725854
 
 **The human-review queue is worked out.** By the review page's own rule, none of the 2,370 undecided rows
 is productive. They were screened by a model and left undecided, not rejected; a person has not read them.
